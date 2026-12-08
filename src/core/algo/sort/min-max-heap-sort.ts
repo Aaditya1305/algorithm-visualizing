@@ -133,7 +133,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         }
         comparisons += 1;
         if ((arr[index] as number) > (arr[grandparent] as number)) {
-            yield* swap(index, grandparent, "Bubble up through max levels.", 2);
+            yield* swap(index, grandparent, "Bubble up through max levels.", 1);
             yield* bubbleUpMax(grandparent);
         }
     }
@@ -146,7 +146,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         }
         comparisons += 1;
         if ((arr[index] as number) < (arr[grandparent] as number)) {
-            yield* swap(index, grandparent, "Bubble up through min levels.", 2);
+            yield* swap(index, grandparent, "Bubble up through min levels.", 1);
             yield* bubbleUpMin(grandparent);
         }
     }
@@ -160,14 +160,14 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         comparisons += 1;
         if (isMaxLevel(index)) {
             if ((arr[index] as number) < (arr[parent] as number)) {
-                yield* swap(index, parent, "Inserted value is below a min-level parent – swap.", 2);
+                yield* swap(index, parent, "Inserted value is below a min-level parent – swap.", 1);
                 yield* bubbleUpMin(parent);
             } else {
                 yield* bubbleUpMax(index);
             }
         } else {
             if ((arr[index] as number) > (arr[parent] as number)) {
-                yield* swap(index, parent, "Inserted value is above a max-level parent – swap.", 2);
+                yield* swap(index, parent, "Inserted value is above a max-level parent – swap.", 1);
                 yield* bubbleUpMax(parent);
             } else {
                 yield* bubbleUpMin(index);
@@ -210,7 +210,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             if (targetIsGrandchild) {
                 comparisons += 1;
                 if ((arr[target] as number) > (arr[index] as number)) {
-                    yield* swap(index, target, "Swap with the largest grandchild.", 3);
+                    yield* swap(index, target, "Swap with the largest grandchild.", 4);
                 }
                 const parent = parentOf(target);
                 comparisons += 1;
@@ -235,13 +235,13 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         yield* bubbleUp(i);
     }
 
-    yield* emit(new Map(), "Max-min heap built – the root now holds the maximum.", 2);
+    yield* emit(new Map(), "Max-min heap built – the root now holds the maximum.", 1);
 
     // ------------------------------------------------------------------
     // Phase 2: extract the maximum to the end of the heap.
     // ------------------------------------------------------------------
     for (let end = n - 1; end > 0; end -= 1) {
-        yield* swap(0, end, `Move the maximum ${arr[end]} to its final index ${end}.`, 3);
+        yield* swap(0, end, `Move the maximum ${arr[end]} to its final index ${end}.`, 2);
         yield* trickleDownMax(0, end);
 
         const placedStates = new Map<number, EntityState>();
