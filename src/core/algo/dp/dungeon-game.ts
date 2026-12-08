@@ -107,7 +107,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(need, states),
             edges: [],
             description: `Row ${i} done; need[${i}][0] = ${need[i]?.[0]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { m, cols },
         };
@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(need, new Map([["0,0", "sorted"]])),
         edges: [],
         description: `Traceback: start with ${answer} HP to survive.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -162,12 +162,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up need table sized m x cols with need at princess",
-        "need[i][j] holds minimum HP entering cell (i, j)",
-        "need[i][j] <- max(1, min(need[i+1][j], need[i][j+1]) - dungeon[i][j])",
+        "need[i][j] holds minimum HP entering cell (i, j); need[i][j] <- max(1, min(need[i+1][j], need[i][j+1]) - dungeon[i][j])",
         "fill table bottom-up from bottom-right to top-left",
         "each cell prepares for the cheaper of right or down exits",
-        "clamp values to at least 1 HP to stay alive",
-        "answer <- need[0][0] with path following min-need moves",
+        "clamp values to at least 1 HP to stay alive; answer <- need[0][0] with path following min-need moves",
     ],
 };
 
