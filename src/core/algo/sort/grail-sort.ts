@@ -141,7 +141,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, new Map([[0, "sorted"]])),
             edges: [],
             description: "Array of fewer than two elements is already sorted.",
-            codeLineNumber: 6,
+            codeLineNumber: 4,
             layout: "array",
             meta: { n, bufferSize: 0, comparisons: 0 },
         };
@@ -221,7 +221,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(rest, finalStates),
         edges: [],
         description: `Array fully sorted in place with an internal buffer of size ${s}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { n, bufferSize: s, sorted: true },
     };
@@ -263,10 +263,8 @@ const module: AlgorithmModule = {
         "let n be the array length and s be floor(sqrt(n))",
         "set aside the first s elements as the internal buffer",
         "binary insertion sort each block of length s in the remainder",
-        "bottom up: rotation merge adjacent sorted blocks",
-        "double the merged width until the whole remainder is one run",
-        "insert each buffered element at its lower bound in the run",
-        "done: the array is stably sorted in place",
+        "bottom up: rotation merge adjacent sorted blocks; double the merged width until the whole remainder is one run",
+        "insert each buffered element at its lower bound in the run; done: the array is stably sorted in place",
     ],
 };
 
