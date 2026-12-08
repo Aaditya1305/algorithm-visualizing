@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(table, states),
             edges: [],
             description: `Line y = ${l.m}x + ${l.b} joins hull position ${row}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n: lines.length },
         };
@@ -165,7 +165,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(table, marks),
         edges: [],
         description: `Pointer sweep answers [${answers.join(", ")}] at x = [${xs.join(", ")}].`,
-        codeLineNumber: 3,
+        codeLineNumber: 2,
         layout: "grid",
         meta: { n: lines.length },
     };
@@ -175,7 +175,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(table, marks),
         edges: [],
         description: `Traceback: minima [${answers.join(", ")}] read off the lower hull.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answers },
     };
@@ -219,10 +219,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up lines with decreasing slopes and sorted query xs",
-        "hull holds candidate lines for the lower envelope",
-        "drop last line while intersection(prev2, prev1) >= intersection(prev1, new)",
-        "add each line once, preserving convex lower hull order",
-        "sweep queries in order with a monotone pointer on the hull",
+        "hull holds candidate lines for the lower envelope; drop last line while intersection(prev2, prev1) >= intersection(prev1, new)",
+        "add each line once, preserving convex lower hull order; sweep queries in order with a monotone pointer on the hull",
         "answer each query from the current best line, advance while next wins",
         "answer <- minima per query read off the lower hull positions",
     ],
