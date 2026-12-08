@@ -34,6 +34,24 @@ test("jumps to an algorithm from the command palette", async ({ page }) => {
     await expect(page.locator(".info-table")).toContainText("Dijkstra (Heap)");
 });
 
+test("print media hides the app chrome", async ({ page }) => {
+    await page.goto("/?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(".app-header")).toBeHidden();
+    await expect(page.locator(".sidebar-wrap")).toBeHidden();
+    await expect(page.locator(".visual-canvas")).toBeVisible();
+});
+
+test("the mobile drawer opens, selects, and closes", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open algorithm list" }).click();
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    await expect(page.locator(".sidebar-wrap")).not.toHaveClass(/open/);
+});
+
 test("cycles through the available themes", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
