@@ -87,7 +87,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, states),
             edges: [],
             description: `dp[${i}] = ${total} ("${one}"${two ? `, "${two}"` : ""}).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { n },
         };
@@ -99,7 +99,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(dp, done),
         edges: [],
         description: `Traceback: ${dp[n]} decodings of "${s}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { answer: dp[n] },
     };
@@ -136,12 +136,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up string s of length n with dp[0] <- 1",
-        "dp[i] holds decodings of prefix ending at position i",
-        "dp[i] <- (valid 1-digit) * dp[i-1] + (valid 2-digit) * dp[i-2]",
+        "dp[i] holds decodings of prefix ending at position i; dp[i] <- (valid 1-digit) * dp[i-1] + (valid 2-digit) * dp[i-2]",
         "iterate positions from 1 to n checking one and two chars",
         "single digit valid for 1..9, pair valid for 10..26",
-        "add contributions of each valid chunk length separately",
-        "answer <- dp[n] with decodings reconstructed from chunk picks",
+        "add contributions of each valid chunk length separately; answer <- dp[n] with decodings reconstructed from chunk picks",
     ],
 };
 
