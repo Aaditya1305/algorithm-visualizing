@@ -154,7 +154,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 ),
                 edges: [],
                 description: `c[${k}] = a[${i}] + b[${k - i}] = ${result[k]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { n, m, k, i, strategy },
             };
@@ -182,7 +182,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 ),
                 edges: [],
                 description: `c[${k}] = min over i = ${lo}..${hi}; best i = ${bestI} gives ${best}.`,
-                codeLineNumber: 4,
+                codeLineNumber: 3,
                 layout: "grid",
                 meta: { n, m, k, i: bestI, strategy },
             };
@@ -195,7 +195,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([result]),
         edges: [],
         description: `Min-plus convolution = [${result.join(", ")}] (${strategy}).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, m, values: result, strategy },
     };
@@ -237,12 +237,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up result c of length n + m - 1 and pointer i <- 0",
-        "c[k] is the cheapest split a[i] + b[k-i]",
-        "for k = 0 to n + m - 2",
+        "c[k] is the cheapest split a[i] + b[k-i]; for k = 0 to n + m - 2",
         "i <- max(i, max(0, k - (m - 1))) to stay in range",
         "while i + 1 is valid and no worse: i <- i + 1",
-        "c[k] <- a[i] + b[k-i]",
-        "answer <- c; non-convex inputs use the full quadratic scan",
+        "c[k] <- a[i] + b[k-i]; answer <- c; non-convex inputs use the full quadratic scan",
     ],
 };
 
