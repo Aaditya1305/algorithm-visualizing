@@ -100,7 +100,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Column ${j} ("${t[j - 1]}") done; dp[${n}][${j}] = ${dp[n]?.[j]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n, m },
         };
@@ -112,7 +112,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${n},${m}`, "sorted"]])),
         edges: [],
         description: `Traceback: ${answer} distinct subsequences equal "${t}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -149,12 +149,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up table with dp[i][0] <- 1 for the empty target",
-        "dp[i][j] holds matches of t[:j] inside s[:i]",
-        "dp[i][j] <- dp[i-1][j-1] + dp[i-1][j] on match else dp[i-1][j]",
+        "dp[i][j] holds matches of t[:j] inside s[:i]; dp[i][j] <- dp[i-1][j-1] + dp[i-1][j] on match else dp[i-1][j]",
         "fill rows over s and columns over t in order",
         "matching chars add the use-it plus skip-it options",
-        "mismatches carry down the skip-it value only",
-        "answer <- dp[n][m] with match positions from backtrace",
+        "mismatches carry down the skip-it value only; answer <- dp[n][m] with match positions from backtrace",
     ],
 };
 
