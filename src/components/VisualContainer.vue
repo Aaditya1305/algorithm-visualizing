@@ -46,6 +46,7 @@ const props = defineProps<{
     frame?: VisualFrame | null;
     totalSteps?: number;
     label?: string;
+    busy?: boolean;
 }>();
 
 const store = useVisualizerStore();
@@ -484,7 +485,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="visual-container">
+    <div class="visual-container" :aria-busy="busy ?? false">
         <canvas
             ref="canvasEl"
             class="visual-canvas"

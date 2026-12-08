@@ -7,6 +7,30 @@ test("loads the gallery and opens an algorithm", async ({ page }) => {
     await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
 });
 
+test("marks the canvas busy while loading an algorithm chunk", async ({ page }) => {
+    await page.goto("/");
+    let resume = () => {};
+    const delayed = new Promise<void>((resolve) => { resume = resolve; });
+    await page.route("**/bubble-sort-*.js", async (route) => {
+        await delayed;
+        await route.continue();
+    });
+    const canvas = page.locator(".visual-container");
+    const status = page.locator(".loading-status");
+    try {
+        await expect(canvas).toHaveAttribute("aria-busy", "false");
+        await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+        await expect(canvas).toHaveAttribute("aria-busy", "true");
+        await expect(status).toHaveText("Loading algorithm…");
+    } finally {
+        resume();
+    }
+    await expect(canvas).toHaveAttribute("aria-busy", "false");
+    await expect(status).toBeEmpty();
+    await page.keyboard.press("ArrowRight");
+    await expect(status).toBeEmpty();
+});
+
 test("steps forward and backward with the keyboard", async ({ page }) => {
     await page.goto("/?algo=bubble-sort");
     const counter = page.locator(".step-counter");
