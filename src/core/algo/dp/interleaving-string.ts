@@ -122,7 +122,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Row ${i} done; dp[${i}][${m}] = ${dp[i]?.[m] === 1}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n, m },
         };
@@ -134,7 +134,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${n},${m}`, "sorted"]])),
         edges: [],
         description: match ? `"${s3}" is an interleaving.` : `"${s3}" is not an interleaving.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { match },
     };
@@ -171,12 +171,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp with first row and column seeded from prefixes",
-        "dp[i][j] holds whether s1[:i] and s2[:j] form s3[:i+j]",
-        "dp[i][j] <- (dp[i-1][j] and s1 match) or (dp[i][j-1] and s2 match)",
+        "dp[i][j] holds whether s1[:i] and s2[:j] form s3[:i+j]; dp[i][j] <- (dp[i-1][j] and s1 match) or (dp[i][j-1] and s2 match)",
         "fill rows over s1 and columns over s2 in order",
         "each cell checks the top and left predecessor characters",
-        "seed edges handle single-string prefix interleavings",
-        "answer <- dp[n][m] with interleave path backtraced",
+        "seed edges handle single-string prefix interleavings; answer <- dp[n][m] with interleave path backtraced",
     ],
 };
 
