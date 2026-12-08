@@ -137,7 +137,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `dp[${i}] = dp[${best}] + ${costs[i]} = ${dp[i]} (deque [${deque.join(", ")}]).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n, k },
         };
@@ -150,7 +150,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, finalStates),
         edges: [],
         description: `Minimum cost to reach the end = ${dp[n - 1]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, k, answer: dp[n - 1] },
     };
@@ -189,12 +189,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0] <- costs[0] with deque holding index 0",
-        "dp[i] holds min cost reaching position i in window k",
-        "dp[i] <- dp[best] + costs[i] where best is deque front",
+        "dp[i] holds min cost reaching position i in window k; dp[i] <- dp[best] + costs[i] where best is deque front",
         "slide i forward maintaining increasing dp deque order",
         "drop indices outside the window before reading best",
-        "pop worse backs before pushing current index",
-        "answer <- dp[n-1] as min cost to reach the final cell",
+        "pop worse backs before pushing current index; answer <- dp[n-1] as min cost to reach the final cell",
     ],
 };
 
