@@ -6,7 +6,7 @@
  * `codeLineNumber` highlighting agree with each other:
  *
  *   1. Pseudocode is present, non-empty, and 5-12 lines long.
- *   2. No placeholder text (TODO, TBD, "...", XXX, lorem) or mojibake.
+ *   2. No placeholder text (TODO, TBD, a bare "...", XXX, lorem) or mojibake.
  *   3. Every frame's `codeLineNumber` is in range and non-negative.
  *   4. No pseudocode line is orphaned (never referenced by a frame) - warning.
  *   5. No duplicated consecutive pseudocode lines.
@@ -97,7 +97,12 @@ const checkPseudocode = (moduleId: string, pseudocode: string[] | undefined): nu
         const line = pseudocode[i] ?? "";
         const where = `line ${i}`;
 
-        if (line.includes("...") || PLACEHOLDER.test(line)) {
+        // A bare ellipsis is a placeholder; a sequence ellipsis such as
+        // "k = 1, 2, 3, ..." is legitimate mathematical shorthand.
+        const bareEllipsis =
+            line.includes("...") &&
+            line.replace(/\.\.\./g, "").replace(/[\s,;:()[\]{}]/g, "") === "";
+        if (bareEllipsis || PLACEHOLDER.test(line)) {
             error(moduleId, "pseudocode-placeholder", `${where}: placeholder text "${line.trim()}"`);
         }
         if (MOJIBAKE.test(line)) {
