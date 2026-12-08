@@ -116,7 +116,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...best]], states),
             edges: [],
             description: `Rotation ${i} (${ri.w}x${ri.d}x${ri.h}): best = ${best[i]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { m },
         };
@@ -129,7 +129,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...best]], new Map([["0,0", "sorted"]])),
         edges: [],
         description: `Traceback: max stack height = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -171,12 +171,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up all rotations sorted by base area descending",
-        "best[i] <- height[i] as stack of one box",
-        "best[i] <- max(best[i], best[j] + height[i]) for valid base j < i",
+        "best[i] <- height[i] as stack of one box; best[i] <- max(best[i], best[j] + height[i]) for valid base j < i",
         "a lower box needs strictly larger width and depth",
         "scan prior rotations to find the tallest valid base",
-        "track maximum over all best[i] values seen",
-        "answer <- max(best) with stack reconstructed via parent links",
+        "track maximum over all best[i] values seen; answer <- max(best) with stack reconstructed via parent links",
     ],
 };
 
