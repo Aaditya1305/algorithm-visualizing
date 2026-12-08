@@ -61,7 +61,7 @@ function openRandom(): void {
         <footer class="sidebar-footer">
             <a :href="REPO_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a :href="`${REPO_URL}/stargazers`" target="_blank" rel="noopener noreferrer">Star</a>
-            <a :href="`${REPO_URL}#readme`" target="_blank" rel="noopener noreferrer">Docs</a>
+            <a href="https://richie-rich90454.github.io/algorithm-visualizing/docs/" target="_blank" rel="noopener noreferrer">Docs</a>
             <a :href="`${REPO_URL}/issues/new/choose`" target="_blank" rel="noopener noreferrer">
                 Report
             </a>

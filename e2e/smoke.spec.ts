@@ -84,3 +84,12 @@ for (const id of ["bubble-sort", "bfs", "dsu", "knapsack-01"]) {
         expect(colors).toBeGreaterThan(1);
     });
 }
+
+test("the sidebar Docs link points at the documentation site", async ({ page }) => {
+    await page.goto("/");
+    const docs = page.locator(".sidebar-footer").getByRole("link", { name: "Docs", exact: true });
+    await expect(docs).toHaveAttribute(
+        "href",
+        "https://richie-rich90454.github.io/algorithm-visualizing/docs/",
+    );
+});
