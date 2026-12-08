@@ -109,7 +109,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...F]], states),
             edges: [],
             description: `Bit ${b} folded: F[${size - 1}] = ${F[size - 1]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { bits },
         };
@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...F]], new Map([[`0,${size - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: F[${size - 1}] = ${F[size - 1]} (sum over all subsets).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: F[size - 1] },
     };
@@ -157,12 +157,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up F as a copy of array a over 2^n masks",
-        "F[mask] holds partial subset sums for processed bits",
-        "F[mask] <- F[mask] + F[mask ^ (1<<b)] when bit b set",
+        "F[mask] holds partial subset sums for processed bits; F[mask] <- F[mask] + F[mask ^ (1<<b)] when bit b set",
         "iterate bits outer and masks inner in order",
         "each bit folds subset contributions missing that bit",
-        "in-place updates reuse the same array per bit layer",
-        "answer <- F[full] as sum over all subsets with stages shown",
+        "in-place updates reuse the same array per bit layer; answer <- F[full] as sum over all subsets with stages shown",
     ],
 };
 
