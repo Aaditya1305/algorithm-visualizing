@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -187,8 +187,7 @@ const module: AlgorithmModule = {
         "map each key near its guessed sorted position",
         "scatter keys into proximity buckets",
         "insertion sort within each bucket",
-        "scan buckets into final order",
-        "done: array is fully sorted",
+        "scan buckets into final order; done: array is fully sorted",
     ],
 };
 export default module;
