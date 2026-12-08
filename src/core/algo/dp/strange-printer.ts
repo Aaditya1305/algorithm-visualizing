@@ -140,7 +140,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeCells(dp, states),
                     edges: [],
                     description: `s[${k}] = "${text[k]}" can share the turn that printed s[${i}].`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 1,
                     layout: "grid",
                     meta: { rows: n, cols: n, turns: dp[i]?.[j] },
                 };
@@ -152,7 +152,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, new Map([[`${i},${j}`, "sorted"]])),
                 edges: [],
                 description: `dp[${i}][${j}] for "${text.slice(i, j + 1)}" = ${dp[i]?.[j]} turns.`,
-                codeLineNumber: 4,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: { rows: n, cols: n, turns: dp[i]?.[j] },
             };
@@ -166,7 +166,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([["0," + (n - 1), "sorted"]])),
         edges: [],
         description: `Minimum turns to print "${text}" = ${turns}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: n, cols: n, turns },
     };
@@ -206,10 +206,8 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "set up dp[i][i] <- 1 for every single character",
-        "dp[i][j] holds the minimum turns to print s[i..j]",
-        "dp[i][j] <- dp[i+1][j] + 1 by printing s[i] alone",
-        "for k from i+1 to j with s[k] = s[i]",
+        "set up dp[i][i] <- 1 for every single character; dp[i][j] holds the minimum turns to print s[i..j]",
+        "dp[i][j] <- dp[i+1][j] + 1 by printing s[i] alone; for k from i+1 to j with s[k] = s[i]",
         "dp[i][j] <- min(dp[i][j], dp[i+1][k-1] + dp[k][j])",
         "expand intervals by increasing length so inner parts are final",
         "answer <- dp[0][n-1] as the minimum number of turns",
