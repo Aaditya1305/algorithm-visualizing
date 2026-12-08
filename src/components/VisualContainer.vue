@@ -138,25 +138,36 @@ function resetZoom(): void {
     zoom.value = { scale: 1, x: 0, y: 0 };
 }
 
+/** Capture the starting geometry of a two-finger pinch. */
+function beginPinch(touches: TouchList): void {
+    const a = touches[0];
+    const b = touches[1];
+    if (!a || !b) {
+        return;
+    }
+    pinchStart = {
+        distance: Math.max(1, touchDistance(a, b)),
+        scale: zoom.value.scale,
+        x: zoom.value.x,
+        y: zoom.value.y,
+        midX: (a.clientX + b.clientX) / 2,
+        midY: (a.clientY + b.clientY) / 2,
+    };
+    touchStart = null;
+}
+
 function handleTouchStart(event: TouchEvent): void {
     const touches = event.touches;
     if (touches.length === 2) {
-        const [a, b] = [touches[0]!, touches[1]!];
-        pinchStart = {
-            distance: Math.max(1, touchDistance(a, b)),
-            scale: zoom.value.scale,
-            x: zoom.value.x,
-            y: zoom.value.y,
-            midX: (a.clientX + b.clientX) / 2,
-            midY: (a.clientY + b.clientY) / 2,
-        };
-        touchStart = null;
+        beginPinch(touches);
         return;
     }
     const touch = touches[0];
     if (!touch) {
         return;
     }
+    // Always track the tap/swipe start; when zoomed, also track the pan.
+    touchStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
     if (zoom.value.scale > 1) {
         panStart = {
             x: touch.clientX,
@@ -164,14 +175,15 @@ function handleTouchStart(event: TouchEvent): void {
             originX: zoom.value.x,
             originY: zoom.value.y,
         };
-        touchStart = null;
-        return;
     }
-    touchStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
 }
 
 function handleTouchMove(event: TouchEvent): void {
     const touches = event.touches;
+    if (touches.length === 2 && !pinchStart) {
+        // A second finger landed after the gesture began.
+        beginPinch(touches);
+    }
     if (touches.length === 2 && pinchStart) {
         event.preventDefault();
         const [a, b] = [touches[0]!, touches[1]!];
@@ -214,7 +226,6 @@ function handleTouchEnd(event: TouchEvent): void {
     }
     if (panStart) {
         panStart = null;
-        return;
     }
     if (touchStart) {
         const touch = event.changedTouches[0];
@@ -227,7 +238,13 @@ function handleTouchEnd(event: TouchEvent): void {
             lastTap = 0;
         } else if (isTap) {
             lastTap = Date.now();
-        } else if (Math.abs(dx) > 40 && Math.abs(dy) < 60 && elapsed < 800 && props.frame === undefined) {
+        } else if (
+            Math.abs(dx) > 40 &&
+            Math.abs(dy) < 60 &&
+            elapsed < 800 &&
+            zoom.value.scale === 1 &&
+            props.frame === undefined
+        ) {
             // Swipe left advances; swipe right goes back.
             if (dx < 0) {
                 store.nextStep();
