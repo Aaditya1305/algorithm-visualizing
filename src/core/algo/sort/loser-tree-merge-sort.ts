@@ -123,7 +123,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -138,7 +138,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -175,8 +175,7 @@ const module: AlgorithmModule = {
         "start with sorted runs seeded as tree leaves",
         "play matches up the loser tree to find each winner",
         "append each winner to the output run",
-        "replay matches along the winner path",
-        "scan output into final order",
+        "replay matches along the winner path; scan output into final order",
         "done: single sorted run remains",
     ],
 };
