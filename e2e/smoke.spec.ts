@@ -8,18 +8,22 @@ test("loads the gallery and opens an algorithm", async ({ page }) => {
 });
 
 test("marks the canvas busy while loading an algorithm chunk", async ({ page }) => {
-    await page.goto("/");
+    // Delay the category shard a deep link needs. Unlike a specific module
+    // chunk, it is guaranteed to be requested on a fresh page, so the busy
+    // state is observable regardless of timing.
     let resume = () => {};
-    const delayed = new Promise<void>((resolve) => { resume = resolve; });
-    await page.route("**/bubble-sort-*.js", async (route) => {
+    const delayed = new Promise<void>((resolve) => {
+        resume = resolve;
+    });
+    await page.route(/sorting-.*\.js$/, async (route) => {
         await delayed;
         await route.continue();
     });
+    await page.goto("/?algo=bubble-sort");
+
     const canvas = page.locator(".visual-container");
     const status = page.locator(".loading-status");
     try {
-        await expect(canvas).toHaveAttribute("aria-busy", "false");
-        await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
         await expect(canvas).toHaveAttribute("aria-busy", "true");
         await expect(status).toHaveText("Loading algorithm…");
     } finally {
