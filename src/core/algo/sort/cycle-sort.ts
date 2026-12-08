@@ -97,7 +97,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 ),
                 edges: [],
                 description: `Rotating cycle: placing ${item} at index ${pos}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -111,7 +111,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -126,7 +126,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -161,8 +161,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with every element awaiting its cycle slot",
-        "for start in 0..n-1: count smaller elements to find pos",
-        "rotate the cycle: place item at pos, carry displaced value",
+        "for start in 0..n-1: count smaller elements to find pos; rotate the cycle: place item at pos, carry displaced value",
         "continue rotating until the cycle closes",
         "scan cycles into final order",
         "done: each element sits in its final slot",
