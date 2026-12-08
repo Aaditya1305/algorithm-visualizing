@@ -163,7 +163,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -197,12 +197,16 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
+
         "start with unsorted blocks queued for merging",
+
         "sort each block of size B in place",
+
         "rotate each sorted block into its run position",
+
         "merge sorted blocks in place across the array",
-        "scan blocks into final order",
-        "done: array is fully sorted",
+
+        "scan blocks into final order; done: array is fully sorted",
     ],
 };
 export default module;
