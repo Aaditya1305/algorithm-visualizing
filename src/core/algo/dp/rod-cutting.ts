@@ -107,7 +107,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `dp[${L}] = price[${bestC}] + dp[${L - bestC}] = ${best}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -125,7 +125,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([[`0,${n}`, "sorted"]])),
         edges: [],
         description: `Traceback: max revenue ${dp[n]} via cuts [${parts.join(" + ")}].`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: dp[n] },
     };
@@ -162,12 +162,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0] <- 0 with no revenue for empty rod",
-        "dp[L] holds max revenue for rod length L",
-        "dp[L] <- max over first cut c of price[c] + dp[L-c]",
+        "dp[L] holds max revenue for rod length L; dp[L] <- max over first cut c of price[c] + dp[L-c]",
         "iterate lengths from 1 to n building on shorter rods",
         "try every feasible first-cut length per total",
-        "combine cut price with optimal remainder revenue",
-        "answer <- dp[n] with cut lengths reconstructed",
+        "combine cut price with optimal remainder revenue; answer <- dp[n] with cut lengths reconstructed",
     ],
 };
 
