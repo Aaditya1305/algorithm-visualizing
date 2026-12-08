@@ -133,7 +133,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -148,7 +148,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -184,8 +184,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with unsorted wires in input order",
         "compare each bitonic pair in the chosen direction",
-        "if out of order for this direction: swap the pair",
-        "double the bitonic block size and repeat",
+        "if out of order for this direction: swap the pair; double the bitonic block size and repeat",
         "scan wires into final order",
         "done: network output is sorted",
     ],
