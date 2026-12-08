@@ -108,7 +108,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 i >= 2
                     ? `ways[${i}] = ways[${i - 1}] + ways[${i - 2}] = ${from1} + ${from2} = ${ways[i]}.`
                     : `ways[${i}] = ways[${i - 1}] = ${from1}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { steps },
         };
@@ -121,7 +121,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(ways, finalStates),
         edges: [],
         description: `There are ${ways[steps] ?? 0} ways to climb ${steps} stairs.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { steps, answer: ways[steps] ?? 0 },
     };
@@ -160,12 +160,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up ways[0] <- 1 and ways[1] <- 1 for stair base cases",
-        "ways[i] holds distinct climbs reaching step i",
-        "ways[i] <- ways[i-1] + ways[i-2] for 1-or-2 steps",
+        "ways[i] holds distinct climbs reaching step i; ways[i] <- ways[i-1] + ways[i-2] for 1-or-2 steps",
         "iterate steps from 2 up to the target stair count",
         "each step extends climbs ending one or two below",
-        "accumulate counts from both predecessor positions",
-        "answer <- ways[steps] as total climbs using steps 1 and 2",
+        "accumulate counts from both predecessor positions; answer <- ways[steps] as total climbs using steps 1 and 2",
     ],
 };
 
