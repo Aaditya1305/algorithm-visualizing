@@ -131,7 +131,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells([...history, row], states),
                 edges: [],
                 description: `a[${i}] = ${a[i]} against b[${j}] = ${b[j]}: best chain ${current}, dp[${j}] = ${dp[j]}.`,
-                codeLineNumber: 3,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { n, m, i, j, current, best },
             };
@@ -143,7 +143,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(history, new Map(Array.from({ length: m }, (_, j) => [`${i + 1},${j}`, "sorted"] as [string, EntityState]))),
             edges: [],
             description: `Finished a[${i}]; best LCIS length so far ${best}.`,
-            codeLineNumber: 5,
+            codeLineNumber: 3,
             layout: "grid",
             meta: { n, m, best },
         };
@@ -155,7 +155,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(history),
         edges: [],
         description: `Longest common increasing subsequence length = ${best}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, m, lcis: best },
     };
@@ -195,10 +195,8 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "set up dp[j] <- 0 for every position of b",
-        "dp[j] is the LCIS length ending exactly at b[j]",
-        "for each a[i], keep current <- 0",
-        "if a[i] > b[j]: current <- max(current, dp[j])",
+        "set up dp[j] <- 0 for every position of b; dp[j] is the LCIS length ending exactly at b[j]",
+        "for each a[i], keep current <- 0; if a[i] > b[j]: current <- max(current, dp[j])",
         "if a[i] = b[j]: dp[j] <- max(dp[j], current + 1)",
         "answer is the maximum over dp after all of a is processed",
         "record the history table row by row",
