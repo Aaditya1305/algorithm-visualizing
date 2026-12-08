@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(table, states),
                 edges: [],
                 description: `dp[${i}][${j}] = ${window} permutations of ${i} elements with ${j} inversions.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { n, k, rows: n + 1, cols },
             };
@@ -139,7 +139,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             ),
             edges: [],
             description: `Row ${i} is complete and sums to ${i}!.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { n, k, rows: n + 1, cols },
         };
@@ -152,7 +152,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(table, new Map([[`${n},${k}`, "sorted"]])),
         edges: [],
         description: `${ways} permutations of ${n} elements have exactly ${k} inversions.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, k, ways, rows: n + 1, cols },
     };
@@ -193,10 +193,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0][0] <- 1, all other entries 0",
-        "dp[i][j] counts permutations of i elements with j inversions",
-        "dp[i][j] <- sum of dp[i-1][j-t] for t = 0..i-1",
-        "insert the largest element i at distance t from the end",
-        "maintain a sliding window instead of the inner sum",
+        "dp[i][j] counts permutations of i elements with j inversions; dp[i][j] <- sum of dp[i-1][j-t] for t = 0..i-1",
+        "insert the largest element i at distance t from the end; maintain a sliding window instead of the inner sum",
         "fill rows in order so the previous row is final",
         "answer <- dp[n][k]",
     ],
