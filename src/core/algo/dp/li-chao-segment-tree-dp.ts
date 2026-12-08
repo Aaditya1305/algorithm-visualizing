@@ -143,7 +143,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `Inserted y = ${l.m}x + ${l.b}; root now ${show()[0]?.[0]} at x = 1.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n: lines.length },
         };
@@ -176,7 +176,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([["0,0", "sorted"]])),
         edges: [],
         description: `Queries [${queries.join(", ")}] -> [${answers.join(", ")}].`,
-        codeLineNumber: 3,
+        codeLineNumber: 2,
         layout: "grid",
         meta: { n: lines.length },
     };
@@ -186,7 +186,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([["0,0", "sorted"]])),
         edges: [],
         description: `Traceback: minima [${answers.join(", ")}] confirmed down root-to-leaf paths.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answers },
     };
@@ -230,10 +230,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up Li Chao tree over sorted xs with empty nodes",
-        "each node stores the line best at its segment midpoint",
-        "insert line by comparing at mid then recursing to weaker side",
-        "add all lines one by one into the segment structure",
-        "query each x down its root-to-leaf path for minima",
+        "each node stores the line best at its segment midpoint; insert line by comparing at mid then recursing to weaker side",
+        "add all lines one by one into the segment structure; query each x down its root-to-leaf path for minima",
         "collect minima across visited nodes per query point",
         "answer <- minima per query confirmed along tree paths",
     ],
