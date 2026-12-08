@@ -210,8 +210,7 @@ const module: AlgorithmModule = {
         "sort the left and right halves recursively",
         "append an infinite sentinel to each sorted half",
         "repeatedly take the smaller front into the output",
-        "copy the remaining real keys once a sentinel appears",
-        "write the merged run back into the array",
+        "copy the remaining real keys once a sentinel appears; write the merged run back into the array",
         "done: the whole array is sorted",
     ],
 };
