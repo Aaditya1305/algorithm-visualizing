@@ -181,7 +181,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(n, inside, grammar.start, length, length),
             edges: [],
             description: `Spans of length ${length} combined over every split and binary rule.`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { n, rows: n, cols: n, probability: 0, nts: nts.join(","), ntCount: nts.length, inside: flatInside() },
         };
@@ -194,7 +194,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(n, inside, grammar.start, n, -1),
         edges: [],
         description: `Probability that the start symbol derives "${word}" is ${probability.toFixed(6)}.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "grid",
         meta: { n, rows: n, cols: n, probability, nts: nts.join(","), ntCount: nts.length, inside: flatInside() },
     };
@@ -235,10 +235,8 @@ const module: AlgorithmModule = {
     pseudocode: [
         "collect the nonterminals from the grammar rules",
         "initialize length-one spans from the terminal productions",
-        "for each longer span length enumerate all spans of that length",
-        "for each split and binary rule multiply the two child inside values",
-        "add the weighted product to the parent span's inside value",
-        "repeat until spans of the full word are computed",
+        "for each longer span length enumerate all spans of that length; for each split and binary rule multiply the two child inside values",
+        "add the weighted product to the parent span's inside value; repeat until spans of the full word are computed",
         "done: report the start symbol's full-span probability",
     ],
 };
