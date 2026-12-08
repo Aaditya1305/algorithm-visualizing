@@ -105,7 +105,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `dp[${a}] = dp[${a - used}] + 1 = ${best} using coin ${used}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { amount },
         };
@@ -117,7 +117,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([[`0,${amount}`, "sorted"]])),
         edges: [],
         description: `Traceback: min coins for ${amount} = ${answer > amount ? "unreachable" : answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -154,12 +154,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0] <- 0 and dp[a] <- infinity for a > 0",
-        "dp[a] holds fewest coins making amount a",
-        "dp[a] <- 1 + min over coins c <= a of dp[a - c]",
+        "dp[a] holds fewest coins making amount a; dp[a] <- 1 + min over coins c <= a of dp[a - c]",
         "iterate amounts from 1 to amount in increasing order",
         "try every coin denomination fitting the current amount",
-        "keep the minimum coin count plus its chosen coin",
-        "answer <- dp[amount] with coins reconstructed via parent picks",
+        "keep the minimum coin count plus its chosen coin; answer <- dp[amount] with coins reconstructed via parent picks",
     ],
 };
 
