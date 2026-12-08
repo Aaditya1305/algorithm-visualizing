@@ -104,7 +104,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, compareStates),
                     edges: [],
                     description: `Gap ${gap}: comparing key ${key} with ${left} one gap to the left.`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 2,
                     layout: "array",
                     meta: { comparisons, shifts, gap, gaps },
                 };
@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, shiftStates),
                     edges: [],
                     description: `Gap ${gap}: shifting ${left} right by ${gap} positions.`,
-                    codeLineNumber: 4,
+                    codeLineNumber: 3,
                     layout: "array",
                     meta: { comparisons, shifts, gap, gaps },
                 };
@@ -141,7 +141,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, finalStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${shifts} shifts using Tokuda's gaps.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, shifts, gaps },
     };
@@ -182,11 +182,9 @@ const module: AlgorithmModule = {
     pseudocode: [
         "build Tokuda's 2.25 gaps down to 1",
         "begin a pass with the next gap",
-        "pick a key and compare across the gap",
-        "if the left element is larger, shift it right by gap",
+        "pick a key and compare across the gap; if the left element is larger, shift it right by gap",
         "insert the key and advance to the next index",
-        "move to a smaller gap after finishing the pass",
-        "done: array is fully sorted",
+        "move to a smaller gap after finishing the pass; done: array is fully sorted",
     ],
 };
 
