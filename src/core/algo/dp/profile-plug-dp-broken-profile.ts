@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Column ${c} closed: dp[${c + 1}][0] = ${dp[c + 1]?.[0]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { ...gridMeta },
         };
@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${cols},0`, "sorted"]])),
         edges: [],
         description: `Traceback: ${answer} domino tilings of ${rows}x${cols}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { ...gridMeta, answer },
     };
@@ -169,12 +169,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[col][mask] <- 0 with dp[0][0] <- 1",
-        "mask holds plug overhang into the next column",
-        "dp[col][next] <- sum over valid fillings from (col, mask)",
+        "mask holds plug overhang into the next column; dp[col][next] <- sum over valid fillings from (col, mask)",
         "process columns left to right expanding plug states",
         "each cell branches on place-right, place-down, or fill",
-        "propagate counts into next-column mask configurations",
-        "answer <- dp[cols][0] as tilings with empty overhang",
+        "propagate counts into next-column mask configurations; answer <- dp[cols][0] as tilings with empty overhang",
     ],
 };
 
