@@ -283,7 +283,12 @@ onBeforeUnmount(() => {
                 <ControlsBar />
             </main>
 
-            <aside v-if="!isEmbed" class="info-area">
+            <aside
+                v-if="!isEmbed"
+                class="info-area"
+                tabindex="0"
+                aria-label="Algorithm details"
+            >
                 <ComparePanel v-if="showCompare" />
                 <SharePanel v-if="showShare" />
                 <CodeExport v-if="showExport" />
