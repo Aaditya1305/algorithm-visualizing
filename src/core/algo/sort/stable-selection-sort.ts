@@ -84,7 +84,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(items),
             edges: [],
             description: "Empty array: nothing to sort, so the stable result is empty.",
-            codeLineNumber: 5,
+            codeLineNumber: 4,
             layout: "array",
             meta: { comparisons, shifts, n: 0 },
         };
@@ -110,7 +110,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(items, states),
                 edges: [],
                 description: `Scanning position ${j}: value ${candidate.value}, smallest so far ${(items[minIndex] as Tagged).value} at ${minIndex}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons, shifts, minIndex, scan: j },
             };
@@ -133,7 +133,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(items, states),
                 edges: [],
                 description: `Rotated the minimum ${minimum.value} from ${minIndex} to ${i}; ${shifts} shift(s) so far keep equal keys in order.`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "array",
                 meta: { comparisons, shifts, minIndex },
             };
@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(items, done),
             edges: [],
             description: `Position ${i} is final with value ${(items[i] as Tagged).value}; the sorted prefix now has ${i + 1} element(s).`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, shifts, prefix: i + 1 },
         };
@@ -164,7 +164,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted with ${comparisons} comparison(s) and ${shifts} shift(s); equal keys kept their input order.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, shifts, n: items.length },
     };
@@ -204,8 +204,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "tag each value with its original position",
-        "for i from 0 to n-2, find the minimum in the suffix i..n-1",
-        "compare each candidate value with the smallest seen so far",
+        "for i from 0 to n-2: compare each candidate value with the smallest seen so far",
         "rotate the minimum left by shifting the middle values right",
         "the prefix through i is now final and stable",
         "done: report the sorted, stable array",
