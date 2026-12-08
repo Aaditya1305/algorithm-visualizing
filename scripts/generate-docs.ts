@@ -386,6 +386,7 @@ function pageHead(
     description: string,
     ogType: string,
     structuredData: unknown,
+    image?: string,
 ): HeadTag[] {
     return [
         ["meta", { name: "description", content: description }],
@@ -395,6 +396,12 @@ function pageHead(
         ["meta", { property: "og:title", content: title }],
         ["meta", { property: "og:description", content: description }],
         ["meta", { property: "og:url", content: DOCS_BASE_URL }],
+        ...(image
+            ? ([
+                  ["meta", { property: "og:image", content: image }],
+                  ["meta", { name: "twitter:image", content: image }],
+              ] satisfies HeadTag[])
+            : []),
         ["meta", { name: "twitter:card", content: "summary_large_image" }],
         ["meta", { name: "twitter:title", content: title }],
         ["meta", { name: "twitter:description", content: description }],
@@ -466,7 +473,7 @@ function renderCategoryPage(id: string, items: AlgorithmMeta[]): string {
         `${items.length} ${items.length === 1 ? "algorithm" : "algorithms"} in this category, each with pseudocode, ` +
         `complexity, and a replayable visualization. See [all categories](/).\n\n` +
         `## Algorithms\n\n${list}\n`;
-    return frontmatter(title, description, pageHead(title, description, "website", structuredData)) + body;
+    return frontmatter(title, description, pageHead(title, description, "website", structuredData, `${DOCS_BASE_URL}media/og-categories/${id}.png`)) + body;
 }
 
 function renderPseudocode(lines: string[] | undefined): string {
@@ -572,6 +579,298 @@ function renderAlgorithmPage(
 /* Config generation                                                   */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* Curated learning paths and articles                                 */
+/* ------------------------------------------------------------------ */
+
+interface LearningPath {
+    slug: string;
+    title: string;
+    summary: string;
+    intro: string;
+    steps: { heading: string; text: string; algorithms: string[] }[];
+}
+
+const LEARNING_PATHS: LearningPath[] = [
+    {
+        slug: "sorting",
+        title: "Sorting in 10 minutes",
+        summary: "From bubble sort to radix sort: what each one does differently and when it matters.",
+        intro:
+            "Sorting is the best first stop in this catalog: every algorithm solves the same problem, so the differences you see on screen are purely about strategy. Open each one, step through it, and watch where the work goes.",
+        steps: [
+            {
+                heading: "Start with the simple comparisons",
+                text: "Bubble, insertion, and selection sort are all quadratic, but they move data in very different ways. Bubble sort swaps neighbors, insertion sort shifts a growing sorted prefix, and selection sort finds the minimum and places it once.",
+                algorithms: ["bubble-sort", "insertion-sort", "selection-sort"],
+            },
+            {
+                heading: "Meet divide and conquer",
+                text: "Merge sort splits until the pieces are trivial, then merges sorted runs. Quick sort partitions first and recurses. Watch how the frame captions change from splitting to combining.",
+                algorithms: ["merge-sort-top-down", "quick-sort-lomuto", "quick-sort-hoare"],
+            },
+            {
+                heading: "Use a heap",
+                text: "Heap sort turns the array into a binary heap and repeatedly extracts the maximum. It is the first algorithm here whose interesting work happens in a tree-shaped structure.",
+                algorithms: ["heap-sort", "binary-heap"],
+            },
+            {
+                heading: "Break the comparison barrier",
+                text: "Counting sort and radix sort do not compare elements at all. They exploit the structure of the keys, which is why they can beat the n log n comparison bound.",
+                algorithms: ["counting-sort", "radix-sort-lsd"],
+            },
+        ],
+    },
+    {
+        slug: "graphs",
+        title: "Graph algorithms from zero",
+        summary: "Traversal, shortest paths, minimum spanning trees, and topological order.",
+        intro:
+            "Graphs show up everywhere: maps, dependencies, networks, and state spaces. These algorithms build on each other, so follow the order and keep a graph on screen while you read.",
+        steps: [
+            {
+                heading: "Traverse first",
+                text: "Breadth-first search explores in rings; depth-first search dives and backtracks. Every later algorithm is a variation on one of these two shapes.",
+                algorithms: ["bfs", "dfs-recursive", "dfs-iterative"],
+            },
+            {
+                heading: "Order the work",
+                text: "Topological sort only makes sense on a DAG. Kahn's algorithm peels off zero-degree nodes; the DFS version finishes nodes in reverse postorder.",
+                algorithms: ["topological-sort-kahn", "topological-sort-dfs"],
+            },
+            {
+                heading: "Find the cheapest routes",
+                text: "Dijkstra assumes non-negative weights, Bellman-Ford tolerates negative edges and detects cycles, Floyd-Warshall gives all pairs, and A* adds a heuristic.",
+                algorithms: ["dijkstra-heap", "bellman-ford", "floyd-warshall", "a-star"],
+            },
+            {
+                heading: "Connect everything",
+                text: "Kruskal sorts edges and grows a forest with union-find, while Prim grows one tree from a start node with a priority queue.",
+                algorithms: ["kruskal", "prim-heap"],
+            },
+        ],
+    },
+    {
+        slug: "dynamic-programming",
+        title: "Dynamic programming intuition",
+        summary: "Memoization, tabulation, and the classic problems that teach both.",
+        intro:
+            "Dynamic programming is recursion plus memory. The catalog has hundreds of DP modules; these six teach the pattern that the rest reuse.",
+        steps: [
+            {
+                heading: "Overlapping subproblems",
+                text: "Fibonacci is the smallest example: naive recursion recomputes the same values. Watch the frame buffer grow, then compare with fast doubling.",
+                algorithms: ["fibonacci-fast-doubling"],
+            },
+            {
+                heading: "Two strings, one table",
+                text: "Longest common subsequence and edit distance both fill a grid where each cell depends on its neighbors. The difference is the recurrence, not the shape.",
+                algorithms: ["lcs", "edit-distance"],
+            },
+            {
+                heading: "Sequences and choices",
+                text: "Longest increasing subsequence and knapsack show the two common state designs: a state per position, and a state per budget.",
+                algorithms: ["lis", "knapsack-01", "coin-change-min-coins"],
+            },
+            {
+                heading: "When the table needs structure",
+                text: "Segment trees answer range queries over DP values. Once the plain table is clear, this is the next step.",
+                algorithms: ["segment-tree-iterative"],
+            },
+        ],
+    },
+];
+
+const BLOG_POSTS: { slug: string; title: string; date: string; summary: string; body: string }[] = [
+    {
+        slug: "testing-3000-algorithms",
+        title: "How 9,408 tests keep a 3,000-algorithm catalog honest",
+        date: "2026-12-08",
+        summary: "Every module ships with its own test. Here is what those tests actually check.",
+        body: [
+            "A catalog this large has one obvious failure mode: a module that looks right, renders something, and is quietly wrong. The defense is a companion test beside every module, and the tests check three things.",
+            "First, frame shape. Each yielded frame must use a layout that matches its entity types, with finite coordinates and no NaN or Infinity positions. A renderer should never have to defend against a broken frame.",
+            "Second, termination. Generators are drained with a cap. An algorithm that loops forever fails the test instead of hanging the suite.",
+            "Third, correctness against a brute-force or property check where one exists. Sorting outputs are compared with a reference sort, graph results with a small exhaustive search, and numeric routines with known identities.",
+            "On top of the per-module tests, a generated manifest test compares every metadata entry with the live module. That catches the drift that happens when a module is renamed or edited without regenerating the manifest.",
+            "The lesson is not that tests make the catalog perfect. It is that the cost of adding a wrong algorithm stays high, which is what keeps a large catalog worth trusting.",
+        ].join("\n\n"),
+    },
+    {
+        slug: "generators-not-animations",
+        title: "Why every algorithm is a generator, not an animation",
+        date: "2026-12-08",
+        summary: "Deterministic frames make playback, sharing, and comparison fall out for free.",
+        body: [
+            "Most visualizers animate directly: a timer mutates the canvas. That design makes stepping backward, sharing a specific moment, and comparing two runs hard, because the only state that exists is the current pixel.",
+            "Here each algorithm is a generator that yields a VisualFrame. A StepEngine drains the generator into a buffer once, then playback is just a pointer moving over that buffer. Stepping back is decrementing an index.",
+            "Once frames are data, three features become cheap. Deep links encode the algorithm and step. Compare mode pairs two buffers and advances both pointers. Code export reads the same metadata the canvas uses.",
+            "The tradeoff is memory: the whole run is materialized. In practice a frame is small, and the cap enforced by the engine keeps pathological runs from exhausting it.",
+            "The design rule generalizes: if the interesting output is data, make the algorithm produce data, and let every consumer (canvas, URL, tests, export) read it.",
+        ].join("\n\n"),
+    },
+    {
+        slug: "seven-renderers-one-canvas",
+        title: "Designing seven renderers for one canvas",
+        date: "2026-12-08",
+        summary: "Arrays, grids, trees, graphs, text, matrices, and point clouds share one frame contract.",
+        body: [
+            "A single canvas has to draw a bubble sort, a quadtree, a finite automaton, and a point cloud. The frame contract is what makes that tractable: each frame declares a layout, entities, edges, labels, and overlays in plain data.",
+            "Layout engines are the first half. They turn a logical structure into positions: an array into a row, a tree into levels, a graph into a force-directed or layered arrangement. Renderers are the second half, and they only know how to paint primitives.",
+            "The split pays off in tests. A layout can be tested without a browser by asserting positions and bounds, and a renderer can be tested against a synthetic frame. The tree layout and label fitting have unit tests for exactly this reason.",
+            "The cost is an extra indirection. When a new algorithm needs a new shape, you extend the contract instead of hacking a renderer. That is the right trade for a catalog this broad.",
+        ].join("\n\n"),
+    },
+];
+
+/** @returns Links to algorithm pages for a learning step. */
+function algorithmList(ids: string[]): string {
+    const byId = new Map(MANIFEST.map((meta) => [meta.id, meta]));
+    return ids
+        .map((id) => {
+            const meta = byId.get(id);
+            return meta ? `- [${meta.name}](/algorithms/${id}/) - ${meta.complexity.time} time` : "";
+        })
+        .filter(Boolean)
+        .join("\n");
+}
+
+/** @returns Every algorithm id referenced by the curated content. */
+function curatedAlgorithmIds(): string[] {
+    return [
+        ...LEARNING_PATHS.flatMap((path) => path.steps.flatMap((step) => step.algorithms)),
+    ];
+}
+
+function renderLearningIndex(): string {
+    const cards = LEARNING_PATHS.map(
+        (path) => `## [${path.title}](/learn/${path.slug}/)\n\n${path.summary}\n`,
+    ).join("\n");
+    return (
+        frontmatter("Learning paths", "Guided routes through the algorithm catalog.", []) +
+        `# Learning paths\n\n${cards}`
+    );
+}
+
+function renderLearningPath(path: LearningPath): string {
+    const steps = path.steps
+        .map(
+            (step) =>
+                `## ${step.heading}\n\n${step.text}\n\n${algorithmList(step.algorithms)}\n`,
+        )
+        .join("\n");
+    return (
+        frontmatter(path.title, path.summary, []) +
+        `# ${path.title}\n\n${path.intro}\n\n${steps}\n` +
+        `Back to [all learning paths](/learn/), or open the [live visualizer](${VISUALIZER_URL}).\n`
+    );
+}
+
+function renderBlogIndex(): string {
+    const posts = BLOG_POSTS.map(
+        (post) =>
+            `## [${post.title}](/blog/${post.slug}/)\n\n${post.date} - ${post.summary}\n`,
+    ).join("\n");
+    return (
+        frontmatter("Articles", "Design and engineering notes from the project.", []) +
+        `# Articles\n\n${posts}`
+    );
+}
+
+function renderBlogPost(post: (typeof BLOG_POSTS)[number]): string {
+    return (
+        frontmatter(post.title, post.summary, []) +
+        `# ${post.title}\n\n${post.date}\n\n${post.body}\n\n` +
+        `[Back to all articles](/blog/)\n`
+    );
+}
+
+/** @returns A plain-text map of the site for AI assistants (the llms.txt convention). */
+function renderLlmsTxt(categories: [string, AlgorithmMeta[]][]): string {
+    const learning = LEARNING_PATHS.map(
+        (path) => `- [${path.title}](${DOCS_BASE_URL}learn/${path.slug}/): ${path.summary}`,
+    ).join("\n");
+    const articles = BLOG_POSTS.map(
+        (post) => `- [${post.title}](${DOCS_BASE_URL}blog/${post.slug}/): ${post.summary}`,
+    ).join("\n");
+    const categoryLines = categories
+        .map(
+            ([id, items]) =>
+                `- [${categoryLabel(id)}](${DOCS_BASE_URL}categories/${id}/): ${items.length} algorithms`,
+        )
+        .join("\n");
+    return `# Algorithm Visualization Engine
+
+> A free, offline-capable interactive visualizer for ${MANIFEST.length} algorithms across ${categories.length} computer science categories, with step-by-step frames, pseudocode, and structured writeups.
+
+The live app is at ${VISUALIZER_URL} and the source is at ${GITHUB_URL}.
+Every algorithm has a documentation page at ${DOCS_BASE_URL}algorithms/<id>/ with its
+complexity, pseudocode, description, education writeup, and default input.
+
+## Learning paths
+
+${learning}
+
+## Articles
+
+${articles}
+
+## Categories
+
+${categoryLines}
+`;
+}
+
+/** Escape the five XML entities so generated feed content is always valid. */
+function escapeXml(value: string): string {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+}
+
+/** @returns An RSS 2.0 feed of the curated learning paths and articles. */
+function renderFeed(): string {
+    const items = [
+        ...BLOG_POSTS.map((post) => ({
+            title: post.title,
+            link: `${DOCS_BASE_URL}blog/${post.slug}/`,
+            description: post.summary,
+            date: post.date,
+        })),
+        ...LEARNING_PATHS.map((path) => ({
+            title: path.title,
+            link: `${DOCS_BASE_URL}learn/${path.slug}/`,
+            description: path.summary,
+            date: "2026-12-08",
+        })),
+    ];
+    const entries = items
+        .map(
+            (item) => `        <item>
+            <title>${escapeXml(item.title)}</title>
+            <link>${escapeXml(item.link)}</link>
+            <guid isPermaLink="true">${escapeXml(item.link)}</guid>
+            <description>${escapeXml(item.description)}</description>
+            <pubDate>${new Date(`${item.date}T00:00:00Z`).toUTCString()}</pubDate>
+        </item>`,
+        )
+        .join("\n");
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+    <channel>
+        <title>${SITE_NAME}</title>
+        <link>${DOCS_BASE_URL}</link>
+        <description>Learning paths and articles about algorithm visualization.</description>
+        <language>en-us</language>
+${entries}
+    </channel>
+</rss>
+`;
+}
+
 function generateConfig(categories: [string, AlgorithmMeta[]][], nav: unknown[], sidebar: unknown[]): string {
     const siteDescription = truncate(
         `A free reference of ${MANIFEST.length} algorithms across ${categories.length} categories, with pseudocode, complexity analysis, and interactive visualizations.`,
@@ -641,6 +940,16 @@ export default defineConfig({
         sidebar: ${j(sidebar)},
         search: { provider: "local" },
         outline: [2, 3],
+        lastUpdated: true,
+        editLink: {
+            pattern: ${j(`${GITHUB_URL}/issues/new?labels=documentation&title=Docs%20feedback:%20:path`)},
+            text: "Suggest an edit",
+        },
+        footer: {
+            message: "Free and open source, released under the MIT license.",
+            copyright: "Copyright 2026 Richard Jiang",
+        },
+        socialLinks: [{ icon: "github", link: ${j(GITHUB_URL)} }],
     },
     vite: {
         build: { chunkSizeWarningLimit: 5000 },
@@ -709,6 +1018,9 @@ function verify(
 ): string[] {
     const problems: string[] = [];
     const manifestIds = new Set(MANIFEST.map((meta) => meta.id));
+    for (const id of curatedAlgorithmIds()) {
+        if (!manifestIds.has(id)) problems.push(`curated content references unknown algorithm: ${id}`);
+    }
 
     const algorithmIds = new Set(
         [...files.keys()]
@@ -749,7 +1061,8 @@ function verify(
         }
     }
 
-    const expectedPages = 1 + categories.length + MANIFEST.length;
+    const expectedPages =
+        1 + categories.length + MANIFEST.length + LEARNING_PATHS.length + BLOG_POSTS.length + 2;
     if (routes.size !== expectedPages) {
         problems.push(`generated ${routes.size} routes, expected ${expectedPages}`);
     }
@@ -778,13 +1091,64 @@ async function main(): Promise<void> {
         routes.add(`/algorithms/${meta.id}/`);
     }
 
+    // Curated pages: learning paths and articles. They are additive to the
+    // generated catalog and are counted in the route verification below.
+    files.set("learn/index.md", renderLearningIndex());
+    routes.add("/learn/");
+    for (const path of LEARNING_PATHS) {
+        files.set(`learn/${path.slug}/index.md`, renderLearningPath(path));
+        routes.add(`/learn/${path.slug}/`);
+    }
+    files.set("blog/index.md", renderBlogIndex());
+    routes.add("/blog/");
+    for (const post of BLOG_POSTS) {
+        files.set(`blog/${post.slug}/index.md`, renderBlogPost(post));
+        routes.add(`/blog/${post.slug}/`);
+    }
+    files.set(
+        "404.md",
+        frontmatter("Page not found", "The page you requested does not exist.", []) +
+            `# Page not found\n\nThat page does not exist. Try the [home page](/) or [browse a category](/categories/sorting/).\n`,
+    );
+
     const nav = [
         { text: "Home", link: "/" },
+        {
+            text: "Learn",
+            items: [
+                { text: "All learning paths", link: "/learn/" },
+                ...LEARNING_PATHS.map((path) => ({
+                    text: path.title,
+                    link: `/learn/${path.slug}/`,
+                })),
+            ],
+        },
+        { text: "Articles", link: "/blog/" },
         { text: "Live visualizer", link: VISUALIZER_URL },
         { text: "GitHub", link: GITHUB_URL },
     ];
     const sidebar = [
         { text: "Home", link: "/" },
+        {
+            text: "Learn",
+            items: [
+                { text: "Learning paths", link: "/learn/" },
+                ...LEARNING_PATHS.map((path) => ({
+                    text: path.title,
+                    link: `/learn/${path.slug}/`,
+                })),
+            ],
+        },
+        {
+            text: "Articles",
+            items: [
+                { text: "All articles", link: "/blog/" },
+                ...BLOG_POSTS.map((post) => ({
+                    text: post.title,
+                    link: `/blog/${post.slug}/`,
+                })),
+            ],
+        },
         ...categories.map(([id, items]) => ({
             text: `${categoryLabel(id)} (${items.length})`,
             collapsed: true,
@@ -822,6 +1186,26 @@ async function main(): Promise<void> {
         );
     } catch {
         // The OG image is optional; VitePress still builds without it.
+    }
+
+    // Machine-readable pointers for AI assistants and feed readers.
+    const publicDir = path.join(DOCS_DIR, "public");
+    await mkdir(publicDir, { recursive: true });
+    await writeFile(path.join(publicDir, "llms.txt"), renderLlmsTxt(categories), "utf8");
+    await writeFile(path.join(publicDir, "feed.xml"), renderFeed(), "utf8");
+
+    // Per-category social cards, generated by scripts/gen-og-images.ts.
+    const categoryMediaDir = path.join(publicDir, "media/og-categories");
+    await mkdir(categoryMediaDir, { recursive: true });
+    for (const id of new Set(MANIFEST.map((meta) => meta.category))) {
+        try {
+            await copyFile(
+                path.join(ROOT, "public/media/og-categories", `${id}.png`),
+                path.join(categoryMediaDir, `${id}.png`),
+            );
+        } catch {
+            // A missing card only costs the richer preview; the page still builds.
+        }
     }
 
     const problems = verify(files, routes, categories, sidebarLinks);
