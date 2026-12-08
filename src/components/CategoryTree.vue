@@ -11,8 +11,8 @@
  * trivial here because there are exactly two levels (category → algorithm).
  */
 
-import { computed, ref } from "vue";
-import { getAllAlgorithms } from "@/core";
+import { computed, onBeforeUnmount, ref } from "vue";
+import { getAllAlgorithms, prefetchAlgorithm } from "@/core";
 import type { AlgorithmMeta } from "@/core/manifest";
 import { useVisualizerStore } from "@/stores/visualizer";
 import { CATEGORY_LABELS } from "@/composables/categories";
@@ -79,6 +79,30 @@ function toggleCategory(category: AlgorithmCategory): void {
     openCategories.value = next;
 }
 
+/** Pending hover prefetch, cancelled when the pointer leaves quickly. */
+let prefetchTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Warm an algorithm's code chunk after a short hover or on keyboard focus. */
+function schedulePrefetch(id: string): void {
+    if (prefetchTimer) {
+        clearTimeout(prefetchTimer);
+    }
+    prefetchTimer = setTimeout(() => {
+        prefetchTimer = null;
+        prefetchAlgorithm(id);
+    }, 120);
+}
+
+/** Cancel a hover prefetch that never fired. */
+function cancelPrefetch(): void {
+    if (prefetchTimer) {
+        clearTimeout(prefetchTimer);
+        prefetchTimer = null;
+    }
+}
+
+onBeforeUnmount(cancelPrefetch);
+
 </script>
 
 <template>
@@ -102,6 +126,10 @@ function toggleCategory(category: AlgorithmCategory): void {
                         class="leaf"
                         :class="{ selected: store.algorithmId === module.id }"
                         @click="store.loadAlgorithm(module.id)"
+                        @mouseenter="schedulePrefetch(module.id)"
+                        @mouseleave="cancelPrefetch"
+                        @focus="schedulePrefetch(module.id)"
+                        @blur="cancelPrefetch"
                     >
                         {{ module.name }}
                     </button>
@@ -159,6 +187,14 @@ function toggleCategory(category: AlgorithmCategory): void {
     list-style: none;
     margin: 0 0 var(--spacing-1) 0;
     padding: 0 0 0 var(--spacing-4);
+}
+
+/* Large categories can put hundreds of rows in the DOM. content-visibility
+   lets the browser skip layout and paint for off-screen rows while keeping
+   them in the accessibility tree and in find-in-page. */
+.leaf-list li {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 30px;
 }
 
 .leaf {

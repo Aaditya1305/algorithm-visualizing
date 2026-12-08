@@ -21,16 +21,37 @@ import { LOADERS, MANIFEST, type AlgorithmMeta } from "./manifest";
 const moduleCache = new Map<string, AlgorithmModule>();
 
 /**
- * Look up an algorithm's metadata by its kebab-case id.
+ * Id and category indexes over the manifest.
  *
- * Synchronous and allocation-free after startup: metadata is plain data,
- * so the sidebar, search, and info panel never wait on code fetching.
+ * The sidebar, store, and quiz code look algorithms up by id on every frame
+ * and filter by category constantly; a linear scan over the manifest is
+ * wasteful at 3,000 entries and twice as wasteful at 6,000. Built once at
+ * startup because the manifest is immutable.
+ */
+const byId = new Map<string, AlgorithmMeta>(MANIFEST.map((meta) => [meta.id, meta]));
+const byCategory = new Map<string, AlgorithmMeta[]>();
+for (const meta of MANIFEST) {
+    const list = byCategory.get(meta.category) ?? [];
+    list.push(meta);
+    byCategory.set(meta.category, list);
+}
+
+/**
+ * Look up an algorithm's metadata by its kebab-case id.
  *
  * @param id The algorithm identifier, e.g. `"bubble-sort"`.
  * @returns The matching metadata, or `null` when unknown.
  */
 export function getAlgorithm(id: string): AlgorithmMeta | null {
-    return MANIFEST.find((m) => m.id === id) ?? null;
+    return byId.get(id) ?? null;
+}
+
+/**
+ * @param category A category slug such as `"sorting"`.
+ * @returns The metadata for every algorithm in that category.
+ */
+export function getCategoryAlgorithms(category: string): AlgorithmMeta[] {
+    return byCategory.get(category) ?? [];
 }
 
 /**
@@ -58,4 +79,21 @@ export async function loadAlgorithmModule(id: string): Promise<AlgorithmModule |
     const module = (await loader()).default;
     moduleCache.set(id, module);
     return module;
+}
+
+/**
+ * Warm the code chunk for an algorithm without running it.
+ *
+ * Called on hover or focus in the sidebar so the click that follows feels
+ * instant. Failures are ignored: a prefetch must never surface an error.
+ *
+ * @param id The algorithm identifier.
+ */
+export function prefetchAlgorithm(id: string): void {
+    if (moduleCache.has(id) || !LOADERS[id]) {
+        return;
+    }
+    void loadAlgorithmModule(id).catch(() => {
+        // Prefetch is best-effort; the real load reports its own failure.
+    });
 }
