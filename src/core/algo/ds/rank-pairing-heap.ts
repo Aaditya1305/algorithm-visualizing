@@ -24,7 +24,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Every half-tree node is a circle labelled `key·r<rank>`.
+ *   - Every half-tree node is a circle labeled `key·r<rank>`.
  *   - Edges are parent → child links.
  *   - Roots of the root list carry no incoming edge.
  *   - Two roots being linked are YELLOW (comparing); the winner is GREEN.

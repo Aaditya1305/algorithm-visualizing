@@ -23,7 +23,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Every slot is a cell labelled key and control byte.
+ *   - Every slot is a cell labeled key and control byte.
  *   - Slots in the current probe group are YELLOW (comparing).
  *   - The matching or newly written slot is GREEN (sorted).
  *

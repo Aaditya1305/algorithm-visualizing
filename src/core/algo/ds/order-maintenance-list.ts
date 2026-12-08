@@ -21,7 +21,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Each item is a cell labelled `key:label`, left to right in list order.
+ *   - Each item is a cell labeled `key:label`, left to right in list order.
  *   - The item just inserted or compared is GREEN (sorted).
  *   - A relabeled window is YELLOW (highlight).
  *

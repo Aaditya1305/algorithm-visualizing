@@ -23,7 +23,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Every node is a circle labelled `key` (or `key×` when marked).
+ *   - Every node is a circle labeled `key` (or `key×` when marked).
  *   - Edges are next pointers; H and T are the sentinels.
  *   - The current predecessor is BLUE (active), the current node YELLOW.
  *   - Marked nodes are RED (error); a freshly linked node is GREEN.

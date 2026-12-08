@@ -23,7 +23,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Control points are nodes labelled P0..Pn.
+ *   - Control points are nodes labeled P0..Pn.
  *   - Each level is a polyline of nodes joined by edges.
  *   - The edge being interpolated is PINK (highlight).
  *   - The freshly computed point is YELLOW (comparing).

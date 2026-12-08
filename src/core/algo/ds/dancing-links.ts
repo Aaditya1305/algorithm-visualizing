@@ -21,7 +21,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Every matrix entry is a cell labelled 1 or · at (row, column).
+ *   - Every matrix entry is a cell labeled 1 or · at (row, column).
  *   - The chosen column is YELLOW (comparing); a chosen row is GREEN.
  *   - Columns removed by cover are dimmed (visited).
  *
