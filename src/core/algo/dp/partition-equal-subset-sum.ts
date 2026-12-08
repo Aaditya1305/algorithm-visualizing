@@ -84,7 +84,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, rows, cols, 0, 0, false),
         edges: [],
         description: `Total is ${total}; target half-sum is ${target}. Cell (0,0) starts reachable.`,
-        codeLineNumber: 3,
+        codeLineNumber: 2,
         layout: "grid",
         meta: { rows, cols, target, canPartition: false, cellsComputed: 1 },
     };
@@ -116,7 +116,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, rows, cols, i, s, false),
                 edges: [],
                 description: `Row ${i}, sum ${s}: value ${value} gives ${includeValue ? "a" : "no"} new way; reachable = ${dp[i]![s]}.`,
-                codeLineNumber: 4,
+                codeLineNumber: 3,
                 layout: "grid",
                 meta: { rows, cols, target, canPartition: false, cellsComputed },
             };
@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         description: canPartition
             ? `Equal partition exists: a subset sums to ${target}, the other half also sums to ${target}.`
             : `No equal partition exists: target sum ${target} is not reachable with ${values.length} values.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows, cols, target, canPartition, cellsComputed },
     };
@@ -173,11 +173,9 @@ const module: AlgorithmModule = {
     pseudocode: [
         "sum all values and set target to half the total",
         "if the total is odd, an equal split is impossible",
-        "let dp[i][s] mean a subset of the first i values sums to s",
-        "set dp[0][0] true and all other entries false",
+        "let dp[i][s] mean a subset of the first i values sums to s; set dp[0][0] true and all other entries false",
         "for each value: copy old sums and add the value to them",
-        "after the last row, check whether the target is reachable",
-        "done: report whether an equal partition exists",
+        "after the last row, check whether the target is reachable; done: report whether an equal partition exists",
     ],
 };
 
