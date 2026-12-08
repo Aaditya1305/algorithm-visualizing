@@ -9,7 +9,7 @@
  * (copy, config shape, and CSS).
  */
 
-import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { LOADERS, MANIFEST, type AlgorithmMeta } from "../src/core/manifest.ts";
@@ -1255,11 +1255,21 @@ async function main(): Promise<void> {
                 path.join(categoryMediaDir, `${id}.png`),
             );
         } catch {
-            // A missing card only costs the richer preview; the page still builds.
+            // The verification below reports every missing category card.
         }
     }
 
     const problems = verify(files, routes, categories, sidebarLinks);
+    for (const output of [
+        "llms.txt",
+        "feed.xml",
+        ...categories.map(([id]) => `media/og-categories/${id}.png`),
+    ]) {
+        const info = await stat(path.join(publicDir, output)).catch(() => null);
+        if (!info?.isFile() || info.size === 0) {
+            problems.push(`missing or empty generated file: public/${output}`);
+        }
+    }
     if (problems.length > 0) {
         console.error("Verification FAILED:");
         for (const problem of problems.slice(0, 50)) console.error(`  - ${problem}`);
