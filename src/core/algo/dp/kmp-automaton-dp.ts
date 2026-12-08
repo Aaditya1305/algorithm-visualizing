@@ -173,7 +173,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(ways, states),
                 edges: [],
                 description: `State ${q} at length ${l} has ${count} prefixes; expand each character.`,
-                codeLineNumber: 3,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { rows: length + 1, cols: m + 1, l, q },
             };
@@ -191,7 +191,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `${count} strings of length ${length} avoid "${pattern}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { count, rows: length + 1, cols: m + 1 },
     };
@@ -231,10 +231,8 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "set up ways[0][0] <- 1 and compile the KMP failure links",
-        "ways[l][q] counts length-l prefixes in automaton state q",
-        "for each character c: next <- transition(q, c)",
-        "if next is the accepting state m, drop the string",
+        "set up ways[0][0] <- 1 and compile the KMP failure links; ways[l][q] counts length-l prefixes in automaton state q",
+        "for each character c: next <- transition(q, c); if next is the accepting state m, drop the string",
         "otherwise ways[l+1][next] <- ways[l+1][next] + ways[l][q]",
         "fill lengths in increasing order so each row is final",
         "answer <- sum of ways[L][q] over states q < m",
