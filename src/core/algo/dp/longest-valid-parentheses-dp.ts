@@ -105,7 +105,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...dp]], states),
             edges: [],
             description: `i=${i} ("${s[i]}"): dp[${i}] = ${dp[i]}; best ${best}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -116,7 +116,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...dp]]),
         edges: [],
         description: `Traceback: longest valid run = ${best}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: best },
     };
@@ -153,12 +153,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i] <- 0 as best valid run ending at i",
-        "dp[i] holds longest valid parentheses run ending at i",
-        "dp[i] <- dp[i-1] + 2 + dp[i-dp[i-1]-2] on matching close",
+        "dp[i] holds longest valid parentheses run ending at i; dp[i] <- dp[i-1] + 2 + dp[i-dp[i-1]-2] on matching close",
         "scan closings left to right linking to prior opens",
         "add inner run plus any run adjoining the matched open",
-        "opens contribute zero while extending closings only",
-        "answer <- max(dp) with longest run positions reported",
+        "opens contribute zero while extending closings only; answer <- max(dp) with longest run positions reported",
     ],
 };
 
