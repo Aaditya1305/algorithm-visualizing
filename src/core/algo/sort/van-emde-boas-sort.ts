@@ -260,7 +260,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars([...output, ...remaining], states),
             edges: [],
             description: `Extract-min rank ${valueRank} → ${value}; ${remaining.length} values remain.`,
-            codeLineNumber: 5,
+            codeLineNumber: 3,
             layout: "array",
             meta: { operations, universe },
         };
@@ -275,7 +275,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(output, sortedStates),
         edges: [],
         description: `Array sorted with ${operations} van Emde Boas operations over universe ${universe}.`,
-        codeLineNumber: 8,
+        codeLineNumber: 5,
         layout: "array",
         meta: { operations, universe, values: [...output] },
     };
@@ -292,14 +292,11 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start: map values to ranks, build an empty vEB over [0, 2^k)",
-        "for each value: insert its rank (with multiplicity)",
-        "vEB insert: update min/max, split x into high and low parts",
+        "for each value: insert its rank (with multiplicity); vEB insert: update min/max, split x into high and low parts",
         "if that cluster was empty, insert high into the summary",
-        "recurse into the cluster with the low part",
-        "extract-min: read the vEB minimum rank",
+        "recurse into the cluster with the low part; extract-min: read the vEB minimum rank",
         "emit that value once and decrement its multiplicity",
-        "if the multiplicity hits zero, delete the rank from the vEB",
-        "done: emitted values are in sorted order",
+        "if the multiplicity hits zero, delete the rank from the vEB; done: emitted values are in sorted order",
     ],
     education: {
         intuition:
