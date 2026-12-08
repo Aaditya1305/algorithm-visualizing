@@ -143,7 +143,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([p], states),
             edges: [],
             description: `p(${m}) = ${total} from pentagonal sources [${sources.join(", ")}].`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n, m, value: total },
         };
@@ -155,7 +155,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([p]),
         edges: [],
         description: `Partition numbers p(0..${n}) = [${p.join(", ")}].`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, partitions: p[n] },
     };
@@ -197,12 +197,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up p[0] <- 1 and leave p[1..n] uncomputed",
-        "p[m] counts unordered sums of positive integers equal to m",
-        "for k = 1, 2, ... while a pentagonal index is <= m",
+        "p[m] counts unordered sums of positive integers equal to m; for k = 1, 2, ... while a pentagonal index is <= m",
         "p[m] <- p[m] + (-1)^(k+1) · (p[m - k(3k-1)/2] + p[m - k(3k+1)/2])",
         "the pentagonal theorem supplies the sparse signed series",
-        "compute m in increasing order so every source is final",
-        "answer <- p[n]",
+        "compute m in increasing order so every source is final; answer <- p[n]",
     ],
 };
 
