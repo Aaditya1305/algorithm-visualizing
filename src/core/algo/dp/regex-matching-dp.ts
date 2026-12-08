@@ -108,7 +108,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Row ${i} ("${s[i - 1]}") done; dp[${i}][${m}] = ${dp[i]?.[m] === 1}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n, m },
         };
@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${n},${m}`, "sorted"]])),
         edges: [],
         description: match ? `"${s}" matches "${p}".` : `"${s}" does not match "${p}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { match },
     };
@@ -157,12 +157,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp with empty-row seeded over x* star pairs",
-        "dp[i][j] holds whether s[:i] matches p[:j]",
-        "dp[i][j] <- literal or dot plus star zero-or-more rules",
+        "dp[i][j] holds whether s[:i] matches p[:j]; dp[i][j] <- literal or dot plus star zero-or-more rules",
         "fill rows over s and columns over p in order",
         "stars combine zero-use (two back) with extended use",
-        "dots match any single character like literals",
-        "answer <- dp[n][m] with match result confirmed",
+        "dots match any single character like literals; answer <- dp[n][m] with match result confirmed",
     ],
 };
 
