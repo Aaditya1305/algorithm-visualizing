@@ -137,7 +137,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: picture.entities,
             edges: picture.edges,
             description: `Round ${rounds + 1}: remove ${leaves.length} leaf node(s) [${leaves.join(", ")}] and decrement their neighbors.`,
-            codeLineNumber: 3,
+            codeLineNumber: 1,
             layout: "tree",
             meta: { centers: [], answer: 0, rounds: rounds + 1, removed: [...leaves] },
         };
@@ -164,7 +164,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: final.entities,
         edges: final.edges,
         description: `Centers [${centers.join(", ")}] are the minimum-height roots; the resulting height is ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "tree",
         meta: { centers, answer, rounds, heights },
     };
@@ -203,10 +203,8 @@ const module: AlgorithmModule = {
     visualType: "tree",
     run,
     pseudocode: [
-        "build adjacency lists and initialize every vertex degree",
-        "place all leaves, vertices of degree at most one, in a list",
-        "while more than two vertices remain",
-        "remove the current leaves from the remaining tree",
+        "build adjacency lists and initialize every vertex degree; place all leaves, vertices of degree at most one, in a list",
+        "while more than two vertices remain; remove the current leaves from the remaining tree",
         "decrement neighbor degrees and collect newly exposed leaves",
         "the remaining one or two vertices are the minimum-height centers",
         "report the centers and the height of the rooted tree",
