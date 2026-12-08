@@ -170,7 +170,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: nodes.map((nn) => ({ ...nn })),
                     edges: edges.map((e) => ({ ...e })),
                     description: `mask ${mask.toString(2).padStart(n, "0")} ending at ${vertices[v]} → extend to ${vertices[u]} (cost ${alt}).`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "graph",
                     meta: { mask },
                 };
@@ -231,7 +231,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         description: `Optimal tour ${tourLabels.join(" → ")} with cost ${bestCost}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "graph",
         meta: { bestCost },
     };
@@ -295,12 +295,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up cost matrix for n cities, dp[mask][v] <- infinity",
-        "base dp[1<<start][start] <- 0 for tour starting at start",
-        "dp[mask | (1<<u)][u] <- min(dp[mask][v] + cost[v][u])",
+        "base dp[1<<start][start] <- 0 for tour starting at start; dp[mask | (1<<u)][u] <- min(dp[mask][v] + cost[v][u])",
         "iterate masks in increasing order containing the start city",
         "extend each reachable state to every unvisited city u",
-        "close each full tour with return edge to start city",
-        "answer <- min over v of dp[full][v] + cost[v][start] plus tour path",
+        "close each full tour with return edge to start city; answer <- min over v of dp[full][v] + cost[v][start] plus tour path",
     ],
 };
 
