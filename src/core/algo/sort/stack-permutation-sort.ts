@@ -148,7 +148,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -186,8 +186,7 @@ const module: AlgorithmModule = {
         "push the next element onto the stack",
         "pop while the top matches the next wanted value",
         "record each push and pop decision in order",
-        "scan decisions into final order",
-        "done: output is the sorted permutation",
+        "scan decisions into final order; done: output is the sorted permutation",
     ],
 };
 export default module;
