@@ -9,10 +9,10 @@
  */
 
 import { ref } from "vue";
-import { getAllAlgorithms } from "@/core";
 import { useVisualizerStore } from "@/stores/visualizer";
 import CategoryTree from "./CategoryTree.vue";
 import SearchBar from "./SearchBar.vue";
+import RandomPicker from "./RandomPicker.vue";
 
 const store = useVisualizerStore();
 
@@ -20,24 +20,6 @@ const store = useVisualizerStore();
 const query = ref("");
 
 const REPO_URL = "https://github.com/richie-rich90454/algorithm-visualizing";
-
-/** Open a random algorithm so exploration never dead-ends. */
-function openRandom(): void {
-    const all = getAllAlgorithms();
-    if (all.length === 0) {
-        return;
-    }
-    let index = Math.floor(Math.random() * all.length);
-    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
-        const buffer = new Uint32Array(1);
-        crypto.getRandomValues(buffer);
-        index = buffer[0]! % all.length;
-    }
-    const meta = all[index];
-    if (meta) {
-        void store.loadAlgorithm(meta.id);
-    }
-}
 </script>
 
 <template>
@@ -49,9 +31,7 @@ function openRandom(): void {
             <SearchBar @update="(value: string) => (query = value)" />
         </div>
 
-        <button type="button" class="random-button" @click="openRandom">
-            Surprise me
-        </button>
+        <RandomPicker class="random-picker" @pick="(id: string) => store.loadAlgorithm(id)" />
 
         <!-- The tree re-renders whenever the query changes. -->
         <div class="sidebar-tree">
@@ -90,7 +70,7 @@ function openRandom(): void {
     padding: 0 var(--spacing-4) var(--spacing-3);
 }
 
-.random-button {
+.random-picker {
     margin: 0 var(--spacing-4) var(--spacing-3);
 }
 

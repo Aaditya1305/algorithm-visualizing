@@ -120,6 +120,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow and quality bar.
 | `ArrowLeft` | Step backward |
 | `ArrowRight` | Step forward |
 | `R` | Reset to the first step |
+| `N` | Open a random algorithm |
 | `Ctrl/Cmd+K` | Open the command palette |
 
 Shortcuts are ignored while the search box or another text input has focus.
