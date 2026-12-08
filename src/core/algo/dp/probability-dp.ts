@@ -131,7 +131,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(E, states),
             edges: [],
             description: `E[${k}] = 1 + ½·E[${k + 1}] + ½·E[0] = ${E[k].toFixed(2)}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { target },
         };
@@ -144,7 +144,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(E, finalStates),
         edges: [],
         description: `Expected flips = ${E[0].toFixed(2)}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { target, expected: E[0] },
     };
@@ -183,12 +183,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up E[target] <- 0 as absorbing streak state",
-        "E[k] holds expected flips to reach streak from k heads",
-        "E[k] <- 1 + 0.5*E[k+1] + 0.5*E[0] per flip outcome",
+        "E[k] holds expected flips to reach streak from k heads; E[k] <- 1 + 0.5*E[k+1] + 0.5*E[0] per flip outcome",
         "solve backward from near-target states toward zero",
         "heads advance the streak while tails reset progress",
-        "each flip costs one plus expected remaining flips",
-        "answer <- E[0] as expected flips from a fresh start",
+        "each flip costs one plus expected remaining flips; answer <- E[0] as expected flips from a fresh start",
     ],
 };
 
