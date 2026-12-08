@@ -147,7 +147,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, swapStates),
                 edges: [],
                 description: `Swapped ${String(arr[i])} and ${String(arr[j])} – both were on the wrong side of pivot ${String(pivot)}.`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -179,7 +179,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -216,8 +216,7 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
-        "start with range [lo..hi] and middle pivot",
-        "pick pivot ← middle element of the range",
+        "start with range [lo..hi] and middle pivot; pick pivot ← middle element of the range",
         "advance i right and j left toward each other",
         "swap the out-of-place pair at i and j",
         "recurse on [lo..j] and [j+1..hi] after pointers cross",
