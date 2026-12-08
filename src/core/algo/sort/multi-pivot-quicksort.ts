@@ -155,7 +155,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, finalStates),
         edges: [],
         description: `Array sorted with up to ${pivotsUsed} pivots per partition across ${partitions} partition(s).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { n: arr.length, pivots: pivotsUsed, partitions, sorted: true },
     };
@@ -196,11 +196,9 @@ const module: AlgorithmModule = {
     pseudocode: [
         "for a range of at least two elements",
         "select k increasing pivots from the range's keys",
-        "assign each element to the bucket between adjacent pivots",
-        "write the buckets back in pivot order",
+        "assign each element to the bucket between adjacent pivots; write the buckets back in pivot order",
         "recursively sort every bucket",
-        "base case: a single element is sorted",
-        "done: the whole array is sorted",
+        "base case: a single element is sorted; done: the whole array is sorted",
     ],
 };
 
