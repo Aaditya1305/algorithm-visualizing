@@ -12,6 +12,7 @@ import { storeToRefs } from "pinia";
 import { useVisualizerStore } from "@/stores/visualizer";
 import {
     buildShareUrl,
+    buildXShareUrl,
     copyText,
     embedSnippet,
     shareContent,
@@ -31,6 +32,7 @@ const embed = computed(() => embedSnippet(url.value));
 
 /** Share title and description for the loaded algorithm. */
 const content = computed(() => (algorithm.value ? shareContent(algorithm.value) : null));
+const xShareUrl = computed(() => (content.value ? buildXShareUrl(url.value, content.value.title) : null));
 
 /** Copy the deep link to the clipboard. */
 async function copyLink(): Promise<void> {
@@ -56,6 +58,12 @@ async function copyEmbed(): Promise<void> {
             <div class="share-actions">
                 <button type="button" @click="copyLink">Copy link</button>
                 <button type="button" @click="copyEmbed">Copy embed code</button>
+                <a
+                    v-if="xShareUrl"
+                    :href="xShareUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >Share on X</a>
             </div>
 
             <label class="field-label" for="embed-code">Embed snippet</label>
@@ -108,6 +116,7 @@ async function copyEmbed(): Promise<void> {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-2);
+    align-items: center;
     margin-top: var(--spacing-3);
 }
 

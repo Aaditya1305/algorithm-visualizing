@@ -23,6 +23,22 @@ test("restores a deep link to a specific step", async ({ page }) => {
     await expect(page.locator(".step-counter")).toHaveText(/^4 \//);
 });
 
+test("offers an X share link for the active algorithm step", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Share", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Share on X" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    const link = page.getByRole("link", { name: "Share on X" });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    const intent = new URL((await link.getAttribute("href"))!);
+    expect(intent.origin + intent.pathname).toBe("https://twitter.com/intent/tweet");
+    expect(intent.searchParams.get("text")).toContain("Bubble Sort");
+    const deepLink = new URL(intent.searchParams.get("url")!);
+    expect(deepLink.searchParams.get("algo")).toBe("bubble-sort");
+    expect(deepLink.searchParams.get("step")).toBe("0");
+});
+
 test("jumps to an algorithm from the command palette", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Control+k");
