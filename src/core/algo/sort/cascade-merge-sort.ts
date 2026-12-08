@@ -139,7 +139,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -177,8 +177,7 @@ const module: AlgorithmModule = {
         "spread initial runs across the tapes",
         "merge runs down the ladder, empty tape is output",
         "repeat cascade passes until one run remains",
-        "scan runs into final order",
-        "done: single sorted run remains",
+        "scan runs into final order; done: single sorted run remains",
     ],
 };
 export default module;
