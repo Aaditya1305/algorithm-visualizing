@@ -1,7 +1,7 @@
 /**
  * catalog/sorting.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 120 algorithms in the
+ * Metadata and code loaders for the 124 algorithms in the
  * sorting category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -225,6 +225,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/cycle-sort"),
     },
     {
+        id: "d-ary-heap-sort",
+        name: "D-ary Heap Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/d-ary-heap-sort"),
+    },
+    {
         id: "deque-sortable-permutations",
         name: "Deque Sortable Permutations",
         category: "sorting" as const,
@@ -295,6 +303,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(log n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/franken-sort"),
+    },
+    {
+        id: "genome-block-interchange-sort",
+        name: "Genome Block Interchange Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/genome-block-interchange-sort"),
+    },
+    {
+        id: "genome-prefix-transposition-sort",
+        name: "Genome Prefix Transposition Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/genome-prefix-transposition-sort"),
     },
     {
         id: "genome-reversal-sort",
@@ -607,6 +631,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/proxmap-sort"),
+    },
+    {
+        id: "psrs",
+        name: "Parallel Sorting by Regular Sampling",
+        category: "sorting" as const,
+        complexity: { time: "O((n/p) log(n/p) + n log p)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/psrs"),
     },
     {
         id: "quadsort",

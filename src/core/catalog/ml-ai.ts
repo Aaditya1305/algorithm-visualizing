@@ -1,7 +1,7 @@
 /**
  * catalog/ml-ai.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 378 algorithms in the
+ * Metadata and code loaders for the 382 algorithms in the
  * ml-ai category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -697,6 +697,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/eagle-decoding"),
     },
     {
+        id: "echo-state-network",
+        name: "Echo State Network",
+        category: "ml-ai" as const,
+        complexity: { time: "O(T N^2 + (N+1)^3)", space: "O(T N + N^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/ml-ai/echo-state-network"),
+    },
+    {
         id: "efficientnet-compound-scaling",
         name: "EfficientNet Compound Scaling",
         category: "ml-ai" as const,
@@ -1297,6 +1305,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/isolation-forest"),
     },
     {
+        id: "isomap",
+        name: "Isomap",
+        category: "ml-ai" as const,
+        complexity: { time: "O(n^3)", space: "O(n^2)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/isomap"),
+    },
+    {
         id: "jaccard-loss",
         name: "Soft Jaccard Loss",
         category: "ml-ai" as const,
@@ -1865,6 +1881,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/noisy-sgd"),
     },
     {
+        id: "non-negative-matrix-factorization",
+        name: "Non-negative Matrix Factorization",
+        category: "ml-ai" as const,
+        complexity: { time: "O(iterations * m * n * r)", space: "O(m * n + r * (m + n))" },
+        visualType: "matrix" as const,
+        load: () => import("../algo/ml-ai/non-negative-matrix-factorization"),
+    },
+    {
         id: "novograd",
         name: "NovoGrad Optimizer",
         category: "ml-ai" as const,
@@ -2079,6 +2103,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps * d)", space: "O(d)" },
         visualType: "array" as const,
         load: () => import("../algo/ml-ai/radam"),
+    },
+    {
+        id: "radial-basis-function-network",
+        name: "Radial Basis Function Network",
+        category: "ml-ai" as const,
+        complexity: { time: "O(n K^2 + K^3)", space: "O(n K + K^2)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/radial-basis-function-network"),
     },
     {
         id: "rainbow-dqn",

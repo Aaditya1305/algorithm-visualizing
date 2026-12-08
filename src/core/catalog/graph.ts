@@ -1,7 +1,7 @@
 /**
  * catalog/graph.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 155 algorithms in the
+ * Metadata and code loaders for the 161 algorithms in the
  * graph category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -585,6 +585,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/greedy-percolation"),
     },
     {
+        id: "gromov-hyperbolicity",
+        name: "Gromov Hyperbolicity",
+        category: "graph" as const,
+        complexity: { time: "O(V^4)", space: "O(V^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/gromov-hyperbolicity"),
+    },
+    {
         id: "gspan-frequent-subgraph",
         name: "Frequent Subgraph Mining (GSpan-style)",
         category: "graph" as const,
@@ -969,6 +977,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/motif-finding"),
     },
     {
+        id: "mycielskian-graph",
+        name: "Mycielskian Graph",
+        category: "graph" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/mycielskian-graph"),
+    },
+    {
         id: "nested-dissection-ordering",
         name: "Nested Dissection Ordering",
         category: "graph" as const,
@@ -1097,6 +1113,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/split-graph-recognition"),
     },
     {
+        id: "st-numbering",
+        name: "st-Numbering",
+        category: "graph" as const,
+        complexity: { time: "O(V * (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/st-numbering"),
+    },
+    {
         id: "strong-orientation",
         name: "Strong Orientation (Robbins)",
         category: "graph" as const,
@@ -1127,6 +1151,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V + E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/tarjan-scc"),
+    },
+    {
+        id: "threshold-graph-recognition",
+        name: "Threshold Graph Recognition",
+        category: "graph" as const,
+        complexity: { time: "O(V^2)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/threshold-graph-recognition"),
     },
     {
         id: "topological-sort-dfs",
@@ -1183,6 +1215,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k * E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/trustrank"),
+    },
+    {
+        id: "tutte-embedding",
+        name: "Tutte Embedding",
+        category: "graph" as const,
+        complexity: { time: "O(V * E * iterations)", space: "O(V + E)" },
+        visualType: "point" as const,
+        load: () => import("../algo/graph/tutte-embedding"),
     },
     {
         id: "two-sat-implication-graph",
@@ -1247,5 +1287,13 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n * 4^m * m)", space: "O(n * 4^m)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/windy-postman-problem"),
+    },
+    {
+        id: "zero-forcing-number",
+        name: "Zero Forcing Number",
+        category: "graph" as const,
+        complexity: { time: "O(2^V * (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/zero-forcing-number"),
     },
 ];

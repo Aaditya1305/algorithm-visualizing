@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 177 algorithms in the
+ * Metadata and code loaders for the 179 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -553,6 +553,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/hinted-handoff"),
     },
     {
+        id: "hirschberg-sinclair-election",
+        name: "Hirschberg-Sinclair Election",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(n log n) messages", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/hirschberg-sinclair-election"),
+    },
+    {
         id: "hotstuff-consensus",
         name: "HotStuff Consensus (Three-Phase View)",
         category: "parallel-distributed" as const,
@@ -599,6 +607,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(D*(n+m))", space: "O(n+m)" },
         visualType: "graph" as const,
         load: () => import("../algo/parallel-distributed/label-propagation-connected-components"),
+    },
+    {
+        id: "lai-yang-snapshot",
+        name: "Lai-Yang Snapshot",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(events)", space: "O(processes + messages)" },
+        visualType: "array" as const,
+        load: () => import("../algo/parallel-distributed/lai-yang-snapshot"),
     },
     {
         id: "lamport-distributed-mutex",

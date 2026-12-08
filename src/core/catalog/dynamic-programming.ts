@@ -1,7 +1,7 @@
 /**
  * catalog/dynamic-programming.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 115 algorithms in the
+ * Metadata and code loaders for the 119 algorithms in the
  * dynamic-programming category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -449,6 +449,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/knapsack-multiple"),
     },
     {
+        id: "knight-dialer",
+        name: "Knight Dialer",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/knight-dialer"),
+    },
+    {
         id: "knuth-optimization",
         name: "Knuth's Optimization",
         category: "dynamic-programming" as const,
@@ -487,6 +495,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n²)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/dp/lis"),
+    },
+    {
+        id: "longest-alternating-subsequence",
+        name: "Longest Alternating Subsequence",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/longest-alternating-subsequence"),
     },
     {
         id: "longest-arithmetic-subsequence",
@@ -639,6 +655,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V + E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/dp/multistage-graph-dp"),
+    },
+    {
+        id: "music-playlist-count",
+        name: "Music Playlist Counting",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(L·N)", space: "O(L·N)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/music-playlist-count"),
     },
     {
         id: "nussinov-rna-folding",
@@ -855,6 +879,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n·T)", space: "O(n·T)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/subset-sum"),
+    },
+    {
+        id: "tallest-billboard",
+        name: "Tallest Billboard",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n·S)", space: "O(S)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/tallest-billboard"),
     },
     {
         id: "telephone-dp",

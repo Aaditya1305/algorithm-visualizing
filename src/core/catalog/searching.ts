@@ -1,7 +1,7 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 86 algorithms in the
+ * Metadata and code loaders for the 90 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -345,6 +345,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/kth-in-sorted-matrix-search"),
     },
     {
+        id: "lazy-select",
+        name: "Lazy Select",
+        category: "searching" as const,
+        complexity: { time: "O(n) expected", space: "O(n^(3/4))" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/lazy-select"),
+    },
+    {
         id: "limited-discrepancy-search",
         name: "Limited Discrepancy Search",
         category: "searching" as const,
@@ -457,6 +465,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/noisy-binary-search"),
     },
     {
+        id: "online-median",
+        name: "Online Median (Two Heaps)",
+        category: "searching" as const,
+        complexity: { time: "O(log n) per value", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/online-median"),
+    },
+    {
         id: "pattern-database-search",
         name: "Pattern Database Search",
         category: "searching" as const,
@@ -495,6 +511,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(m + p^2 * s)", space: "O(m)" },
         visualType: "array" as const,
         load: () => import("../algo/search/perfect-hashing"),
+    },
+    {
+        id: "qbf-dpll",
+        name: "QBF DPLL",
+        category: "searching" as const,
+        complexity: { time: "O(2^n · m)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/qbf-dpll"),
     },
     {
         id: "quadratic-probing",
@@ -559,6 +583,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/search/sentinel-linear-search"),
+    },
+    {
+        id: "singleton-arc-consistency",
+        name: "Singleton Arc Consistency",
+        category: "searching" as const,
+        complexity: { time: "O(n·d · AC)", space: "O(n·d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/singleton-arc-consistency"),
     },
     {
         id: "skip-search",

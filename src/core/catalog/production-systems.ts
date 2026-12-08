@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 180 algorithms in the
+ * Metadata and code loaders for the 184 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -433,6 +433,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/fair-share-scheduling"),
     },
     {
+        id: "fencing-token",
+        name: "Fencing Tokens for Stale Lock Holders",
+        category: "production-systems" as const,
+        complexity: { time: "O(e)", space: "O(c + e)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/fencing-token"),
+    },
+    {
         id: "fifo-page-replacement",
         name: "FIFO Page Replacement",
         category: "production-systems" as const,
@@ -857,6 +865,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/murmurhash"),
     },
     {
+        id: "nagle-algorithm",
+        name: "Nagle Small-Segment Coalescing",
+        category: "production-systems" as const,
+        complexity: { time: "O(w + s)", space: "O(s)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/nagle-algorithm"),
+    },
+    {
         id: "negative-cache",
         name: "Negative Caching",
         category: "production-systems" as const,
@@ -919,6 +935,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2 * order)", space: "O(order * contexts)" },
         visualType: "text" as const,
         load: () => import("../algo/production-systems/prediction-by-partial-matching"),
+    },
+    {
+        id: "priority-inheritance",
+        name: "Priority Inheritance Mutex",
+        category: "production-systems" as const,
+        complexity: { time: "O(t * n)", space: "O(t * n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/priority-inheritance"),
     },
     {
         id: "priority-scheduling",
@@ -1351,6 +1375,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n + flows)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/virtual-clock"),
+    },
+    {
+        id: "volcano-iterator-model",
+        name: "Volcano Iterator Query Execution",
+        category: "production-systems" as const,
+        complexity: { time: "O(r)", space: "O(d)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/production-systems/volcano-iterator-model"),
     },
     {
         id: "weak-reference-gc",

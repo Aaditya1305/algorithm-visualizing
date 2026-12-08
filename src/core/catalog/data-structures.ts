@@ -1,7 +1,7 @@
 /**
  * catalog/data-structures.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 253 algorithms in the
+ * Metadata and code loaders for the 261 algorithms in the
  * data-structures category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -345,6 +345,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/burst-trie"),
     },
     {
+        id: "bw-tree",
+        name: "Bw-Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) expected", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/bw-tree"),
+    },
+    {
         id: "bx-tree",
         name: "Bx-Tree",
         category: "data-structures" as const,
@@ -559,6 +567,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d * slots)", space: "O(d * buckets * slots)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/d-left-hashing"),
+    },
+    {
+        id: "dancing-links",
+        name: "Dancing Links (Algorithm X)",
+        category: "data-structures" as const,
+        complexity: { time: "O(exponential) search", space: "O(1s in matrix)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/dancing-links"),
     },
     {
         id: "dancing-tree",
@@ -871,6 +887,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log32 n) ops", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/hamt"),
+    },
+    {
+        id: "harris-michael-list",
+        name: "Harris-Michael Linked List",
+        category: "data-structures" as const,
+        complexity: { time: "O(n) worst case, lock-free", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/harris-michael-list"),
     },
     {
         id: "hash-map-chaining",
@@ -1241,6 +1265,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/okasaki-real-time-queue"),
     },
     {
+        id: "order-maintenance-list",
+        name: "Order-Maintenance List",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) compare, O(1) amortized update", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/order-maintenance-list"),
+    },
+    {
         id: "order-statistic-tree",
         name: "Order-Statistic Tree",
         category: "data-structures" as const,
@@ -1255,6 +1287,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(nonzeros)", space: "O(nonzeros)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/orthogonal-list"),
+    },
+    {
+        id: "packed-memory-array",
+        name: "Packed Memory Array",
+        category: "data-structures" as const,
+        complexity: { time: "O(log^2 n) amortized update", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/packed-memory-array"),
     },
     {
         id: "paging-algorithms-race",
@@ -1425,6 +1465,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/queue-linked"),
     },
     {
+        id: "quickheap",
+        name: "Quickheap",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) expected per op", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/quickheap"),
+    },
+    {
         id: "quotient-filter",
         name: "Quotient Filter",
         category: "data-structures" as const,
@@ -1455,6 +1503,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log^2 n + k)", space: "O(n log n)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/range-tree-2d"),
+    },
+    {
+        id: "rank-pairing-heap",
+        name: "Rank-Pairing Heap",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) extract-min amortized", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/rank-pairing-heap"),
     },
     {
         id: "rank-select-bitvector",
@@ -1783,6 +1839,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(sqrt n) insert", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/tiered-vector"),
+    },
+    {
+        id: "tlsf-allocator",
+        name: "TLSF Allocator",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) allocate/free", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/tlsf-allocator"),
     },
     {
         id: "top-tree",

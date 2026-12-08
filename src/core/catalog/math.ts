@@ -1,7 +1,7 @@
 /**
  * catalog/math.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 219 algorithms in the
+ * Metadata and code loaders for the 223 algorithms in the
  * math category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -167,6 +167,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2 log p)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/math/berlekamp-root-finding"),
+    },
+    {
+        id: "bernoulli-numbers",
+        name: "Bernoulli Numbers",
+        category: "math" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/bernoulli-numbers"),
     },
     {
         id: "bertrand-postulate-check",
@@ -601,6 +609,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/farey-sequence"),
     },
     {
+        id: "fast-inverse-square-root",
+        name: "Fast Inverse Square Root",
+        category: "math" as const,
+        complexity: { time: "O(iterations)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/fast-inverse-square-root"),
+    },
+    {
         id: "fermat-factorization",
         name: "Fermat Factorization",
         category: "math" as const,
@@ -903,6 +919,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/josephus-problem"),
+    },
+    {
+        id: "kahan-summation",
+        name: "Kahan Summation",
+        category: "math" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/kahan-summation"),
     },
     {
         id: "kaprekar-routine",
@@ -1271,6 +1295,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/permutation-rank-factoradic"),
+    },
+    {
+        id: "pisano-period",
+        name: "Pisano Period",
+        category: "math" as const,
+        complexity: { time: "O(period)", space: "O(period)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/pisano-period"),
     },
     {
         id: "pocklington-primality-criterion",

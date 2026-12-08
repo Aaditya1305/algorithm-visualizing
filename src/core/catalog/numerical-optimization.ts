@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 171 algorithms in the
+ * Metadata and code loaders for the 173 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -369,6 +369,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/numerical-optimization/dai-yuan"),
     },
     {
+        id: "davidson-method",
+        name: "Davidson Method",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(k^2 n + k^3) per iteration", space: "O(k n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/numerical-optimization/davidson-method"),
+    },
+    {
         id: "dfp-method",
         name: "DFP Quasi-Newton Method",
         category: "numerical-optimization" as const,
@@ -479,6 +487,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps)", space: "O(steps)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/exponential-integrator"),
+    },
+    {
+        id: "fast-marching-method",
+        name: "Fast Marching Method",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(N^2 log N) with a heap", space: "O(N^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/fast-marching-method"),
     },
     {
         id: "finite-difference-derivative",

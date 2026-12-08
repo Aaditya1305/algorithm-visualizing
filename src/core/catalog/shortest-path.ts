@@ -1,7 +1,7 @@
 /**
  * catalog/shortest-path.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 66 algorithms in the
+ * Metadata and code loaders for the 69 algorithms in the
  * shortest-path category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -207,6 +207,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V³)", space: "O(V²)" },
         visualType: "matrix" as const,
         load: () => import("../algo/path/floyd-warshall"),
+    },
+    {
+        id: "focal-search",
+        name: "Focal Search",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/focal-search"),
     },
     {
         id: "fringe-search",
@@ -441,6 +449,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/robust-shortest-path"),
     },
     {
+        id: "rrt-star-motion-planning",
+        name: "RRT* Motion Planning",
+        category: "shortest-path" as const,
+        complexity: { time: "O(iterations · n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/path/rrt-star-motion-planning"),
+    },
+    {
         id: "second-shortest-path",
         name: "Second Shortest Path",
         category: "shortest-path" as const,
@@ -503,6 +519,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V^3) preprocessing, O(a^2) per query", space: "O(V^2)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/transit-node-routing"),
+    },
+    {
+        id: "turn-cost-dijkstra",
+        name: "Dijkstra with Turn Costs",
+        category: "shortest-path" as const,
+        complexity: { time: "O(E²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/turn-cost-dijkstra"),
     },
     {
         id: "weighted-a-star",

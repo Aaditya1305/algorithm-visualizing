@@ -1,7 +1,7 @@
 /**
  * catalog/game.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 107 algorithms in the
+ * Metadata and code loaders for the 109 algorithms in the
  * game category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -57,6 +57,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/game/annihilation-game"),
     },
     {
+        id: "approval-voting",
+        name: "Approval Voting",
+        category: "game" as const,
+        complexity: { time: "O(voters * candidates)", space: "O(voters * candidates)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/approval-voting"),
+    },
+    {
         id: "aspiration-windows",
         name: "Alpha-Beta With Aspiration Windows",
         category: "game" as const,
@@ -79,6 +87,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(t * a^2)", space: "O(t)" },
         visualType: "grid" as const,
         load: () => import("../algo/game/best-response-dynamics"),
+    },
+    {
+        id: "blue-red-hackenbush",
+        name: "Blue-Red Hackenbush",
+        category: "game" as const,
+        complexity: { time: "O(3^n) worst case", space: "O(2^n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/game/blue-red-hackenbush"),
     },
     {
         id: "borda-count",

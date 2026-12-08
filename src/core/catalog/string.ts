@@ -1,7 +1,7 @@
 /**
  * catalog/string.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 130 algorithms in the
+ * Metadata and code loaders for the 134 algorithms in the
  * string category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -375,6 +375,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(L^2)", space: "O(L^2)" },
         visualType: "tree" as const,
         load: () => import("../algo/string/generalized-suffix-tree"),
+    },
+    {
+        id: "glushkov-automaton",
+        name: "Glushkov Automaton",
+        category: "string" as const,
+        complexity: { time: "O(|regex| * positions)", space: "O(positions^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/glushkov-automaton"),
     },
     {
         id: "golomb-rice-coding",
@@ -785,6 +793,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/range-encoding"),
     },
     {
+        id: "rans-coding",
+        name: "rANS Entropy Coding",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(alphabet + n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/rans-coding"),
+    },
+    {
         id: "relative-lcp-array",
         name: "Relative LCP Array",
         category: "string" as const,
@@ -985,6 +1001,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/thompson-nfa-construction"),
     },
     {
+        id: "tunstall-coding",
+        name: "Tunstall Coding",
+        category: "string" as const,
+        complexity: { time: "O(leaves * alphabet + n * phrase)", space: "O(leaves)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/tunstall-coding"),
+    },
+    {
         id: "two-way-string-matching",
         name: "Two-Way Matching",
         category: "string" as const,
@@ -1023,6 +1047,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n + m) avg", space: "O(σ²)" },
         visualType: "text" as const,
         load: () => import("../algo/string/wu-manber-search"),
+    },
+    {
+        id: "x-drop-alignment",
+        name: "X-Drop Alignment",
+        category: "string" as const,
+        complexity: { time: "O(n * m) worst case", space: "O(n * m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/x-drop-alignment"),
     },
     {
         id: "z-algorithm",

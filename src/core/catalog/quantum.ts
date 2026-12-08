@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 143 algorithms in the
+ * Metadata and code loaders for the 145 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -913,6 +913,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/quantum/qubitization"),
     },
     {
+        id: "rabi-oscillation",
+        name: "Rabi Oscillation",
+        category: "quantum" as const,
+        complexity: { time: "O(steps)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/rabi-oscillation"),
+    },
+    {
         id: "random-circuit-sampling",
         name: "Random Circuit Sampling (Exact Small Simulation)",
         category: "quantum" as const,
@@ -943,6 +951,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/s-gate"),
+    },
+    {
+        id: "sabre-routing",
+        name: "SABRE Qubit Routing",
+        category: "quantum" as const,
+        complexity: { time: "O(E F) per swap", space: "O(P^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/quantum/sabre-routing"),
     },
     {
         id: "shor-code",

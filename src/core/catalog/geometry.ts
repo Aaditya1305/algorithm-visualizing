@@ -1,7 +1,7 @@
 /**
  * catalog/geometry.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 133 algorithms in the
+ * Metadata and code loaders for the 137 algorithms in the
  * geometry category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -63,6 +63,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k * n^2)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/best-candidate-sampling"),
+    },
+    {
+        id: "bezier-de-casteljau",
+        name: "Bézier Curve (de Casteljau)",
+        category: "geometry" as const,
+        complexity: { time: "O(n²)", space: "O(n²)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/bezier-de-casteljau"),
     },
     {
         id: "birch-clustering",
@@ -135,6 +143,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1)", space: "O(1)" },
         visualType: "graph" as const,
         load: () => import("../algo/geo/circle-circle-intersection-points"),
+    },
+    {
+        id: "circle-fit-algebraic",
+        name: "Circle Fit (Algebraic)",
+        category: "geometry" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/circle-fit-algebraic"),
     },
     {
         id: "circle-union-area-sweep",
@@ -601,6 +617,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/max-collinear-points-line-through-most"),
     },
     {
+        id: "maximum-area-inscribed-triangle",
+        name: "Maximum-Area Inscribed Triangle",
+        category: "geometry" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/maximum-area-inscribed-triangle"),
+    },
+    {
         id: "meanshift-clustering",
         name: "Mean Shift Clustering",
         category: "geometry" as const,
@@ -895,6 +919,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(depth * bins * n log n) build, O(log n) query", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/geo/sah-bvh"),
+    },
+    {
+        id: "scanline-polygon-fill",
+        name: "Scanline Polygon Fill",
+        category: "geometry" as const,
+        complexity: { time: "O(H·E log E)", space: "O(W·H)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/scanline-polygon-fill"),
     },
     {
         id: "segment-intersection",

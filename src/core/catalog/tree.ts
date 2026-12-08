@@ -1,7 +1,7 @@
 /**
  * catalog/tree.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 64 algorithms in the
+ * Metadata and code loaders for the 66 algorithms in the
  * tree category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -255,6 +255,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/threaded-binary-tree"),
+    },
+    {
+        id: "tree-absolute-center",
+        name: "Tree Absolute Center",
+        category: "tree" as const,
+        complexity: { time: "O(V)", space: "O(V)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-absolute-center"),
+    },
+    {
+        id: "tree-augmentation-bridgeless",
+        name: "Tree Bridgeless Augmentation",
+        category: "tree" as const,
+        complexity: { time: "O(V + L^2)", space: "O(V + L)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-augmentation-bridgeless"),
     },
     {
         id: "tree-automaton-traversal",

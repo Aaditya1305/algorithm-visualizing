@@ -1,7 +1,7 @@
 /**
  * catalog/flow.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 60 algorithms in the
+ * Metadata and code loaders for the 63 algorithms in the
  * flow category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -25,12 +25,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/flow/baseball-elimination"),
     },
     {
+        id: "binary-blocking-flow",
+        name: "Binary Blocking Flow",
+        category: "flow" as const,
+        complexity: { time: "O(E·V·log U)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/binary-blocking-flow"),
+    },
+    {
         id: "bipartite-b-matching",
         name: "Bipartite b-Matching",
         category: "flow" as const,
         complexity: { time: "O(V E^2)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/bipartite-b-matching"),
+    },
+    {
+        id: "birkhoff-von-neumann-decomposition",
+        name: "Birkhoff–von Neumann Decomposition",
+        category: "flow" as const,
+        complexity: { time: "O(n⁵)", space: "O(n²)" },
+        visualType: "matrix" as const,
+        load: () => import("../algo/flow/birkhoff-von-neumann-decomposition"),
     },
     {
         id: "blossom",
@@ -391,6 +407,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations * V * E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/out-of-kilter-algorithm"),
+    },
+    {
+        id: "popular-matching",
+        name: "Popular Matching",
+        category: "flow" as const,
+        complexity: { time: "O(μ² · A)", space: "O(μ · A)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/popular-matching"),
     },
     {
         id: "project-selection-problem",

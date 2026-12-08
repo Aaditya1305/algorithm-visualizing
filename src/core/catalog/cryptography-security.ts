@@ -1,7 +1,7 @@
 /**
  * catalog/cryptography-security.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 232 algorithms in the
+ * Metadata and code loaders for the 236 algorithms in the
  * cryptography-security category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -569,6 +569,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/cryptography-security/elgamal-signature"),
     },
     {
+        id: "enigma-rotor-machine",
+        name: "Enigma Rotor Machine",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/enigma-rotor-machine"),
+    },
+    {
         id: "ephemeral-diffie-hellman",
         name: "Ephemeral Diffie-Hellman (Tiny Field)",
         category: "cryptography-security" as const,
@@ -911,6 +919,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/cryptography-security/lwr"),
+    },
+    {
+        id: "magma-gost-block-cipher",
+        name: "Magma Block Cipher (GOST)",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/magma-gost-block-cipher"),
     },
     {
         id: "mayo-signature",
@@ -1561,6 +1577,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/cryptography-security/snow-3g"),
     },
     {
+        id: "solitaire-cipher",
+        name: "Solitaire Card Cipher",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(m * d)", space: "O(d)" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/solitaire-cipher"),
+    },
+    {
         id: "spake2",
         name: "SPAKE2 (Toy Field)",
         category: "cryptography-security" as const,
@@ -1687,6 +1711,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1) toy", space: "O(1) toy" },
         visualType: "grid" as const,
         load: () => import("../algo/cryptography-security/triple-des"),
+    },
+    {
+        id: "trivium-stream-cipher",
+        name: "Trivium Stream Cipher",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/trivium-stream-cipher"),
     },
     {
         id: "two-square-cipher",

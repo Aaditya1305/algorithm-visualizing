@@ -1,7 +1,7 @@
 /**
  * catalog/statistics-probability.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 256 algorithms in the
+ * Metadata and code loaders for the 260 algorithms in the
  * statistics-probability category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -255,6 +255,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(pairs)", space: "O(pairs)" },
         visualType: "point" as const,
         load: () => import("../algo/statistics-probability/box-muller-transform"),
+    },
+    {
+        id: "bradley-terry-model",
+        name: "Bradley-Terry Model",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(iterations * n^2)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/statistics-probability/bradley-terry-model"),
     },
     {
         id: "brier-score",
@@ -1753,6 +1761,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/shannon-entropy"),
     },
     {
+        id: "shapiro-wilk-test",
+        name: "Shapiro-Wilk Test",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(n log n + B n log n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/statistics-probability/shapiro-wilk-test"),
+    },
+    {
         id: "sidak-correction",
         name: "Sidak Correction",
         category: "statistics-probability" as const,
@@ -1809,6 +1825,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/stein-estimation"),
     },
     {
+        id: "storey-q-value",
+        name: "Storey q-Value",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(m log m)", space: "O(m)" },
+        visualType: "array" as const,
+        load: () => import("../algo/statistics-probability/storey-q-value"),
+    },
+    {
         id: "stouffer-method",
         name: "Stouffer's Combined Z Method",
         category: "statistics-probability" as const,
@@ -1847,6 +1871,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps + fine)", space: "O(steps + fine)" },
         visualType: "array" as const,
         load: () => import("../algo/statistics-probability/t-distribution"),
+    },
+    {
+        id: "theil-sen-estimator",
+        name: "Theil-Sen Estimator",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(n^2 log n)", space: "O(n^2)" },
+        visualType: "point" as const,
+        load: () => import("../algo/statistics-probability/theil-sen-estimator"),
     },
     {
         id: "thermodynamic-integration",
