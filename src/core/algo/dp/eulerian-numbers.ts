@@ -118,7 +118,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(table, states),
                 edges: [],
                 description: `A(${row},${k}) = ${k + 1}·A(${row - 1},${k}) + ${row - k}·A(${row - 1},${k - 1}) = ${table[row]?.[k]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { n, rows: size, cols: size },
             };
@@ -133,7 +133,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             ),
             edges: [],
             description: `Row ${row} sums to ${row}!.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { n, rows: size, cols: size },
         };
@@ -151,7 +151,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(table),
         edges: [],
         description: `A(${n}, k) for k = 0..${Math.max(0, n - 1)}: [${lastRow.slice(0, Math.max(1, n)).join(", ")}].`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, row: lastRow.slice(0, Math.max(1, n)), total: factorial },
     };
@@ -192,10 +192,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up A(0,0) <- 1 and the rest of row 0 to 0",
-        "A(n,k) counts permutations of n elements with k descents",
-        "A(n,k) <- (k+1)·A(n-1,k) + (n-k)·A(n-1,k-1)",
-        "insert n into each permutation of n-1 built so far",
-        "slots after a descent keep k, other slots add one descent",
+        "A(n,k) counts permutations of n elements with k descents; A(n,k) <- (k+1)·A(n-1,k) + (n-k)·A(n-1,k-1)",
+        "insert n into each permutation of n-1 built so far; slots after a descent keep k, other slots add one descent",
         "fill rows top to bottom so both parents are final",
         "answer <- row n, which sums to n!",
     ],
