@@ -78,7 +78,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(nums, new Map([[0, "sorted"]])),
             edges: [],
             description: `Single house: loot ${nums[0]}.`,
-            codeLineNumber: 6,
+            codeLineNumber: 4,
             layout: "array",
             meta: { answer: nums[0] },
         };
@@ -105,7 +105,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dpA, states),
             edges: [],
             description: `Case A (skip last): dp[${i}] = ${dpA[i]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { n },
         };
@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(nums, statesB),
         edges: [],
         description: `Case B (skip first): rob houses 1..${n - 1}.`,
-        codeLineNumber: 3,
+        codeLineNumber: 2,
         layout: "array",
         meta: { n },
     };
@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(nums, statesB),
         edges: [],
         description: `Case B value = ${caseB}; case A = ${caseA}.`,
-        codeLineNumber: 3,
+        codeLineNumber: 2,
         layout: "array",
         meta: { n },
     };
@@ -143,7 +143,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(nums, done),
         edges: [],
         description: `Traceback: max(${caseA} skipping last, ${caseB} skipping first) = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { answer },
     };
@@ -180,10 +180,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up circular street where first and last are adjacent",
-        "case A robs houses 0..n-2, case B robs houses 1..n-1",
-        "dp[i] <- max(dp[i-1], dp[i-2] + nums[i]) per linear case",
-        "run the linear recurrence separately for each case",
-        "each house picks skip versus take with neighbor guard",
+        "case A robs houses 0..n-2, case B robs houses 1..n-1; dp[i] <- max(dp[i-1], dp[i-2] + nums[i]) per linear case",
+        "run the linear recurrence separately for each case; each house picks skip versus take with neighbor guard",
         "carry best values forward without touching both ends",
         "answer <- max(caseA, caseB) with robbed houses listed",
     ],
