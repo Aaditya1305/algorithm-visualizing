@@ -684,7 +684,7 @@ const LEARNING_PATHS: LearningPath[] = [
 const BLOG_POSTS: { slug: string; title: string; date: string; summary: string; body: string }[] = [
     {
         slug: "testing-3000-algorithms",
-        title: "How 9,408 tests keep a 3,000-algorithm catalog honest",
+        title: "How thousands of tests keep a 3,000-algorithm catalog honest",
         date: "2026-12-08",
         summary: "Every module ships with its own test. Here is what those tests actually check.",
         body: [
