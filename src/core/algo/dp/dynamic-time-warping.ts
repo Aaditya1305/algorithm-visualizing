@@ -115,7 +115,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, rows, cols, [i, j], new Set()),
                 edges: [],
                 description: `dp[${i}][${j}] = |${a[i]} - ${b[j]}| + min(up, left, diagonal) = ${dp[i]?.[j]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { rows, cols, step, cost: dp.flat() },
             };
@@ -164,7 +164,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, rows, cols, null, pathSet),
         edges: [],
         description: `Warping distance ${distance.toFixed(4)} along a path of ${pathI.length} aligned pairs.`,
-        codeLineNumber: 4,
+        codeLineNumber: 2,
         layout: "grid",
         meta: { rows, cols, distance, pathI, pathJ, cost: dp.flat() },
     };
@@ -204,10 +204,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "build an n by m cost matrix initialized to zero",
-        "set the first row and column from cumulative absolute differences",
-        "for each remaining cell compute the local absolute difference",
-        "add the minimum of the upper, left, and diagonal cells",
-        "store the result as the accumulated warping cost",
+        "set the first row and column from cumulative absolute differences; for each remaining cell compute the local absolute difference",
+        "add the minimum of the upper, left, and diagonal cells; store the result as the accumulated warping cost",
         "backtrace from the bottom-right along the cheapest predecessors",
         "done: report the warping distance and alignment path",
     ],
