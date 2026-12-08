@@ -195,7 +195,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(display(), states),
             edges: [],
             description: `Inserted ${value} – treap now holds ${heapValues.length} values.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { comparisons, rotations },
         };
@@ -224,7 +224,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(display(), states),
             edges: [],
             description: `Removed the minimum ${minValue} (root was ${minimum.value}) – output grows to ${output.length}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "array",
             meta: { comparisons, rotations },
         };
@@ -239,7 +239,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(output, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${rotations} rotations.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "array",
         meta: { comparisons, rotations, values: [...output] },
     };
@@ -256,10 +256,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start: treap ← empty, priorities from a fixed seed",
-        "for each value x: treap ← insert(treap, x)",
-        "descend by BST order, then rotate up while priority is out of order",
-        "smaller priority means closer to the root",
-        "after all inserts: repeatedly remove the leftmost node",
+        "for each value x: treap ← insert(treap, x); descend by BST order, then rotate up while priority is out of order",
+        "smaller priority means closer to the root; after all inserts: repeatedly remove the leftmost node",
         "append the removed minimum to the output",
         "done: the output is sorted",
     ],
