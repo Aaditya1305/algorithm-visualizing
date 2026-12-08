@@ -27,7 +27,10 @@ describe("visualizer store load failures", () => {
     it("reverts the id and clears frames when a chunk fails to load", async () => {
         const store = useVisualizerStore();
         // First load succeeds via the real loader path for this id.
-        const real = (await import("@/core")).getAllAlgorithms();
+        const core = await import("@/core");
+        // The catalog is sharded now, so a test that reads it must load it.
+        await core.ensureCatalog();
+        const real = core.getAllAlgorithms();
         expect(real.length).toBeGreaterThan(0);
         // Use the real loader directly to obtain a valid module for the mock.
         const { LOADERS } = await import("@/core/manifest");
