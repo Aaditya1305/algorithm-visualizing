@@ -73,7 +73,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, a, false, length),
             edges: [],
             description: `Length ${a}: best first cut ${bestPiece} gives price ${prices[bestPiece]} plus dp[${a - bestPiece}], total ${best}.`,
-            codeLineNumber: 3,
+            codeLineNumber: 1,
             layout: "array",
             meta: { length, answer: 0, dp: [...dp], pieces: [] },
         };
@@ -93,7 +93,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(dp, length, true, length),
         edges: [],
         description: `Optimal revenue is ${dp[length]} achieved by cutting pieces [${pieces.join(", ")}].`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { length, answer: dp[length], dp: [...dp], pieces },
     };
@@ -132,10 +132,8 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
-        "read rod length n and price array price of piece sizes",
-        "set dp[0] to zero and all other dp values to zero",
-        "for length a from one to n",
-        "for piece p from one up to the smaller of a and the largest priced size",
+        "read rod length n and price array price of piece sizes; set dp[0] to zero and all other dp values to zero",
+        "for length a from one to n; for piece p from one up to the smaller of a and the largest priced size",
         "candidate is price[p] plus dp[a-p], keep the largest in dp[a]",
         "record the piece p that achieved the maximum",
         "follow recorded pieces from n down to zero and report revenue and cuts",
