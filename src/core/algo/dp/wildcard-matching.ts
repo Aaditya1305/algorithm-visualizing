@@ -127,7 +127,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${n},${m}`, "sorted"]])),
         edges: [],
         description: match ? `"${s}" matches "${p}".` : `"${s}" does not match "${p}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { match },
     };
@@ -165,11 +165,9 @@ const module: AlgorithmModule = {
     pseudocode: [
         "set up dp with first row seeded through leading stars",
         "dp[i][j] holds whether s[:i] matches p[:j]",
-        "dp[i][j] <- star spans any run else char or ? match",
-        "fill rows over s and columns over p in order",
+        "dp[i][j] <- star spans any run else char or ? match; fill rows over s and columns over p in order",
         "stars combine empty, consume-one, and match-empty moves",
-        "question marks match exactly one arbitrary character",
-        "answer <- dp[n][m] with match result confirmed",
+        "question marks match exactly one arbitrary character; answer <- dp[n][m] with match result confirmed",
     ],
 };
 
