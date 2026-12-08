@@ -144,7 +144,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -182,8 +182,7 @@ const module: AlgorithmModule = {
         "snowplow the heap to build long sorted runs",
         "flush each completed run to the output tapes",
         "merge all runs in a single pass",
-        "scan runs into final order",
-        "done: single sorted run remains",
+        "scan runs into final order; done: single sorted run remains",
     ],
 };
 export default module;
