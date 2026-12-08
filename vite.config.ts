@@ -37,6 +37,7 @@ export default defineConfig({
             exclude: [
                 "src/**/*.test.ts",
                 "src/core/manifest.ts",
+                "src/core/catalog/**",
                 "src/core/algo/**",
                 "src/types/**",
             ],
