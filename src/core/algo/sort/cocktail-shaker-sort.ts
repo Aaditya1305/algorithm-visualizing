@@ -110,7 +110,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, cmpStates),
                 edges: [],
                 description: `Forward: comparing ${a} and ${b}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -131,7 +131,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, swapStates),
                     edges: [],
                     description: `Forward: swapped ${a} and ${b}.`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 2,
                     layout: "array",
                     meta: { comparisons, swaps },
                 };
@@ -145,7 +145,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, rightStates),
             edges: [],
             description: `${String(arr[right])} settled at the right end.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -170,7 +170,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, cmpStates),
                 edges: [],
                 description: `Backward: comparing ${a} and ${b}.`,
-                codeLineNumber: 5,
+                codeLineNumber: 4,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -191,7 +191,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, swapStates),
                     edges: [],
                     description: `Backward: swapped ${a} and ${b} at positions ${i}-${i + 1}.`,
-                    codeLineNumber: 6,
+                    codeLineNumber: 5,
                     layout: "array",
                     meta: { comparisons, swaps },
                 };
@@ -205,7 +205,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, leftStates),
             edges: [],
             description: `${String(arr[left])} settled at the left end.`,
-            codeLineNumber: 7,
+            codeLineNumber: 6,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -225,7 +225,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 8,
+        codeLineNumber: 7,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -263,7 +263,6 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with unsorted region [left..right], left ← 0, right ← n-1",
-        "set left ← 0 and right ← n-1 for the shaker bounds",
         "forward pass: for i ← left to right-1: compare A[i] and A[i+1]",
         "if A[i] > A[i+1]: swap them",
         "largest settles at right, shrink right by one",
