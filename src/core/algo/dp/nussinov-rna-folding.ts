@@ -158,7 +158,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, states),
                 edges: [],
                 description: `dp[${i}][${j}] over "${sequence.slice(i, j + 1)}" = ${best} pairs.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { rows: n, cols: n, best },
             };
@@ -172,7 +172,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([["0," + (n - 1), "sorted"]])),
         edges: [],
         description: `Maximum non-crossing pairs for "${sequence}" = ${total}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: n, cols: n, pairs: total },
     };
@@ -214,12 +214,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i][j] <- 0 for every interval of the strand",
-        "dp[i][j] holds the maximum pairs folded inside s[i..j]",
-        "dp[i][j] <- max(dp[i+1][j], dp[i][j-1])",
+        "dp[i][j] holds the maximum pairs folded inside s[i..j]; dp[i][j] <- max(dp[i+1][j], dp[i][j-1])",
         "if s[i] pairs with s[j]: dp[i][j] <- max(dp[i][j], dp[i+1][j-1] + 1)",
         "for each split k: dp[i][j] <- max(dp[i][j], dp[i][k] + dp[k+1][j])",
-        "expand intervals by increasing length so subintervals are final",
-        "answer <- dp[0][n-1] as the maximum number of non-crossing pairs",
+        "expand intervals by increasing length so subintervals are final; answer <- dp[0][n-1] as the maximum number of non-crossing pairs",
     ],
 };
 
