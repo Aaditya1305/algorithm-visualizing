@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -135,7 +135,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -171,8 +171,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with genome blocks out of order",
         "find where the wanted gene currently sits",
-        "reverse the segment to bring the gene home",
-        "advance to the next position and repeat",
+        "reverse the segment to bring the gene home; advance to the next position and repeat",
         "scan genes into final order",
         "done: genome blocks are in order",
     ],
