@@ -14,6 +14,7 @@ import { computed } from "vue";
 import { storeToRefs } from "pinia";
 import { useVisualizerStore } from "@/stores/visualizer";
 import type { AlgorithmEducation } from "@/types";
+import GlossaryText from "./GlossaryText.vue";
 
 const store = useVisualizerStore();
 const { loadedModule } = storeToRefs(store);
@@ -28,7 +29,7 @@ const education = computed<AlgorithmEducation | null>(() => loadedModule.value?.
 
         <section class="education-section">
             <h3>Intuition</h3>
-            <p>{{ education.intuition }}</p>
+            <GlossaryText :text="education.intuition" />
         </section>
 
         <section v-if="education.invariants.length > 0" class="education-section">
@@ -40,12 +41,12 @@ const education = computed<AlgorithmEducation | null>(() => loadedModule.value?.
 
         <section class="education-section">
             <h3>Why it works</h3>
-            <p>{{ education.correctness }}</p>
+            <GlossaryText :text="education.correctness" />
         </section>
 
         <section class="education-section">
             <h3>Complexity explained</h3>
-            <p>{{ education.complexityRationale }}</p>
+            <GlossaryText :text="education.complexityRationale" />
         </section>
 
         <section v-if="education.uses.length > 0" class="education-section">
@@ -64,7 +65,7 @@ const education = computed<AlgorithmEducation | null>(() => loadedModule.value?.
 
         <section class="education-section">
             <h3>Worked example</h3>
-            <p>{{ education.workedExample }}</p>
+            <GlossaryText :text="education.workedExample" />
         </section>
     </div>
 </template>
