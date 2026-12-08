@@ -14,10 +14,10 @@
 
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
-import { getAllAlgorithms } from "@/core";
 import { useVisualizerStore } from "@/stores/visualizer";
 import { applyShareMetadata, readDeepLink, syncUrl } from "@/composables/useShare";
 import { recordProgress } from "@/composables/useLearning";
+import { useCatalog } from "@/composables/useCatalog";
 import { pickRandomAlgorithm, recentIds, recordVisit } from "@/composables/useDiscovery";
 import Sidebar from "./Sidebar.vue";
 import VisualContainer from "./VisualContainer.vue";
@@ -34,9 +34,12 @@ import SharePanel from "./SharePanel.vue";
 import CodeExport from "./CodeExport.vue";
 import LearningPanel from "./LearningPanel.vue";
 import DailyChallenge from "./DailyChallenge.vue";
+import WhyThisStep from "./WhyThisStep.vue";
+import PredictNextStep from "./PredictNextStep.vue";
 import CommandPalette from "./CommandPalette.vue";
 
 const store = useVisualizerStore();
+const { algorithms, ensureAll } = useCatalog();
 const {
     algorithm,
     algorithmId,
@@ -86,9 +89,12 @@ const description = computed(() => {
     return `A: ${primary}   |   B: ${second}`;
 });
 
-// Selecting an algorithm closes the mobile drawer so the canvas is visible.
-watch(algorithmId, () => {
+// Selecting an algorithm closes the mobile drawer and records the visit.
+watch(algorithmId, (id) => {
     drawerOpen.value = false;
+    if (id) {
+        recordVisit(id);
+    }
 });
 
 // Mirror the current frame into the address bar and record learner progress.
@@ -162,11 +168,13 @@ function onKeydown(event: KeyboardEvent): void {
         case "n":
         case "N": {
             // Random discovery: same pool as the sidebar picker.
-            const meta = pickRandomAlgorithm(getAllAlgorithms(), { exclude: recentIds.value });
-            if (meta) {
-                recordVisit(meta.id);
-                void store.loadAlgorithm(meta.id);
-            }
+            void ensureAll().then(() => {
+                const meta = pickRandomAlgorithm(algorithms.value, { exclude: recentIds.value });
+                if (meta) {
+                    recordVisit(meta.id);
+                    void store.loadAlgorithm(meta.id);
+                }
+            });
             break;
         }
     }
@@ -174,6 +182,11 @@ function onKeydown(event: KeyboardEvent): void {
 
 onMounted(async () => {
     window.addEventListener("keydown", onKeydown);
+
+    // Warm the catalog once the first paint is done, so search, bookmarks, and
+    // the random picker are ready without blocking startup.
+    const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 200));
+    idle(() => void ensureAll());
 
     // Restore a shared link: load the algorithm first, then jump to its step.
     const link = readDeepLink();
@@ -276,6 +289,17 @@ onBeforeUnmount(() => {
                 <CodeExport v-if="showExport" />
                 <DailyChallenge v-if="showLearning" />
                 <LearningPanel v-if="showLearning" />
+                <WhyThisStep
+                    v-if="showLearning"
+                    :current-frame="store.currentFrame"
+                    :previous-frame="store.previousFrame"
+                    :pseudocode="store.loadedModule?.pseudocode ?? []"
+                />
+                <PredictNextStep
+                    v-if="showLearning"
+                    :frames="store.frames"
+                    :current-index="store.stepIndex"
+                />
                 <InfoPanel />
                 <EducationPanel />
                 <PseudocodePanel />

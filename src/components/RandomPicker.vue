@@ -10,8 +10,8 @@
 
 import { computed, ref } from "vue";
 import { storeToRefs } from "pinia";
-import { getAllAlgorithms, getAlgorithm } from "@/core";
 import type { AlgorithmMeta } from "@/core/manifest";
+import { useCatalog } from "@/composables/useCatalog";
 import { useVisualizerStore } from "@/stores/visualizer";
 import { bookmarks } from "@/composables/useLearning";
 import { categoryLabel } from "@/composables/categories";
@@ -23,6 +23,7 @@ const emit = defineEmits<{
 
 const store = useVisualizerStore();
 const { algorithm } = storeToRefs(store);
+const { algorithms, byId, ensureAll } = useCatalog();
 
 type Scope = "all" | "category" | "bookmarks";
 
@@ -55,13 +56,14 @@ function onScopeChange(event: Event): void {
 }
 
 /** Emit a random id from the active scope, avoiding recent picks when possible. */
-function pick(): void {
+async function pick(): Promise<void> {
+    await ensureAll();
     const pool: AlgorithmMeta[] =
         activeScope.value === "bookmarks"
             ? bookmarks.value
-                  .map((id) => getAlgorithm(id))
-                  .filter((meta): meta is AlgorithmMeta => meta !== null)
-            : getAllAlgorithms();
+                  .map((id) => byId.value.get(id))
+                  .filter((meta): meta is AlgorithmMeta => meta !== undefined)
+            : algorithms.value;
     const meta = pickRandomAlgorithm(pool, {
         category: activeScope.value === "category" ? category.value : null,
         exclude: recentIds.value,

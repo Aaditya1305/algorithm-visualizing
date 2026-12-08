@@ -57,6 +57,19 @@ export class StepEngine {
     }
 
     /**
+     * @param index A zero-based frame index.
+     * @returns That frame, or null when it is out of range.
+     */
+    getFrame(index: number): VisualFrame | null {
+        return this.frames[index] ?? null;
+    }
+
+    /** @returns A read-only view of the buffered run. */
+    getFrames(): readonly VisualFrame[] {
+        return this.frames;
+    }
+
+    /**
      * Advance one step forward.
      *
      * @returns `true` when the pointer moved, `false` at the final frame.

@@ -8,15 +8,16 @@
  */
 
 import { computed, nextTick, ref, watch } from "vue";
-import { getAllAlgorithms } from "@/core";
 import { categoryLabel } from "@/composables/categories";
 import { filterAlgorithms } from "@/composables/commandSearch";
+import { useCatalog } from "@/composables/useCatalog";
 import { useVisualizerStore } from "@/stores/visualizer";
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 
 const store = useVisualizerStore();
+const { algorithms, ensureAll } = useCatalog();
 
 /** Raw query text. */
 const query = ref("");
@@ -31,15 +32,14 @@ const inputEl = ref<HTMLInputElement | null>(null);
 const listEl = ref<HTMLUListElement | null>(null);
 
 /** All algorithms, filtered and capped for the current query. */
-const matches = computed(() =>
-    filterAlgorithms(getAllAlgorithms(), query.value, 50, categoryLabel),
-);
+const matches = computed(() => filterAlgorithms(algorithms.value, query.value, 50, categoryLabel));
 
 // Reset and focus on open; keep the active row valid as results change.
 watch(
     () => props.open,
     async (open) => {
         if (open) {
+            void ensureAll();
             query.value = "";
             activeIndex.value = 0;
             await nextTick();

@@ -1,68 +1,153 @@
 /**
  * index.ts – The algorithm registry.
  *
- * The registry is a central lookup table that maps kebab-case algorithm ids
- * (e.g. `"bubble-sort"`) to their metadata, plus a lazy loader per module.
- * The sidebar builds its category tree from `getAllAlgorithms()`, the store
- * resolves display metadata with `getAlgorithm()`, and fetches executable
- * code on demand with `loadAlgorithmModule()`.
+ * The registry maps kebab-case algorithm ids (e.g. `"bubble-sort"`) to their
+ * metadata and a lazy code loader. It is fed by the generated, category-sharded
+ * catalog in `./catalog`: the app entry imports only the 20-entry category
+ * index, and a category's metadata arrives when that category is opened or
+ * search needs it. The sidebar, store, and quiz code all read through the
+ * synchronous accessors here once the relevant shard has loaded.
  *
- * Metadata lives in the GENERATED `manifest.ts` (id, name, category,
- * complexity, defaultInput, visualType) so the production bundle ships the
- * gallery shell first: each algorithm's generator code becomes its own
- * code-split chunk, fetched only when the algorithm is opened. This keeps
- * the initial download small no matter how large the library grows.
+ * This keeps the initial download flat as the catalog grows: adding algorithm
+ * number 6,000 does not add a byte to the entry chunk.
  */
 
 import type { AlgorithmModule } from "@/types";
-import { LOADERS, MANIFEST, type AlgorithmMeta } from "./manifest";
+import { CATEGORY_INDEX, type CatalogEntry } from "./catalog";
+import type { AlgorithmMeta } from "./manifest";
+
+/** Entries loaded so far, by id. */
+const registry = new Map<string, CatalogEntry>();
+
+/** Entries loaded so far, bucketed by category. */
+const byCategory = new Map<string, CatalogEntry[]>();
+
+/** Entries in manifest order (sorted by id), rebuilt when a shard lands. */
+let sortedEntries: CatalogEntry[] = [];
 
 /** Full module objects already fetched, so reopening is instant. */
 const moduleCache = new Map<string, AlgorithmModule>();
 
+/** In-flight or finished shard loads, keyed by category id. */
+const shardLoads = new Map<string, Promise<void>>();
+
+/** Categories whose shard has finished loading. */
+const loadedShards = new Set<string>();
+
+/** One shared promise for a full-catalog load. */
+let catalogPromise: Promise<void> | null = null;
+
+/** Components subscribe to re-render when a shard lands. */
+const listeners = new Set<() => void>();
+
 /**
- * Id and category indexes over the manifest.
+ * Subscribe to catalog changes.
  *
- * The sidebar, store, and quiz code look algorithms up by id on every frame
- * and filter by category constantly; a linear scan over the manifest is
- * wasteful at 3,000 entries and twice as wasteful at 6,000. Built once at
- * startup because the manifest is immutable.
+ * @returns An unsubscribe function.
  */
-const byId = new Map<string, AlgorithmMeta>(MANIFEST.map((meta) => [meta.id, meta]));
-const byCategory = new Map<string, AlgorithmMeta[]>();
-for (const meta of MANIFEST) {
-    const list = byCategory.get(meta.category) ?? [];
-    list.push(meta);
-    byCategory.set(meta.category, list);
+export function onCatalogChange(listener: () => void): () => void {
+    listeners.add(listener);
+    return () => {
+        listeners.delete(listener);
+    };
+}
+
+/** Merge a shard's entries into the registry and notify subscribers. */
+function register(entries: CatalogEntry[]): void {
+    for (const entry of entries) {
+        registry.set(entry.id, entry);
+        const bucket = byCategory.get(entry.category) ?? [];
+        bucket.push(entry);
+        byCategory.set(entry.category, bucket);
+    }
+    sortedEntries = [...registry.values()].sort((a, b) => a.id.localeCompare(b.id));
+    for (const listener of listeners) {
+        listener();
+    }
+}
+
+/**
+ * Load one category's metadata and code loaders.
+ *
+ * Concurrent calls share the same request, and a failed load is retried on
+ * the next call instead of being cached forever.
+ *
+ * @param id The category slug, e.g. `"sorting"`.
+ */
+export function loadCategory(id: string): Promise<void> {
+    const existing = shardLoads.get(id);
+    if (existing) {
+        return existing;
+    }
+    const shard = CATEGORY_INDEX.find((category) => category.id === id);
+    if (!shard) {
+        return Promise.resolve();
+    }
+    const promise = shard
+        .load()
+        .then((module) => {
+            register(module.ENTRIES);
+            loadedShards.add(id);
+        })
+        .catch((error: unknown) => {
+            shardLoads.delete(id);
+            throw error;
+        });
+    shardLoads.set(id, promise);
+    return promise;
+}
+
+/**
+ * Load every category. Used by search, bookmarks, and deep links, which need
+ * to resolve an id without knowing its category.
+ */
+export function ensureCatalog(): Promise<void> {
+    catalogPromise ??= Promise.all(CATEGORY_INDEX.map((category) => loadCategory(category.id))).then(
+        () => undefined,
+    );
+    return catalogPromise;
+}
+
+/** @returns Whether a category's shard has finished loading. */
+export function isCategoryLoaded(id: string): boolean {
+    return loadedShards.has(id);
+}
+
+/** @returns Whether every category shard has finished loading. */
+export function isCatalogLoaded(): boolean {
+    return loadedShards.size === CATEGORY_INDEX.length;
 }
 
 /**
  * Look up an algorithm's metadata by its kebab-case id.
  *
  * @param id The algorithm identifier, e.g. `"bubble-sort"`.
- * @returns The matching metadata, or `null` when unknown.
+ * @returns The matching metadata, or `null` when unknown or not loaded yet.
  */
 export function getAlgorithm(id: string): AlgorithmMeta | null {
-    return byId.get(id) ?? null;
+    return registry.get(id) ?? null;
 }
 
 /**
  * @param category A category slug such as `"sorting"`.
- * @returns The metadata for every algorithm in that category.
+ * @returns The metadata for every loaded algorithm in that category.
  */
 export function getCategoryAlgorithms(category: string): AlgorithmMeta[] {
     return byCategory.get(category) ?? [];
 }
 
 /**
- * @returns Metadata for every registered algorithm, in alphabetical id order.
+ * @returns Metadata for every loaded algorithm, in alphabetical id order.
  */
 export function getAllAlgorithms(): AlgorithmMeta[] {
-    return MANIFEST;
+    return sortedEntries;
 }
 
 /**
  * Fetch an algorithm's executable module, caching it for reopen visits.
+ *
+ * If the algorithm's category has not loaded yet, the catalog is loaded first
+ * so a deep link works without the sidebar being touched.
  *
  * @param id The algorithm identifier, e.g. `"bubble-sort"`.
  * @returns The full module (including `run`), or `null` when unknown.
@@ -72,11 +157,14 @@ export async function loadAlgorithmModule(id: string): Promise<AlgorithmModule |
     if (cached) {
         return cached;
     }
-    const loader = LOADERS[id];
-    if (!loader) {
+    if (!registry.has(id)) {
+        await ensureCatalog();
+    }
+    const entry = registry.get(id);
+    if (!entry) {
         return null;
     }
-    const module = (await loader()).default;
+    const module = (await entry.load()).default;
     moduleCache.set(id, module);
     return module;
 }
@@ -90,7 +178,7 @@ export async function loadAlgorithmModule(id: string): Promise<AlgorithmModule |
  * @param id The algorithm identifier.
  */
 export function prefetchAlgorithm(id: string): void {
-    if (moduleCache.has(id) || !LOADERS[id]) {
+    if (moduleCache.has(id) || !registry.has(id)) {
         return;
     }
     void loadAlgorithmModule(id).catch(() => {

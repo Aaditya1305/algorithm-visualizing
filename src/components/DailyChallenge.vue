@@ -12,14 +12,25 @@ import { computed } from "vue";
 import { storeToRefs } from "pinia";
 import { useVisualizerStore } from "@/stores/visualizer";
 import { categoryLabel } from "@/composables/categories";
-import { useDiscovery } from "@/composables/useDiscovery";
+import { useCatalog } from "@/composables/useCatalog";
+import { pickAlgorithmOfTheDay, useDiscovery } from "@/composables/useDiscovery";
 
 const store = useVisualizerStore();
 const { algorithmId } = storeToRefs(store);
-const { streak, achievements, algorithmOfTheDay, recordVisit } = useDiscovery();
+const { algorithms, categories } = useCatalog();
+const { streak, achievements, recordVisit } = useDiscovery();
 
-/** Today's algorithm, recomputed only when the catalog changes. */
-const daily = computed(() => algorithmOfTheDay());
+/** Total entries the catalog will hold once every shard has landed. */
+const catalogSize = computed(() =>
+    categories.reduce((total, category) => total + category.count, 0),
+);
+
+/** The daily pick is only meaningful over the complete catalog. */
+const daily = computed(() =>
+    algorithms.value.length === catalogSize.value
+        ? pickAlgorithmOfTheDay(algorithms.value)
+        : null,
+);
 
 /** Whether the daily algorithm is already the one loaded. */
 const isLoaded = computed(() => daily.value !== null && daily.value.id === algorithmId.value);
@@ -39,7 +50,7 @@ function start(): void {
     <section class="daily-challenge panel" aria-labelledby="daily-challenge-title">
         <h2 id="daily-challenge-title" class="panel-title">Daily challenge</h2>
 
-        <p v-if="!daily" class="empty">The catalog is empty.</p>
+        <p v-if="!daily" class="empty">Loading the catalog…</p>
 
         <template v-else>
             <p class="daily-name">{{ daily.name }}</p>
