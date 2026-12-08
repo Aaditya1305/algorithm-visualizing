@@ -91,7 +91,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: [],
             edges: [],
             description: "Empty grid - the longest increasing path has length 0.",
-            codeLineNumber: 6,
+            codeLineNumber: 4,
             layout: "grid",
             meta: { rows, cols, best: 0, cellsComputed: 0 },
         };
@@ -159,7 +159,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(grid, dp, states),
             edges: [],
             description: `Cell (${cell.r}, ${cell.c}) has longest increasing path length ${dp[cell.r]?.[cell.c]}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { rows, cols, best, cellsComputed },
         };
@@ -185,7 +185,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(grid, dp, states),
         edges: [],
         description: `Longest increasing path has length ${best}, starting from cell ${bestKey}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows, cols, best, cellsComputed },
     };
@@ -231,10 +231,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "read the grid and set every cell's memo value to 1",
-        "visit cells in increasing value order",
-        "for each smaller four-direction neighbor",
-        "if its memo value plus one is larger, update this cell",
-        "store that neighbor to rebuild the path",
+        "visit cells in increasing value order; for each smaller four-direction neighbor",
+        "if its memo value plus one is larger, update this cell; store that neighbor to rebuild the path",
         "track the largest memo value over all cells",
         "done: report the longest increasing path length",
     ],
