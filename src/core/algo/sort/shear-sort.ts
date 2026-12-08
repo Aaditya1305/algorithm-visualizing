@@ -134,7 +134,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -185,8 +185,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with the mesh in row-major order",
         "sort rows alternately left-right and right-left",
-        "sort every column top to bottom",
-        "repeat shear phases until the mesh settles",
+        "sort every column top to bottom; repeat shear phases until the mesh settles",
         "scan the mesh into final order",
         "done: mesh rows and columns are sorted",
     ],
