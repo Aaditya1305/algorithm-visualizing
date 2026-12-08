@@ -49,6 +49,12 @@ jobs:
             - name: Deploy to GitHub Pages
               id: deployment
               uses: actions/deploy-pages@v4
+              with:
+                  # A 3,000-page catalog takes a while to sync; the default
+                  # 10-minute timeout aborts mid-upload.
+                  timeout: 1800000
+                  error_count: 20
+                  reporting_interval: 15000
 
             # A deploy can report success while the site is briefly unreachable.
             # Fail loudly instead of shipping a dead demo link.

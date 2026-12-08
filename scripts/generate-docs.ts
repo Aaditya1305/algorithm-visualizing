@@ -1127,32 +1127,37 @@ async function main(): Promise<void> {
         { text: "Live visualizer", link: VISUALIZER_URL },
         { text: "GitHub", link: GITHUB_URL },
     ];
+    const learnSidebar = {
+        text: "Learn",
+        items: [
+            { text: "Learning paths", link: "/learn/" },
+            ...LEARNING_PATHS.map((path) => ({
+                text: path.title,
+                link: `/learn/${path.slug}/`,
+            })),
+        ],
+    };
+    const articleSidebar = {
+        text: "Articles",
+        items: [
+            { text: "All articles", link: "/blog/" },
+            ...BLOG_POSTS.map((post) => ({
+                text: post.title,
+                link: `/blog/${post.slug}/`,
+            })),
+        ],
+    };
+    // A compact sidebar is deliberate: VitePress serializes the sidebar into
+    // every page, so listing all 3,000 algorithms per page would add hundreds
+    // of megabytes to the deploy. Category pages list every algorithm, and
+    // local search covers the whole catalog.
     const sidebar = [
         { text: "Home", link: "/" },
-        {
-            text: "Learn",
-            items: [
-                { text: "Learning paths", link: "/learn/" },
-                ...LEARNING_PATHS.map((path) => ({
-                    text: path.title,
-                    link: `/learn/${path.slug}/`,
-                })),
-            ],
-        },
-        {
-            text: "Articles",
-            items: [
-                { text: "All articles", link: "/blog/" },
-                ...BLOG_POSTS.map((post) => ({
-                    text: post.title,
-                    link: `/blog/${post.slug}/`,
-                })),
-            ],
-        },
+        learnSidebar,
+        articleSidebar,
         ...categories.map(([id, items]) => ({
             text: `${categoryLabel(id)} (${items.length})`,
-            collapsed: true,
-            items: items.map((meta) => ({ text: meta.name, link: `/algorithms/${meta.id}/` })),
+            link: `/categories/${id}/`,
         })),
     ];
     const sidebarLinks = sidebar.flatMap((entry) => {
