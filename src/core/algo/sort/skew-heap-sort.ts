@@ -178,7 +178,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(display(), states),
             edges: [],
             description: `Extracted the minimum ${minimum} – output grows to ${output.length}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "array",
             meta: { comparisons, melds },
         };
@@ -193,7 +193,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(output, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${melds} melds.`,
-        codeLineNumber: 6,
+        codeLineNumber: 3,
         layout: "array",
         meta: { comparisons, melds, values: [...output] },
     };
@@ -210,12 +210,9 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start: heap ← empty, output ← empty",
-        "insert x: heap ← merge(heap, node(x))",
-        "merge(a, b): if either heap is empty, return the other",
-        "make the smaller root the result and swap its children",
-        "merge the result's left child with the other heap",
-        "extract: append the heap root to output",
-        "heap ← merge(root.left, root.right)",
+        "insert x: heap ← merge(heap, node(x)); merge(a, b): if either heap is empty, return the other",
+        "make the smaller root the result and swap its children; merge the result's left child with the other heap",
+        "extract: append the heap root to output; heap ← merge(root.left, root.right)",
         "repeat until the heap is empty",
         "done: output is sorted",
     ],
