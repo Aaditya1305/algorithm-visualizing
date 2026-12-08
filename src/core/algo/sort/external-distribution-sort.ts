@@ -122,7 +122,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(display, states),
                     edges: [],
                     description: `Pass ${pass}: record ${value} has digit ${digit} – appended to bucket ${digit}.`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "array",
                     meta: { pass, reads, writes, runs: runs.length },
                 };
@@ -141,7 +141,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(runs.flat(), passStates),
             edges: [],
             description: `Pass ${pass} complete – ${runs.length} runs sorted by the last ${pass} digit(s).`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "array",
             meta: { pass, reads, writes, runs: runs.length },
         };
@@ -157,7 +157,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(sorted, sortedStates),
         edges: [],
         description: `External sort finished after ${pass} passes, ${reads} reads and ${writes} writes.`,
-        codeLineNumber: 4,
+        codeLineNumber: 3,
         layout: "array",
         meta: { pass, reads, writes, runs: runs.length, values: [...sorted] },
     };
@@ -174,8 +174,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start: one disk run holds every record",
-        "for each decimal place exp = 1, 10, 100, ...:",
-        "read the next record and append it to bucket[digit(value, exp)]",
+        "for each decimal place exp = 1, 10, 100, ...:; read the next record and append it to bucket[digit(value, exp)]",
         "flush buckets 0..9 to disk in order as new runs",
         "repeat for the next digit",
         "done: concatenating the runs gives the sorted file",
