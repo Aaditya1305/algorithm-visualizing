@@ -142,7 +142,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -157,7 +157,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -193,8 +193,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with both ends open, lo ← 0, hi ← n-1",
         "scan [lo..hi] for the minimum and maximum",
-        "swap the minimum to lo and maximum to hi",
-        "shrink to [lo+1..hi-1] and repeat",
+        "swap the minimum to lo and maximum to hi; shrink to [lo+1..hi-1] and repeat",
         "scan settled ends into final order",
         "done: array is fully sorted",
     ],
