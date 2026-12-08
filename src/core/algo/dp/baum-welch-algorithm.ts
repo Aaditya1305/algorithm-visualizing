@@ -257,7 +257,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(e.gamma, K, T, "sorted"),
             edges: [],
             description: `Iteration ${iteration} M-step: re-estimated prior, transitions, and emissions.`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "grid",
             meta: {
                 rows: K,
@@ -278,7 +278,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(final.gamma, K, T, "sorted"),
         edges: [],
         description: `Trained for ${iterations} iteration(s); final log-likelihood ${final.logLikelihood.toFixed(5)}.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "grid",
         meta: {
             rows: K,
@@ -328,10 +328,8 @@ const module: AlgorithmModule = {
     pseudocode: [
         "initialize the prior, transition, and emission probabilities",
         "E-step: run forward and backward to get state and transition posteriors",
-        "compute the observed log-likelihood from the forward probabilities",
-        "M-step: re-estimate prior from the time-zero posteriors",
-        "re-estimate transitions from transition posteriors divided by state posteriors",
-        "re-estimate emissions from state posteriors at each observed symbol",
+        "compute the observed log-likelihood from the forward probabilities; M-step: re-estimate prior from the time-zero posteriors",
+        "re-estimate transitions from transition posteriors divided by state posteriors; re-estimate emissions from state posteriors at each observed symbol",
         "repeat the E and M steps for the chosen iterations",
         "done: report the fitted model and final log-likelihood",
     ],
