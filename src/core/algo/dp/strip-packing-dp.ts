@@ -111,7 +111,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             ),
             edges: [],
             description: `Subset ${mask} (total width ${sum[mask]}) needs ${dp[mask] >= INF ? "no valid packing yet" : String(dp[mask]) + " strip(s)"}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "grid",
             meta: {
                 n,
@@ -136,7 +136,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Done: all ${n} items fit into ${answer} strip(s) of capacity ${capacity}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: {
             n,
@@ -183,11 +183,9 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "read the item widths and the strip capacity C",
-        "let n be the item count and size be one shifted left by n",
+        "read the item widths and the strip capacity C; let n be the item count and size be one shifted left by n",
         "set dp[0] = 0 and every other dp value to a large sentinel",
-        "for each mask from 1 to size minus one, compute the total width sum[mask]",
-        "for every submask s of mask containing the lowest set bit",
+        "for each mask from 1 to size minus one, compute the total width sum[mask]; for every submask s of mask containing the lowest set bit",
         "if sum[s] is at most C, relax dp[mask] with one plus dp[mask without s]",
         "report dp[size-1] as the fewest strips needed",
     ],
