@@ -1,0 +1,7 @@
+# Default owners for everything in the repository.
+* @richie-rich90454
+
+# Catalog modules are reviewed for algorithmic correctness and test coverage.
+/src/core/algo/ @richie-rich90454
+/src/core/manifest.ts @richie-rich90454
+/.github/workflows/ @richie-rich90454

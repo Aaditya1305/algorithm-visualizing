@@ -49,6 +49,15 @@ The `quality-gate.ts` script checks several of these rules automatically; CI run
 - [ ] The PR description explains what changed and why, and links any related issue.
 - [ ] No unrelated files, generated artifacts, or secrets are included.
 
+## Seasonal contribution sprints
+
+The project participates in Hacktoberfest and similar open-source sprints. During a sprint:
+
+- Issues labeled `hacktoberfest` and `good first issue` are scoped for a first pull request.
+- A pull request counts once it is merged, so keep the scope small and the tests green.
+- Quality rules do not relax during a sprint. A rushed module with no test or a copied writeup is still rejected.
+- Everyone who contributes is added to [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## Reporting issues and security
 
 Use the issue templates for bugs and feature requests. For security vulnerabilities, do **not** open a public issue; follow the private reporting instructions in [SECURITY.md](SECURITY.md).

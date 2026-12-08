@@ -8,6 +8,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Nothing yet.
+
+## [1.0.0] - 2026-12-08
+
+### Added
+
+- Command palette (`Ctrl/Cmd+K`) that jumps to any algorithm by name, id, or category, with keyboard navigation and a pure, unit-tested filter.
+- Embed mode (`?embed=1`) that drops the app chrome for iframe widgets, alongside the existing embed snippet in the Share panel.
+- "Surprise me" random-algorithm action in the sidebar.
+- Touch gestures on the canvas: swipe to step, pinch to zoom, drag to pan, double-tap to reset, and Ctrl+wheel zoom on desktop. Pinch and pan math is a tested pure module.
+- High-contrast theme as a third option next to light and dark, cycled from the theme toggle and applied before first paint.
+- Copy button for pseudocode and a print stylesheet for the visualization and writeup.
+- Footer links in the sidebar for the repository, stars, docs, and issue reporting.
+- Per-category social cards (20 generated OG images) wired into the category documentation pages.
+- `llms.txt` and an RSS feed generated with the documentation site.
+- Three guided learning paths (sorting, graphs, dynamic programming) and three design articles in the docs, with links from the in-app learning panel.
+- Docs 404 page, footer, social links, issue-based "suggest an edit" link, and last-updated timestamps.
+- Playwright end-to-end suite covering loading, stepping, deep links, the palette, themes, embed mode, and canvas painting, plus axe accessibility scans of the gallery, visualizer, and palette.
+- Lighthouse CI budgets, Vitest coverage with regression thresholds, a production bundle-budget check, and a post-deploy smoke check.
+- Layout regression tests for all seven layout engines, and unit tests for zoom math and command filtering.
+- `CITATION.cff`, `CONTRIBUTORS.md`, `CODEOWNERS`, Renovate config, Hacktoberfest guidance, and a launch kit with Show HN, Reddit, and awesome-list drafts.
+- 24 scoped `good first issue`s covering themes, palette navigation, mobile tests, print, feed validation, and more.
 - Expansion program launch foundation: community files, issue and pull request templates, release automation, SEO metadata, and `robots.txt` / `sitemap.xml`.
 - Hero GIF, screenshots, trailer, social card, and 13 category stills, all reproducible from `scripts/generate-media.ts`.
 - Structured education writeups (intuition, invariants, correctness sketch, complexity rationale, uses, references, worked example) on all 785 modules, rendered in the app and on the static docs site.
@@ -18,6 +40,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - CI runs the Vitest package script, the manifest test derives its expected count from the registry, and the documentation now reports the live catalog size.
+
+### Changed
+
+- README rewritten around a one-screen pitch with accurate badges (the test badge was stale) and a trailer poster.
+- `package.json` now carries a real version, description, keywords, repository, homepage, bugs URL, author, and license.
+- The generated manifest no longer duplicates each module's `defaultInput`; the input editor reads it from the lazy-loaded module, cutting 383 KB from the eager bundle.
+- The catalog is split into its own cacheable chunk, leaving a roughly 58 KB app shell plus the catalog and vendor chunks.
+
+### Fixed
+
+- The `theme-color` meta tag starts light instead of being hardcoded dark, and both the pre-paint script and theme toggle keep it in sync.
+- The command palette category label met the contrast threshold on the active row.
 
 ## [0.30.0] - 2026-11-20
 
