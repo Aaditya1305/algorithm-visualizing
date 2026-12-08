@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `Worker ${k - 1} placed: dp[${size - 1}] = ${dp[size - 1] >= INF ? "inf" : dp[size - 1]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([[`0,${size - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: min assignment cost = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -175,12 +175,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up n x n cost matrix, dp[mask] <- infinity, dp[0] <- 0",
-        "mask over jobs holds which jobs are taken so far",
-        "dp[mask] <- min over j in mask of dp[mask ^ (1<<j)] + cost[k-1][j]",
+        "mask over jobs holds which jobs are taken so far; dp[mask] <- min over j in mask of dp[mask ^ (1<<j)] + cost[k-1][j]",
         "iterate masks grouped by popcount k = worker index",
         "fill dp for all masks with k bits before moving to k+1",
-        "track best cost per mask across worker assignments",
-        "answer <- dp[(1<<n)-1] with assignment reconstructed via parent",
+        "track best cost per mask across worker assignments; answer <- dp[(1<<n)-1] with assignment reconstructed via parent",
     ],
 };
 
