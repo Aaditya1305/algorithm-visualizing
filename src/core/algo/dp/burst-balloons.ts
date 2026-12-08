@@ -112,7 +112,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Length ${len} intervals filled. ${desc}`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: max coins dp[0][${n - 1}] = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -161,12 +161,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up padded values with 1 on both ends, dp[l][r] <- 0",
-        "dp[l][r] holds max coins from open interval (l, r)",
-        "dp[l][r] <- max over k of val[l]*val[k]*val[r] + dp[l][k] + dp[k][r]",
+        "dp[l][r] holds max coins from open interval (l, r); dp[l][r] <- max over k of val[l]*val[k]*val[r] + dp[l][k] + dp[k][r]",
         "fill intervals by increasing length from 2 upward",
         "try each k as the last balloon burst in the interval",
-        "combine side results with the last-burst reward",
-        "answer <- dp[0][n-1] with burst order from best-k choices",
+        "combine side results with the last-burst reward; answer <- dp[0][n-1] with burst order from best-k choices",
     ],
 };
 
