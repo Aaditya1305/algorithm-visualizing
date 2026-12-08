@@ -65,6 +65,9 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         const last = kept.length > 0 ? (kept[kept.length - 1] as number) : null;
         const keep = last === null || value >= last;
 
+        yield frame(new Map([[i, "comparing"]]), `Index ${i}: examine value ${value}.`, 1, { last });
+        step += 1;
+
         const states = new Map<number, EntityState>();
         for (const k of keptIndices) {
             states.set(k, "sorted");
