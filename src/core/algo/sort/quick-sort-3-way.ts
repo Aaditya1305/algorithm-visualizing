@@ -121,7 +121,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, cmpStates),
                 edges: [],
                 description: `Partitioning – is ${current} smaller, equal, or larger than pivot ${String(pivot)}?`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -172,7 +172,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, regionStates),
                 edges: [],
                 description: `Regions: smaller [${lo}..${lt - 1}], equal [${lt}..${i - 1}], larger [${gt + 1}..${hi}].`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -204,7 +204,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -242,8 +242,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with range [lo..hi] and pivot ← A[hi]",
-        "pick pivot value A[hi] for this partition",
-        "for i in [lo..gt]: compare A[i] with pivot",
+        "pick pivot value A[hi] for this partition; for i in [lo..gt]: compare A[i] with pivot",
         "move smaller left, larger right, equal stays center",
         "recurse only on the smaller and larger sides",
         "done: array is fully sorted",
