@@ -10,7 +10,8 @@ test("loads the gallery and opens an algorithm", async ({ page }) => {
 test("steps forward and backward with the keyboard", async ({ page }) => {
     await page.goto("/?algo=bubble-sort");
     const counter = page.locator(".step-counter");
-    await expect(counter).toContainText("/");
+    // The catalog is sharded, so wait for the module before stepping.
+    await expect(counter).not.toHaveText("0 / 0");
     const first = await counter.textContent();
     await page.keyboard.press("ArrowRight");
     await expect(counter).not.toHaveText(first ?? "");
@@ -26,7 +27,7 @@ test("restores a deep link to a specific step", async ({ page }) => {
 test("jumps to an algorithm from the command palette", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Control+k");
-    const input = page.getByRole("combobox");
+    const input = page.locator(".palette-input");
     await expect(input).toBeFocused();
     await input.fill("dijkstra");
     await page.getByRole("option", { name: /Dijkstra \(Heap\)/ }).click();
@@ -68,6 +69,8 @@ for (const id of ["bubble-sort", "bfs", "dsu", "knapsack-01"]) {
     test(`paints the canvas for ${id}`, async ({ page }) => {
         await page.goto(`/?algo=${id}`);
         await expect(page.locator(".visual-canvas")).toBeVisible();
+        // Wait for the sharded catalog and module to load before sampling.
+        await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
         const colors = await page.evaluate(() => {
             const canvas = document.querySelector<HTMLCanvasElement>(".visual-canvas");
             const ctx = canvas?.getContext("2d");
