@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, states),
                 edges: [],
                 description: `After item ${i} (value ${num}): sum ${s} reachable = ${reachable === 1}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { rows, cols },
             };
@@ -144,7 +144,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         description: solvable
             ? `Yes – a subset sums to ${target}.`
             : `No subset sums to ${target}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows, cols, solvable },
     };
@@ -183,12 +183,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up reachable table with reachable[0][0] <- true",
-        "reachable[i][s] holds whether first i items reach sum s",
-        "reachable[i][s] <- reachable[i-1][s] or reachable[i-1][s-num]",
+        "reachable[i][s] holds whether first i items reach sum s; reachable[i][s] <- reachable[i-1][s] or reachable[i-1][s-num]",
         "iterate items outer and sums inner over the table",
         "each item offers skip versus take transitions per sum",
-        "takes require the remainder sum from the prior row",
-        "answer <- reachable[n][target] with subset backtraced",
+        "takes require the remainder sum from the prior row; answer <- reachable[n][target] with subset backtraced",
     ],
 };
 
