@@ -23,7 +23,7 @@ jobs:
             - name: Type check
               run: bun run type-check
 
-            - name: Test (package script: vitest run)
+            - name: "Test (package script: vitest run)"
               run: bun run test
 
             - name: Build
