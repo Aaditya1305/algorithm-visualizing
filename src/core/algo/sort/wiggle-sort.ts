@@ -147,7 +147,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -185,8 +185,7 @@ const module: AlgorithmModule = {
         "rank values to split small and large halves",
         "interleave the halves into wiggle order",
         "settle any equal neighbors into sorted spots",
-        "scan wiggles into final order",
-        "done: array is sorted and ready to wiggle",
+        "scan wiggles into final order; done: array is sorted and ready to wiggle",
     ],
 };
 export default module;
