@@ -29,6 +29,26 @@ export default defineConfig({
         // Heavy algorithm tests (large streams, long simulations) can exceed
         // the 5s default when thousands of files run in parallel on CI.
         testTimeout: 30000,
+        coverage: {
+            provider: "v8",
+            reporter: ["text-summary", "json-summary", "lcov"],
+            include: ["src/**/*.ts"],
+            exclude: [
+                "src/**/*.test.ts",
+                "src/core/manifest.ts",
+                "src/core/algo/**",
+                "src/types/**",
+            ],
+            // Floors set just below the current numbers so coverage can rise
+            // but never silently regress. UI components are covered by the
+            // Playwright suite rather than unit tests.
+            thresholds: {
+                statements: 50,
+                branches: 35,
+                functions: 48,
+                lines: 50,
+            },
+        },
     },
     build: {
         rollupOptions: {

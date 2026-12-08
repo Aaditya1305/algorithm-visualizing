@@ -49,3 +49,20 @@ jobs:
             - name: Deploy to GitHub Pages
               id: deployment
               uses: actions/deploy-pages@v4
+
+            # A deploy can report success while the site is briefly unreachable.
+            # Fail loudly instead of shipping a dead demo link.
+            - name: Smoke check the deployed site
+              run: |
+                  url="https://richie-rich90454.github.io/algorithm-visualizing/"
+                  for attempt in 1 2 3 4 5; do
+                      code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+                      if [ "$code" = "200" ]; then
+                          echo "Deployed site is reachable (HTTP $code)."
+                          exit 0
+                      fi
+                      echo "Attempt $attempt: HTTP $code, retrying in 15s"
+                      sleep 15
+                  done
+                  echo "Deployed site did not become reachable."
+                  exit 1

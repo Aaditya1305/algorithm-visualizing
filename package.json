@@ -1,8 +1,29 @@
 {
     "name": "algorithm-visualizing",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "private": true,
+    "description": "Interactive, offline-capable visualizer for 3000 algorithms across 20 computer science categories.",
     "type": "module",
+    "keywords": [
+        "algorithms",
+        "algorithm-visualization",
+        "computer-science",
+        "education",
+        "visualization",
+        "vue",
+        "typescript",
+        "canvas"
+    ],
+    "homepage": "https://richie-rich90454.github.io/algorithm-visualizing/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/richie-rich90454/algorithm-visualizing.git"
+    },
+    "bugs": {
+        "url": "https://github.com/richie-rich90454/algorithm-visualizing/issues"
+    },
+    "author": "Richard Jiang",
+    "license": "MIT",
     "scripts": {
         "dev": "vite",
         "build": "run-p type-check \"build-only {@}\" --",
@@ -15,16 +36,26 @@
         "type-check": "vue-tsc --build",
         "format": "oxfmt .",
         "format:check": "oxfmt --check .",
-        "test": "vitest run"
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:e2e": "playwright test",
+        "test:a11y": "playwright test e2e/a11y.spec.ts",
+        "check:bundle": "bun scripts/check-bundle-budget.ts",
+        "lighthouse": "lhci autorun"
     },
     "dependencies": {
         "pinia": "^4.1.0",
         "vue": "^3.5.45"
     },
     "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@lhci/cli": "^0.16.1",
+        "@playwright/test": "^1.65.2",
+        "@resvg/resvg-js": "^2.6.2",
         "@tsconfig/node24": "^24.0.6",
         "@types/node": "^26.6.6",
         "@vitejs/plugin-vue": "^6.0.11",
+        "@vitest/coverage-v8": "^5.1.2",
         "@vue/tsconfig": "^0.9.1",
         "npm-run-all2": "^9.0.4",
         "oxfmt": "^0.79.0",

@@ -58,5 +58,6 @@ tmp/
 # Test and coverage output
 playwright-report/
 test-results/
+.lighthouseci/
 *.lcov
 .nyc_output/
