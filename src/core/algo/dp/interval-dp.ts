@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeCells(dp, states),
                     edges: [],
                     description: `Interval [${i}, ${j}] split at ${k}: cost ${candidate} with pile sum ${intervalSum}.`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "grid",
                     meta: { rows: n, cols: n },
                 };
@@ -162,7 +162,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, new Map([[`${i},${j}`, "sorted"]])),
                 edges: [],
                 description: `dp[${i}][${j}] = ${best} with best split ${bestSplit}.`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: { rows: n, cols: n },
             };
@@ -176,7 +176,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Minimum cost to merge all ${n} piles into one is ${answer}.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "grid",
         meta: { rows: n, cols: n, answer, bruteForce: bruteMerge(stones, 0, n - 1) },
     };
@@ -217,11 +217,9 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "build prefix sums of the pile weights",
-        "set dp[i][i] <- 0 for every single pile",
-        "for each interval length from 2 up to n",
+        "set dp[i][i] <- 0 for every single pile; for each interval length from 2 up to n",
         "for each start i, let j <- i + length - 1",
-        "for each split k from i to j-1",
-        "candidate <- dp[i][k] + dp[k+1][j] + sum(stones[i..j])",
+        "for each split k from i to j-1; candidate <- dp[i][k] + dp[k+1][j] + sum(stones[i..j])",
         "keep the smallest candidate as dp[i][j]",
         "answer <- dp[0][n-1] after all intervals are filled",
     ],
