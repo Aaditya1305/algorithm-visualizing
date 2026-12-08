@@ -128,7 +128,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -143,7 +143,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -179,8 +179,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with the input pool full and output empty",
         "pull one increasing strand from the input pool",
-        "merge the strand into the sorted output",
-        "repeat until the input pool is empty",
+        "merge the strand into the sorted output; repeat until the input pool is empty",
         "scan strands into final order",
         "done: output holds all values sorted",
     ],
