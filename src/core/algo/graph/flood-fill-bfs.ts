@@ -90,12 +90,16 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             startCol?: number;
             newColor?: number;
         } | null) ?? {};
-    const grid: number[][] = task.grid ?? [
-        [1, 1, 2, 2],
-        [1, 1, 2, 1],
-        [3, 1, 1, 1],
-        [3, 3, 3, 4],
-    ];
+    // Clone the caller's grid: flood fill mutates cells in place, and the
+    // module's defaultInput must stay pristine across runs.
+    const grid: number[][] = (
+        task.grid ?? [
+            [1, 1, 2, 2],
+            [1, 1, 2, 1],
+            [3, 1, 1, 1],
+            [3, 3, 3, 4],
+        ]
+    ).map((row) => [...row]);
     const startRow = task.startRow ?? 1;
     const startCol = task.startCol ?? 1;
     const newColor = task.newColor ?? 9;
