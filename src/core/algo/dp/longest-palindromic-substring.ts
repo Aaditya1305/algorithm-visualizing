@@ -107,7 +107,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Length-${len} spans done; best "${s.slice(start, start + maxLen)}" (len ${maxLen}).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${start},${start + maxLen - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: longest palindromic substring "${answer}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -156,12 +156,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up singles as palindromes with best start 0 length 1",
-        "table P[l][r] holds whether substring l..r is a palindrome",
-        "P[l][r] <- s[l] == s[r] and (short gap or P[l+1][r-1])",
+        "table P[l][r] holds whether substring l..r is a palindrome; P[l][r] <- s[l] == s[r] and (short gap or P[l+1][r-1])",
         "expand by length, checking inner substring results",
         "matching ends with palindromic core extend the best",
-        "update best start and length on each longer confirmed span",
-        "answer <- longest span s[start:start+maxLen] located",
+        "update best start and length on each longer confirmed span; answer <- longest span s[start:start+maxLen] located",
     ],
 };
 
