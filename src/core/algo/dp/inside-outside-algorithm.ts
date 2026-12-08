@@ -279,7 +279,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(n, passes.outside, grammar.start, n, -1, "outside"),
                 edges: [],
                 description: "Outside pass: summed the probability of contexts around each span.",
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: {
                     n, rows: n, cols: n, iteration, mode: "outside", probability: passes.probability,
@@ -295,7 +295,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(n, passes.outside, grammar.start, n, -1, "outside"),
             edges: [],
             description: `Iteration ${iteration} re-estimated rule probabilities from expected counts; word probability ${passes.probability.toFixed(6)}.`,
-            codeLineNumber: 5,
+            codeLineNumber: 3,
             layout: "grid",
             meta: {
                 n, rows: n, cols: n, iteration, mode: "reestimate", probability: passes.probability,
@@ -314,7 +314,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(n, finalPass.inside, grammar.start, n, -1, "inside"),
         edges: [],
         description: `Trained for ${iterations} iteration(s); final word probability ${finalPass.probability.toFixed(6)}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: {
             n, rows: n, cols: n, iteration: iterations, mode: "final", probability: finalPass.probability,
@@ -361,10 +361,8 @@ const module: AlgorithmModule = {
     pseudocode: [
         "compute inside probabilities for every nonterminal and span",
         "set the outside probability of the start symbol over the full word to one",
-        "for spans from longest to shortest sum contributions from parent spans",
-        "accumulate expected counts for binary and terminal rules",
-        "divide each rule count by the total for its left-hand side",
-        "repeat the passes with the new probabilities",
+        "for spans from longest to shortest sum contributions from parent spans; accumulate expected counts for binary and terminal rules",
+        "divide each rule count by the total for its left-hand side; repeat the passes with the new probabilities",
         "done: report the trained grammar and word probability",
     ],
 };
