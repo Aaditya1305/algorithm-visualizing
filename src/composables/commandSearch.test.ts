@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterAlgorithms } from "./commandSearch";
+import { filterAlgorithms, moveActiveResult } from "./commandSearch";
 import type { AlgorithmMeta } from "@/core/manifest";
 
 const meta = (id: string, name: string, category: string): AlgorithmMeta =>
@@ -32,5 +32,23 @@ describe("filterAlgorithms", () => {
 
     it("returns nothing when there is no match", () => {
         expect(filterAlgorithms(all, "quantum")).toEqual([]);
+    });
+});
+
+describe("moveActiveResult", () => {
+    it.each([
+        [3, 24, "Home", 0],
+        [3, 24, "End", 23],
+        [3, 24, "PageDown", 13],
+        [19, 24, "PageDown", 23],
+        [15, 24, "PageUp", 5],
+        [4, 24, "PageUp", 0],
+        [3, 24, "ArrowUp", 2],
+        [3, 24, "ArrowDown", 4],
+        [0, 0, "ArrowDown", 0],
+        [0, 0, "End", 0],
+        [3, 24, "a", undefined],
+    ])("from %i of %i results, %s selects %s", (index, count, key, expected) => {
+        expect(moveActiveResult(index, count, key)).toBe(expected);
     });
 });

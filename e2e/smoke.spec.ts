@@ -7,6 +7,30 @@ test("loads the gallery and opens an algorithm", async ({ page }) => {
     await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
 });
 
+test("marks the canvas busy while loading an algorithm chunk", async ({ page }) => {
+    await page.goto("/");
+    let resume = () => {};
+    const delayed = new Promise<void>((resolve) => { resume = resolve; });
+    await page.route("**/bubble-sort-*.js", async (route) => {
+        await delayed;
+        await route.continue();
+    });
+    const canvas = page.locator(".visual-container");
+    const status = page.locator(".loading-status");
+    try {
+        await expect(canvas).toHaveAttribute("aria-busy", "false");
+        await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+        await expect(canvas).toHaveAttribute("aria-busy", "true");
+        await expect(status).toHaveText("Loading algorithm…");
+    } finally {
+        resume();
+    }
+    await expect(canvas).toHaveAttribute("aria-busy", "false");
+    await expect(status).toBeEmpty();
+    await page.keyboard.press("ArrowRight");
+    await expect(status).toBeEmpty();
+});
+
 test("steps forward and backward with the keyboard", async ({ page }) => {
     await page.goto("/?algo=bubble-sort");
     const counter = page.locator(".step-counter");
@@ -22,6 +46,22 @@ test("steps forward and backward with the keyboard", async ({ page }) => {
 test("restores a deep link to a specific step", async ({ page }) => {
     await page.goto("/?algo=bubble-sort&step=3");
     await expect(page.locator(".step-counter")).toHaveText(/^4 \//);
+});
+
+test("offers an X share link for the active algorithm step", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Share", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Share on X" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    const link = page.getByRole("link", { name: "Share on X" });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    const intent = new URL((await link.getAttribute("href"))!);
+    expect(intent.origin + intent.pathname).toBe("https://twitter.com/intent/tweet");
+    expect(intent.searchParams.get("text")).toContain("Bubble Sort");
+    const deepLink = new URL(intent.searchParams.get("url")!);
+    expect(deepLink.searchParams.get("algo")).toBe("bubble-sort");
+    expect(deepLink.searchParams.get("step")).toBe("0");
 });
 
 test("jumps to an algorithm from the command palette", async ({ page }) => {
@@ -50,6 +90,26 @@ test("the mobile drawer opens, selects, and closes", async ({ page }) => {
     await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
     await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
     await expect(page.locator(".sidebar-wrap")).not.toHaveClass(/open/);
+});
+
+test("moves through the command palette in ten-result jumps and keeps the active row visible", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    const input = page.locator(".palette-input");
+    const active = page.locator(".palette-item.active");
+    await expect(input).toBeFocused();
+    // The catalog streams in; wait for the full result page before jumping.
+    await expect(page.locator('[data-index="49"]')).toBeAttached();
+    await input.press("PageDown");
+    await expect(active).toHaveAttribute("data-index", "10");
+    await input.press("End");
+    await expect(active).toHaveAttribute("data-index", "49");
+    await expect(active).toBeInViewport();
+    await input.press("PageUp");
+    await expect(active).toHaveAttribute("data-index", "39");
+    await input.press("Home");
+    await expect(active).toHaveAttribute("data-index", "0");
+    await expect(active).toBeInViewport();
 });
 
 test("cycles through the available themes", async ({ page }) => {

@@ -51,6 +51,14 @@ export function embedSnippet(url: string): string {
     return `<iframe src="${embedded.toString()}" width="800" height="600" title="Algorithm visualization" loading="lazy"></iframe>`;
 }
 
+/** Build the X composer link without opening it until the user chooses to share. */
+export function buildXShareUrl(url: string, text: string): string {
+    const intent = new URL("https://twitter.com/intent/tweet");
+    intent.searchParams.set("url", url);
+    intent.searchParams.set("text", text);
+    return intent.toString();
+}
+
 /** Keep the address bar in sync without adding a history entry per step. */
 export function syncUrl(id: string | null, step: number): void {
     if (typeof window === "undefined") {

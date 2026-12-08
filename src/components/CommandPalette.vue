@@ -9,7 +9,7 @@
 
 import { computed, nextTick, ref, watch } from "vue";
 import { categoryLabel } from "@/composables/categories";
-import { filterAlgorithms } from "@/composables/commandSearch";
+import { filterAlgorithms, moveActiveResult } from "@/composables/commandSearch";
 import { useCatalog } from "@/composables/useCatalog";
 import { useVisualizerStore } from "@/stores/visualizer";
 
@@ -48,8 +48,14 @@ watch(
     },
 );
 
-watch(matches, () => {
+// A new query starts at the top, but results streaming in from the sharded
+// catalog must not yank the row the user is navigating: clamp instead.
+watch(query, () => {
     activeIndex.value = 0;
+});
+
+watch(matches, () => {
+    activeIndex.value = Math.min(activeIndex.value, Math.max(0, matches.value.length - 1));
 });
 
 watch(activeIndex, async () => {
@@ -71,14 +77,10 @@ function onKeydown(event: KeyboardEvent): void {
         emit("close");
         return;
     }
-    if (event.key === "ArrowDown") {
+    const next = moveActiveResult(activeIndex.value, matches.value.length, event.key);
+    if (next !== undefined) {
         event.preventDefault();
-        activeIndex.value = Math.min(activeIndex.value + 1, matches.value.length - 1);
-        return;
-    }
-    if (event.key === "ArrowUp") {
-        event.preventDefault();
-        activeIndex.value = Math.max(activeIndex.value - 1, 0);
+        activeIndex.value = next;
         return;
     }
     if (event.key === "Enter") {

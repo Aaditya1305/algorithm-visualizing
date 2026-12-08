@@ -263,7 +263,7 @@ onBeforeUnmount(() => {
                 <div class="canvas-row" :class="{ 'is-compare': isCompareMode }">
                     <div class="canvas-slot">
                         <span v-if="isCompareMode" class="canvas-label">A: {{ algorithm?.name }}</span>
-                        <VisualContainer />
+                        <VisualContainer :busy="store.isLoading" />
                     </div>
                     <div v-if="isCompareMode" class="canvas-slot">
                         <span class="canvas-label">B: {{ compareAlgorithm?.name }}</span>
@@ -275,8 +275,11 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
 
-                <div class="description-bar" role="status" aria-live="polite">
+                <div class="description-bar">
                     {{ description }}
+                </div>
+                <div class="loading-status" role="status" aria-live="polite">
+                    {{ store.isLoading ? "Loading algorithm…" : "" }}
                 </div>
 
                 <TextAlternative />
@@ -317,6 +320,15 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.loading-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .app-header {
     flex-shrink: 0;
     display: flex;

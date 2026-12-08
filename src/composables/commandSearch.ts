@@ -34,3 +34,17 @@ export function filterAlgorithms(
         )
         .slice(0, limit);
 }
+
+/** Move the active result, or return undefined so other keys can edit the query. */
+export function moveActiveResult(index: number, resultCount: number, key: string): number | undefined {
+    const last = Math.max(0, resultCount - 1);
+    switch (key) {
+        case "Home": return 0;
+        case "End": return last;
+        case "PageUp": return Math.max(0, index - 10);
+        case "PageDown": return Math.min(last, index + 10);
+        case "ArrowUp": return Math.max(0, index - 1);
+        case "ArrowDown": return Math.min(last, index + 1);
+        default: return undefined;
+    }
+}
