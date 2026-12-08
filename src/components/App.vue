@@ -31,6 +31,7 @@ import ComparePanel from "./ComparePanel.vue";
 import SharePanel from "./SharePanel.vue";
 import CodeExport from "./CodeExport.vue";
 import LearningPanel from "./LearningPanel.vue";
+import CommandPalette from "./CommandPalette.vue";
 
 const store = useVisualizerStore();
 const {
@@ -43,6 +44,24 @@ const {
 
 /** Whether the sidebar drawer is open on small screens. */
 const drawerOpen = ref(false);
+
+/** Whether the command palette is open. */
+const paletteOpen = ref(false);
+
+/** Embed mode drops the app chrome so the widget can live in an iframe. */
+const isEmbed =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("embed") === "1";
+
+/** A link back to the full app for the embed header. */
+const fullUrl = computed(() => {
+    if (typeof window === "undefined") {
+        return "";
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete("embed");
+    return url.toString();
+});
 
 /** Visibility of the optional panels. */
 const showInput = ref(false);
@@ -92,6 +111,16 @@ watch(algorithm, (meta) => applyShareMetadata(meta ?? null), { immediate: true }
 // ----------------------------------------------------------------------
 
 function onKeydown(event: KeyboardEvent): void {
+    // The command palette works everywhere, including inside inputs.
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        paletteOpen.value = !paletteOpen.value;
+        return;
+    }
+    if (event.key === "Escape" && paletteOpen.value) {
+        paletteOpen.value = false;
+        return;
+    }
     if (event.ctrlKey || event.metaKey || event.altKey) {
         return;
     }
@@ -149,8 +178,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div id="app">
-        <header class="app-header">
+    <div id="app" :class="{ 'is-embed': isEmbed }">
+        <header v-if="isEmbed" class="embed-header">
+            <span class="app-title">Algorithmic Visualization Engine</span>
+            <a :href="fullUrl" target="_blank" rel="noopener noreferrer">Open full app</a>
+        </header>
+
+        <header v-if="!isEmbed" class="app-header">
             <button
                 type="button"
                 class="drawer-toggle"
@@ -188,9 +222,9 @@ onBeforeUnmount(() => {
         </header>
 
         <div class="app-body">
-            <div v-if="drawerOpen" class="drawer-backdrop" @click="drawerOpen = false"></div>
+            <div v-if="drawerOpen && !isEmbed" class="drawer-backdrop" @click="drawerOpen = false"></div>
 
-            <div class="sidebar-wrap" :class="{ open: drawerOpen }">
+            <div v-if="!isEmbed" class="sidebar-wrap" :class="{ open: drawerOpen }">
                 <button type="button" class="drawer-close" @click="drawerOpen = false">
                     Close list
                 </button>
@@ -223,7 +257,7 @@ onBeforeUnmount(() => {
                 <ControlsBar />
             </main>
 
-            <aside class="info-area">
+            <aside v-if="!isEmbed" class="info-area">
                 <ComparePanel v-if="showCompare" />
                 <SharePanel v-if="showShare" />
                 <CodeExport v-if="showExport" />
@@ -234,6 +268,8 @@ onBeforeUnmount(() => {
                 <StatsPanel />
             </aside>
         </div>
+
+        <CommandPalette :open="paletteOpen" @close="paletteOpen = false" />
     </div>
 </template>
 
@@ -247,6 +283,26 @@ onBeforeUnmount(() => {
     padding: var(--spacing-2) var(--spacing-3);
     background: var(--color-bg-controls);
     border-bottom: var(--border-width) solid var(--color-border-panel);
+}
+
+.embed-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-3);
+    background: var(--color-bg-controls);
+    border-bottom: var(--border-width) solid var(--color-border-panel);
+}
+
+.embed-header a {
+    color: var(--state-active-border);
+    font-weight: 500;
+}
+
+.is-embed .app-body {
+    min-height: 0;
 }
 
 .app-title {

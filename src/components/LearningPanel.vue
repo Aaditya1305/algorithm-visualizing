@@ -51,6 +51,15 @@ const questions = computed(() =>
     algorithm.value ? buildQuiz(algorithm.value, loadedModule.value?.pseudocode ?? []) : [],
 );
 
+/** Curated learning paths published in the documentation site. */
+const DOCS_BASE = "https://richie-rich90454.github.io/algorithm-visualizing/docs";
+const learningPaths = [
+    { label: "Sorting in 10 minutes", href: `${DOCS_BASE}/learn/sorting/` },
+    { label: "Graph algorithms from zero", href: `${DOCS_BASE}/learn/graphs/` },
+    { label: "Dynamic programming intuition", href: `${DOCS_BASE}/learn/dynamic-programming/` },
+    { label: "All learning paths", href: `${DOCS_BASE}/learn/` },
+];
+
 /** The choice selected for each question index. */
 const answers = ref<Record<number, number>>({});
 
@@ -99,6 +108,17 @@ function answer(questionIndex: number, choiceIndex: number): void {
             <ul v-else>
                 <li v-for="item in recent" :key="item.meta.id">
                     {{ item.meta.name }} - step {{ item.step + 1 }}
+                </li>
+            </ul>
+        </section>
+
+        <section class="learning-section">
+            <h3>Guided paths</h3>
+            <ul>
+                <li v-for="path in learningPaths" :key="path.href">
+                    <a :href="path.href" target="_blank" rel="noopener noreferrer">
+                        {{ path.label }}
+                    </a>
                 </li>
             </ul>
         </section>

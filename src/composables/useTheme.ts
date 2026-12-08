@@ -10,9 +10,16 @@
 
 import { readonly, ref, watch } from "vue";
 
-export type ThemeName = "light" | "dark";
+export type ThemeName = "light" | "dark" | "contrast";
 
 const STORAGE_KEY = "algoviz-theme";
+
+/** Browser chrome color per theme, mirrored by the pre-paint script in index.html. */
+const THEME_COLORS: Record<ThemeName, string> = {
+    light: "#ffffff",
+    dark: "#0f172a",
+    contrast: "#000000",
+};
 
 /** Read a stored value without letting a blocked storage API break the app. */
 function storedValue(): string | null {
@@ -45,7 +52,7 @@ function systemTheme(): ThemeName {
 /** @returns The persisted theme, or the system preference on a first visit. */
 function initialTheme(): ThemeName {
     const saved = storedValue();
-    return saved === "light" || saved === "dark" ? saved : systemTheme();
+    return saved === "light" || saved === "dark" || saved === "contrast" ? saved : systemTheme();
 }
 
 /** Module-level singleton so every component sees the same theme. */
@@ -58,10 +65,10 @@ function apply(value: ThemeName): void {
     }
     const root = document.documentElement;
     root.dataset.theme = value;
-    root.style.colorScheme = value;
+    root.style.colorScheme = value === "light" ? "light" : "dark";
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (meta) {
-        meta.content = value === "dark" ? "#0f172a" : "#ffffff";
+        meta.content = THEME_COLORS[value];
     }
 }
 
@@ -84,9 +91,10 @@ export function useTheme() {
         persist(value);
     }
 
-    /** Flip between the two themes. */
+    /** Cycle light, dark, and high-contrast themes. */
     function toggleTheme(): void {
-        setTheme(theme.value === "dark" ? "light" : "dark");
+        const order: ThemeName[] = ["light", "dark", "contrast"];
+        setTheme(order[(order.indexOf(theme.value) + 1) % order.length]!);
     }
 
     return { theme: readonly(theme), setTheme, toggleTheme };

@@ -127,6 +127,93 @@
     --state-unvisited-text: #f3f4f6;
 }
 
+/* High-contrast theme – pure black, white text, and a yellow accent for
+   users who need maximum contrast or a forced-color-friendly palette. */
+:root[data-theme="contrast"] {
+    --color-bg-canvas: #000000;
+    --color-bg-sidebar: #000000;
+    --color-bg-controls: #000000;
+    --color-bg-description: #000000;
+    --color-border-panel: #ffffff;
+
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #ffffff;
+
+    --state-idle-bg: #000000;
+    --state-idle-border: #ffffff;
+    --state-idle-text: #ffffff;
+    --state-active-bg: #ffff00;
+    --state-active-border: #ffff00;
+    --state-active-text: #000000;
+    --state-comparing-bg: #ffbf00;
+    --state-comparing-border: #ffbf00;
+    --state-comparing-text: #000000;
+    --state-swapped-bg: #ff5555;
+    --state-swapped-border: #ffffff;
+    --state-swapped-text: #000000;
+    --state-sorted-bg: #00ff88;
+    --state-sorted-border: #ffffff;
+    --state-sorted-text: #000000;
+    --state-pivot-bg: #c77dff;
+    --state-pivot-border: #ffffff;
+    --state-pivot-text: #000000;
+    --state-visited-bg: #ffbf00;
+    --state-visited-border: #ffffff;
+    --state-visited-text: #000000;
+    --state-path-bg: #00e5ff;
+    --state-path-border: #ffffff;
+    --state-path-text: #000000;
+    --state-highlight-bg: #ff77ff;
+    --state-highlight-border: #ffffff;
+    --state-highlight-text: #000000;
+    --state-error-bg: #ff5555;
+    --state-error-border: #ffffff;
+    --state-error-text: #000000;
+    --state-unvisited-bg: #000000;
+    --state-unvisited-border: #ffffff;
+    --state-unvisited-text: #ffffff;
+}
+
+/* Print: keep the visualization and its writeup, drop the app chrome. */
+@media print {
+    body {
+        overflow: visible;
+        background: #ffffff;
+        color: #000000;
+    }
+
+    #app,
+    .app-body,
+    .visualizer-area {
+        height: auto;
+        display: block;
+        overflow: visible;
+    }
+
+    .app-header,
+    .sidebar-wrap,
+    .info-area,
+    .controls-bar,
+    .share-panel,
+    .compare-panel,
+    .input-form,
+    .learning-panel,
+    .code-export {
+        display: none !important;
+    }
+
+    .canvas-row,
+    .canvas-slot {
+        display: block;
+        height: 360px;
+    }
+
+    .description-bar {
+        border: 1px solid #000000;
+        margin: 8px 0;
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Reset */
 /* ------------------------------------------------------------------ */

@@ -15,17 +15,19 @@
             // flash of the wrong colors, and keep the browser chrome in sync.
             (function () {
                 try {
+                    var colors = { light: "#ffffff", dark: "#0f172a", contrast: "#000000" };
                     var saved = localStorage.getItem("algoviz-theme");
                     var theme =
-                        saved === "light" || saved === "dark"
+                        saved === "light" || saved === "dark" || saved === "contrast"
                             ? saved
                             : window.matchMedia("(prefers-color-scheme: dark)").matches
                               ? "dark"
                               : "light";
                     document.documentElement.dataset.theme = theme;
-                    document.documentElement.style.colorScheme = theme;
+                    document.documentElement.style.colorScheme =
+                        theme === "light" ? "light" : "dark";
                     var meta = document.querySelector('meta[name="theme-color"]');
-                    if (meta) meta.content = theme === "dark" ? "#0f172a" : "#ffffff";
+                    if (meta) meta.content = colors[theme];
                 } catch (e) {
                     /* storage or matchMedia unavailable: CSS defaults apply */
                 }

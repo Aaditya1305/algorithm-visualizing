@@ -35,6 +35,7 @@ import { renderLabels } from "@/visualization/renderers/LabelRenderer";
 import { renderOverlay } from "@/visualization/renderers/OverlayRenderer";
 import { hitTest } from "@/visualization/interaction/HitTester";
 import TooltipOverlay from "@/visualization/interaction/TooltipOverlay.vue";
+import { clampPan, pinchViewport } from "@/composables/zoom";
 import type { LayoutType, VisualEntity, VisualFrame } from "@/types";
 
 /**
@@ -90,6 +91,179 @@ const localSelected = ref<VisualEntity | null>(null);
 const entityRef = computed(() =>
     props.frame === undefined ? store.selectedEntity : localSelected.value,
 );
+
+/**
+ * Visual zoom and pan. The canvas keeps its logical size; a CSS transform
+ * magnifies the rendered bitmap, and pointer coordinates are divided by the
+ * scale before hit testing so clicks still land on the right entity.
+ */
+const zoom = ref({ scale: 1, x: 0, y: 0 });
+
+/** Transform applied to the canvas element. */
+const canvasStyle = computed(() => ({
+    transform: `translate(${zoom.value.x}px, ${zoom.value.y}px) scale(${zoom.value.scale})`,
+}));
+
+/** Canvas dimensions in CSS pixels, for clamping. */
+function canvasSize(): { width: number; height: number } {
+    return { width: canvasEl.value?.clientWidth ?? 0, height: canvasEl.value?.clientHeight ?? 0 };
+}
+
+/** Convert a pointer event into untransformed logical canvas coordinates. */
+function logicalPoint(event: MouseEvent | Touch): { x: number; y: number } {
+    const canvas = canvasEl.value;
+    if (!canvas) {
+        return { x: 0, y: 0 };
+    }
+    const rect = canvas.getBoundingClientRect();
+    const point = getLogicalCoords(event.clientX, event.clientY, rect, DPR);
+    return { x: point.x / zoom.value.scale, y: point.y / zoom.value.scale };
+}
+
+/** Gesture bookkeeping, kept out of reactivity. */
+let touchStart: { x: number; y: number; time: number } | null = null;
+let panStart: { x: number; y: number; originX: number; originY: number } | null = null;
+let pinchStart:
+    | { distance: number; scale: number; x: number; y: number; midX: number; midY: number }
+    | null = null;
+let lastTap = 0;
+
+/** Distance between the two active touches. */
+function touchDistance(a: Touch, b: Touch): number {
+    return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+}
+
+/** Reset the viewport to 1x. */
+function resetZoom(): void {
+    zoom.value = { scale: 1, x: 0, y: 0 };
+}
+
+function handleTouchStart(event: TouchEvent): void {
+    const touches = event.touches;
+    if (touches.length === 2) {
+        const [a, b] = [touches[0]!, touches[1]!];
+        pinchStart = {
+            distance: Math.max(1, touchDistance(a, b)),
+            scale: zoom.value.scale,
+            x: zoom.value.x,
+            y: zoom.value.y,
+            midX: (a.clientX + b.clientX) / 2,
+            midY: (a.clientY + b.clientY) / 2,
+        };
+        touchStart = null;
+        return;
+    }
+    const touch = touches[0];
+    if (!touch) {
+        return;
+    }
+    if (zoom.value.scale > 1) {
+        panStart = {
+            x: touch.clientX,
+            y: touch.clientY,
+            originX: zoom.value.x,
+            originY: zoom.value.y,
+        };
+        touchStart = null;
+        return;
+    }
+    touchStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+}
+
+function handleTouchMove(event: TouchEvent): void {
+    const touches = event.touches;
+    if (touches.length === 2 && pinchStart) {
+        event.preventDefault();
+        const [a, b] = [touches[0]!, touches[1]!];
+        const { width, height } = canvasSize();
+        zoom.value = pinchViewport(
+            pinchStart,
+            (a.clientX + b.clientX) / 2,
+            (a.clientY + b.clientY) / 2,
+            Math.max(1, touchDistance(a, b)),
+            width,
+            height,
+        );
+        return;
+    }
+    if (touches.length === 1 && panStart) {
+        event.preventDefault();
+        const touch = touches[0]!;
+        const { width, height } = canvasSize();
+        const panned = clampPan(
+            panStart.originX + (touch.clientX - panStart.x),
+            panStart.originY + (touch.clientY - panStart.y),
+            zoom.value.scale,
+            width,
+            height,
+        );
+        zoom.value = { ...zoom.value, ...panned };
+    }
+}
+
+function handleTouchEnd(event: TouchEvent): void {
+    if (pinchStart) {
+        if (event.touches.length < 2) {
+            pinchStart = null;
+            // A pinch that ended at 1x should snap back to the exact origin.
+            if (zoom.value.scale <= 1.01) {
+                resetZoom();
+            }
+        }
+        return;
+    }
+    if (panStart) {
+        panStart = null;
+        return;
+    }
+    if (touchStart) {
+        const touch = event.changedTouches[0];
+        const dx = touch ? touch.clientX - touchStart.x : 0;
+        const dy = touch ? touch.clientY - touchStart.y : 0;
+        const elapsed = Date.now() - touchStart.time;
+        const isTap = Math.abs(dx) < 10 && Math.abs(dy) < 10 && elapsed < 300;
+        if (isTap && Date.now() - lastTap < 300) {
+            resetZoom();
+            lastTap = 0;
+        } else if (isTap) {
+            lastTap = Date.now();
+        } else if (Math.abs(dx) > 40 && Math.abs(dy) < 60 && elapsed < 800 && props.frame === undefined) {
+            // Swipe left advances; swipe right goes back.
+            if (dx < 0) {
+                store.nextStep();
+            } else {
+                store.prevStep();
+            }
+        }
+        touchStart = null;
+    }
+}
+
+/** Ctrl+wheel (or a trackpad pinch) zooms around the cursor. */
+function handleWheel(event: WheelEvent): void {
+    if (!event.ctrlKey) {
+        return;
+    }
+    event.preventDefault();
+    const canvas = canvasEl.value;
+    if (!canvas) {
+        return;
+    }
+    const rect = canvas.getBoundingClientRect();
+    const cursorX = event.clientX - rect.left;
+    const cursorY = event.clientY - rect.top;
+    const scale = Math.min(4, Math.max(1, zoom.value.scale * (event.deltaY < 0 ? 1.1 : 1 / 1.1)));
+    const ratio = scale / zoom.value.scale;
+    const { width, height } = canvasSize();
+    const panned = clampPan(
+        cursorX - (cursorX - zoom.value.x) * ratio,
+        cursorY - (cursorY - zoom.value.y) * ratio,
+        scale,
+        width,
+        height,
+    );
+    zoom.value = { scale, x: panned.x, y: panned.y };
+}
 
 // Mark the canvas dirty whenever a new frame arrives. Each frame is a distinct
 // object, so comparing by reference is enough.
@@ -218,14 +392,12 @@ function renderLoop(): void {
 
 /** Convert a mouse event to logical canvas coordinates and hit-test it. */
 function handleMouseMove(event: MouseEvent): void {
-    const canvas = canvasEl.value;
     const frame = frameRef.value;
-    if (!canvas || !frame) {
+    if (!frame) {
         return;
     }
 
-    const rect = canvas.getBoundingClientRect();
-    const { x, y } = getLogicalCoords(event.clientX, event.clientY, rect, DPR);
+    const { x, y } = logicalPoint(event);
 
     mousePos.value = { x, y };
 
@@ -253,14 +425,12 @@ function handleMouseLeave(): void {
 
 /** Clicking an entity selects it (or deselects when clicking empty space). */
 function handleClick(event: MouseEvent): void {
-    const canvas = canvasEl.value;
     const frame = frameRef.value;
-    if (!canvas || !frame) {
+    if (!frame) {
         return;
     }
 
-    const rect = canvas.getBoundingClientRect();
-    const { x, y } = getLogicalCoords(event.clientX, event.clientY, rect, DPR);
+    const { x, y } = logicalPoint(event);
     const hit = hitTest(frame.entities, x, y);
     if (props.frame === undefined) {
         store.selectedEntity = hit;
@@ -301,12 +471,18 @@ onBeforeUnmount(() => {
         <canvas
             ref="canvasEl"
             class="visual-canvas"
+            :style="canvasStyle"
             tabindex="0"
             role="img"
             :aria-label="`Visualization: ${frameRef?.description ?? 'No algorithm loaded'}. ${props.label ?? ''}`.trim()"
             @mousemove="handleMouseMove"
             @mouseleave="handleMouseLeave"
             @click="handleClick"
+            @dblclick="resetZoom"
+            @wheel="handleWheel"
+            @touchstart="handleTouchStart"
+            @touchmove="handleTouchMove"
+            @touchend="handleTouchEnd"
         ></canvas>
 
         <!-- The floating info card follows the cursor after a 200ms hover. -->
@@ -319,6 +495,7 @@ onBeforeUnmount(() => {
     position: relative;
     flex: 1;
     min-height: 0;
+    overflow: hidden;
     background: var(--color-bg-canvas);
 }
 
@@ -326,6 +503,8 @@ onBeforeUnmount(() => {
     display: block;
     width: 100%;
     height: 100%;
+    transform-origin: 0 0;
+    touch-action: none;
 }
 
 .visual-canvas:focus-visible {

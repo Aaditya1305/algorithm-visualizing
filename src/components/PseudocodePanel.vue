@@ -8,14 +8,24 @@
  * falls back to a short generic outline (never blank).
  */
 
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { storeToRefs } from "pinia";
 import { useVisualizerStore } from "@/stores/visualizer";
+import { copyText } from "@/composables/useShare";
 
 const store = useVisualizerStore();
 
 /** Reactive store values so the panel updates on every step. */
 const { currentFrame, algorithm, loadedModule } = storeToRefs(store);
+
+/** Feedback after copying, announced politely. */
+const copyStatus = ref("");
+
+/** Copy the pseudocode as plain text, one line per entry. */
+async function copyPseudocode(): Promise<void> {
+    const ok = await copyText(lines.value.join("\n"));
+    copyStatus.value = ok ? "Pseudocode copied." : "Copy failed.";
+}
 
 /** Generic outline used only when a module omits pseudocode. */
 const fallbackLines = [
@@ -43,7 +53,13 @@ const highlightedLine = computed(() => {
 
 <template>
     <div class="pseudocode-panel panel">
-        <h2 class="panel-title">Pseudocode</h2>
+        <div class="panel-heading">
+            <h2 class="panel-title">Pseudocode</h2>
+            <button v-if="algorithm" type="button" class="copy-button" @click="copyPseudocode">
+                Copy
+            </button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite">{{ copyStatus }}</p>
 
         <p v-if="!algorithm" class="panel-empty">Select an algorithm to see its steps.</p>
 
@@ -75,7 +91,26 @@ const highlightedLine = computed(() => {
 .panel-title {
     font-size: var(--font-size-heading);
     font-weight: 600;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
     margin-bottom: var(--spacing-3);
+}
+
+.copy-button {
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+.copy-status {
+    min-height: 1em;
+    margin-bottom: var(--spacing-2);
+    color: var(--color-text-secondary);
+    font-size: 12px;
 }
 
 .panel-empty {
