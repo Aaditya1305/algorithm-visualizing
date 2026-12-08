@@ -147,7 +147,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: picture.entities,
             edges: picture.edges,
             description: `cost(${u}) = ${cost.get(u)} via the cheapest outgoing edge to ${bestTo} plus its successor cost.`,
-            codeLineNumber: 3,
+            codeLineNumber: 1,
             layout: "graph",
             meta: { source, sink, answer: 0, path: [], vertex: u, cost: cost.get(u) ?? 0 },
         };
@@ -173,7 +173,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: final.entities,
         edges: final.edges,
         description: `Shortest staged path ${path.join(" -> ")} has total cost ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "graph",
         meta: {
             source,
@@ -225,10 +225,8 @@ const module: AlgorithmModule = {
     visualType: "graph",
     run,
     pseudocode: [
-        "build adjacency lists and topologically order the staged DAG",
-        "set cost of the finish vertex to zero",
-        "for each vertex in reverse topological order except the finish",
-        "cost of vertex is the minimum over outgoing edges of weight plus successor cost",
+        "build adjacency lists and topologically order the staged DAG; set cost of the finish vertex to zero",
+        "for each vertex in reverse topological order except the finish; cost of vertex is the minimum over outgoing edges of weight plus successor cost",
         "store the successor that achieved that minimum",
         "follow stored successors from the start to recover the path",
         "report the start cost and the chosen path",
