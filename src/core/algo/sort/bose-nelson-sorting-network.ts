@@ -101,7 +101,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     ),
                     edges: [],
                     description: `Network comparator (${x}, ${y}): swapping ${a} and ${b}.`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "array",
                     meta: { comparisons, swaps },
                 };
@@ -136,7 +136,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -151,7 +151,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -186,8 +186,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with unsorted values on the wires",
-        "list the next Bose-Nelson comparator pair",
-        "if the pair is out of order: swap the wires",
+        "list the next Bose-Nelson comparator pair; if the pair is out of order: swap the wires",
         "advance through all comparator stages",
         "scan wires into final order",
         "done: network output is sorted",
