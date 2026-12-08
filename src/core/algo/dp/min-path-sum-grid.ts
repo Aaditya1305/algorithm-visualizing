@@ -105,7 +105,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Row ${i} done; dp[${i}][${cols - 1}] = ${dp[i]?.[cols - 1]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { m, cols },
         };
@@ -117,7 +117,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${m - 1},${cols - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: min path sum = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -160,12 +160,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp with dp[0][0] <- grid[0][0] as start",
-        "dp[i][j] holds min path sum reaching cell (i, j)",
-        "dp[i][j] <- grid[i][j] + min(dp[i-1][j], dp[i][j-1])",
+        "dp[i][j] holds min path sum reaching cell (i, j); dp[i][j] <- grid[i][j] + min(dp[i-1][j], dp[i][j-1])",
         "fill first row and column then interior in order",
         "edges propagate straight-line sums from the start",
-        "interior cells pick the cheaper of top or left entry",
-        "answer <- dp[m-1][cols-1] with path backtraced via mins",
+        "interior cells pick the cheaper of top or left entry; answer <- dp[m-1][cols-1] with path backtraced via mins",
     ],
 };
 
