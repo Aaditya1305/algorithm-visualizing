@@ -99,7 +99,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Length-${len} spans done; dp[0][${len - 1}] = ${dp[0]?.[len - 1]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -111,7 +111,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: LPS length of "${s}" = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -148,12 +148,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i][i] <- 1 for single-character palindromes",
-        "dp[l][r] holds LPS length inside substring l..r",
-        "dp[l][r] <- dp[l+1][r-1] + 2 on match else max(skip left, skip right)",
+        "dp[l][r] holds LPS length inside substring l..r; dp[l][r] <- dp[l+1][r-1] + 2 on match else max(skip left, skip right)",
         "fill intervals by increasing substring length",
         "matching ends wrap the best inner subsequence",
-        "mismatches drop the weaker of the two ends",
-        "answer <- dp[0][n-1] with subsequence backtraced",
+        "mismatches drop the weaker of the two ends; answer <- dp[0][n-1] with subsequence backtraced",
     ],
 };
 
