@@ -127,7 +127,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             description:
                 `Range ${event.lo}-${event.hi}: left ${event.left.sum}, right ${event.right.sum}, ` +
                 `crossing ${event.crossing.sum}; best is ${event.best.sum}.`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "array",
             meta: {
                 bestSum: event.best.sum,
@@ -150,7 +150,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             n === 0
                 ? "The array is empty, so no subarray exists and the maximum sum is zero."
                 : `Maximum subarray sum ${answer.sum} spans indices ${answer.lo} to ${answer.hi}.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { bestSum: answer.sum, bestLo: answer.lo, bestHi: answer.hi, merges: events.length },
     };
@@ -189,8 +189,7 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
-        "if the range holds one value, return that value as the best span",
-        "recursively find the best span in the left and right halves",
+        "if the range holds one value, return that value as the best span; recursively find the best span in the left and right halves",
         "find the best suffix ending at the midpoint",
         "find the best prefix starting after the midpoint and join them",
         "return the best of the left, right, and crossing spans",
