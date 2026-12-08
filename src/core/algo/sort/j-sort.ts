@@ -152,7 +152,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(order, values, allSorted),
         edges: [],
         description: `Done: prefix grouping produced the order ${order.map((i) => values[i]).join(", ")}.`,
-        codeLineNumber: 4,
+        codeLineNumber: 3,
         layout: "array",
         meta: { keys: values.length, result: order.map((i) => values[i]), depth: Math.max(1, ...words.map((w) => w.length)) },
     };
@@ -192,8 +192,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "write each key as its sequence of characters",
-        "at prefix position d, group the current keys by character d",
-        "place keys that already ended before all other groups",
+        "at prefix position d, group the current keys by character d; place keys that already ended before all other groups",
         "recurse on each bucket using prefix position d+1",
         "concatenate buckets in ascending character order",
         "done: the concatenated order is lexicographic",
