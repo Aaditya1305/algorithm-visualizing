@@ -87,7 +87,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, [e, f]),
                 edges: [],
                 description: `With ${e} eggs and ${f} floors, the best first drop needs ${dp[e]![f]} trials in the worst case.`,
-                codeLineNumber: 4,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: {
                     eggs,
@@ -108,7 +108,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Done: ${answer} trials are sufficient in the worst case with ${eggs} eggs and ${floors} floors.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { eggs, floors, rows: eggs + 1, cols: floors + 1, answer, dp: dp.map((r) => [...r]) },
     };
@@ -147,11 +147,9 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "read eggs E and floors F and allocate a table dp of size (E+1) by (F+1)",
-        "set dp[e][0] = 0, dp[e][1] = 1 for every e, and dp[1][f] = f for every f",
+        "read eggs E and floors F and allocate a table dp of size (E+1) by (F+1); set dp[e][0] = 0, dp[e][1] = 1 for every e, and dp[1][f] = f for every f",
         "for e from 2 to E and f from 2 to F",
-        "for each trial floor x from 1 to f",
-        "let worst be 1 plus the larger of dp[e-1][x-1] and dp[e][f-x]",
+        "for each trial floor x from 1 to f; let worst be 1 plus the larger of dp[e-1][x-1] and dp[e][f-x]",
         "set dp[e][f] to the smallest worst value over all x",
         "follow the filled table and report dp[E][F] as the answer",
     ],
