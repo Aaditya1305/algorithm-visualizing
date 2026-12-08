@@ -10,7 +10,7 @@
 import { computed, nextTick, ref, watch } from "vue";
 import { getAllAlgorithms } from "@/core";
 import { categoryLabel } from "@/composables/categories";
-import { filterAlgorithms } from "@/composables/commandSearch";
+import { filterAlgorithms, moveActiveResult } from "@/composables/commandSearch";
 import { useVisualizerStore } from "@/stores/visualizer";
 
 const props = defineProps<{ open: boolean }>();
@@ -71,14 +71,10 @@ function onKeydown(event: KeyboardEvent): void {
         emit("close");
         return;
     }
-    if (event.key === "ArrowDown") {
+    const next = moveActiveResult(activeIndex.value, matches.value.length, event.key);
+    if (next !== undefined) {
         event.preventDefault();
-        activeIndex.value = Math.min(activeIndex.value + 1, matches.value.length - 1);
-        return;
-    }
-    if (event.key === "ArrowUp") {
-        event.preventDefault();
-        activeIndex.value = Math.max(activeIndex.value - 1, 0);
+        activeIndex.value = next;
         return;
     }
     if (event.key === "Enter") {

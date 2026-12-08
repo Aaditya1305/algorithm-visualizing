@@ -33,6 +33,24 @@ test("jumps to an algorithm from the command palette", async ({ page }) => {
     await expect(page.locator(".info-table")).toContainText("Dijkstra (Heap)");
 });
 
+test("moves through the command palette in ten-result jumps and keeps the active row visible", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    const input = page.getByRole("combobox");
+    const active = page.getByRole("option", { selected: true });
+    await expect(input).toBeFocused();
+    await input.press("PageDown");
+    await expect(active).toHaveAttribute("data-index", "10");
+    await input.press("End");
+    await expect(active).toHaveAttribute("data-index", "49");
+    await expect(active).toBeInViewport();
+    await input.press("PageUp");
+    await expect(active).toHaveAttribute("data-index", "39");
+    await input.press("Home");
+    await expect(active).toHaveAttribute("data-index", "0");
+    await expect(active).toBeInViewport();
+});
+
 test("cycles through the available themes", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
