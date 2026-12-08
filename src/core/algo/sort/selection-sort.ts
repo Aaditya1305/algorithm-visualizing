@@ -107,7 +107,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, scanStates),
                 edges: [],
                 description: `Scanning – is ${candidate} smaller than the current minimum ${String(minValue)}?`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons: ++comparisons, swaps },
             };
@@ -141,7 +141,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, swapStates),
                 edges: [],
                 description: `Swapped ${winner} (at ${minIndex}) with ${atI} (at ${i}).`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "array",
                 meta: { comparisons, swaps: ++swaps },
             };
@@ -158,7 +158,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, settleStates),
             edges: [],
             description: `${String(arr[i])} is now in its final sorted position.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -172,7 +172,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -210,8 +210,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with sorted prefix empty, i ← 0",
-        "assume A[i] is the minimum of the suffix",
-        "for j ← i+1 to n-1: compare A[j] with current minimum",
+        "for j ← i+1 to n-1, starting with A[i] as the minimum: compare A[j] with current minimum",
         "if smaller found: swap winner into position i",
         "position i joins the sorted prefix",
         "done: array is fully sorted",
