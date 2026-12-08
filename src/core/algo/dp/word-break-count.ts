@@ -106,7 +106,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...dp]], states),
             edges: [],
             description: `dp[${i}] = ${total}${piece ? ` (ends with "${piece}")` : ""}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -118,7 +118,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...dp]], new Map([[`0,${n}`, "sorted"]])),
         edges: [],
         description: `Traceback: ${answer} segmentation(s) of "${s}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -155,12 +155,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0] <- 1 as the empty-prefix base",
-        "dp[i] holds segmentations of prefix s[:i]",
-        "dp[i] <- sum over words w ending at i of dp[i-len(w)]",
+        "dp[i] holds segmentations of prefix s[:i]; dp[i] <- sum over words w ending at i of dp[i-len(w)]",
         "iterate end positions with dictionary words checked",
         "each matching suffix extends counts from its start",
-        "accumulate segmentation counts across all word options",
-        "answer <- dp[n] as total segmentations of the string",
+        "accumulate segmentation counts across all word options; answer <- dp[n] as total segmentations of the string",
     ],
 };
 
