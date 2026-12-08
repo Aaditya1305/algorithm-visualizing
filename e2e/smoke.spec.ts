@@ -89,20 +89,27 @@ for (const id of ["bubble-sort", "bfs", "dsu", "knapsack-01"]) {
         await expect(page.locator(".visual-canvas")).toBeVisible();
         // Wait for the sharded catalog and module to load before sampling.
         await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
-        const colors = await page.evaluate(() => {
-            const canvas = document.querySelector<HTMLCanvasElement>(".visual-canvas");
-            const ctx = canvas?.getContext("2d");
-            if (!canvas || !ctx) {
-                return 0;
-            }
-            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-            const seen = new Set<string>();
-            for (let i = 0; i < data.length; i += 4 * 13) {
-                seen.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
-            }
-            return seen.size;
-        });
-        expect(colors).toBeGreaterThan(1);
+        // The counter updates before the next animation frame paints, so poll
+        // the pixels instead of sampling once (slow CI runners need the retry).
+        await expect
+            .poll(
+                async () =>
+                    page.evaluate(() => {
+                        const canvas = document.querySelector<HTMLCanvasElement>(".visual-canvas");
+                        const ctx = canvas?.getContext("2d");
+                        if (!canvas || !ctx) {
+                            return 0;
+                        }
+                        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                        const seen = new Set<string>();
+                        for (let i = 0; i < data.length; i += 4 * 13) {
+                            seen.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+                        }
+                        return seen.size;
+                    }),
+                { timeout: 15_000 },
+            )
+            .toBeGreaterThan(1);
     });
 }
 
