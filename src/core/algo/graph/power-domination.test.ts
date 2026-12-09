@@ -118,7 +118,7 @@ describe("Power Domination Number", () => {
         const frames = collect(powerDomination.defaultInput);
         const last = frames[frames.length - 1];
         const witness = (last?.meta.witness as string[]) ?? [];
-        const graph = powerDomination.defaultInput.graph as Record<string, string[]>;
+        const graph = (powerDomination.defaultInput as { graph: Record<string, string[]> }).graph;
         const labels = Object.keys(graph);
         const adj = labels.map((v) => (graph[v] ?? []).map((w) => labels.indexOf(w)));
         const subset = witness.map((v) => labels.indexOf(v));

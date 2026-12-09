@@ -38,7 +38,7 @@
  *   - A non-Eulerian graph reports zero circuits.
  */
 
-import type { AlgorithmModule, VisualEdge, VisualEntity, VisualFrame } from "@/types";
+import type { AlgorithmModule, MetaValue, VisualEdge, VisualEntity, VisualFrame } from "@/types";
 import { makeGraphNodes } from "./graph-util";
 
 const factorial = (k: number): number => {
@@ -97,7 +97,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
     const snap = (
         description: string,
         line: number,
-        extra: Record<string, number | string | boolean | number[] | string[]> = {},
+        extra: Record<string, MetaValue> = {},
         focus: string[] = [],
         bad: string[] = [],
     ): VisualFrame => {

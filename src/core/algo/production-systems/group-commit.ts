@@ -25,7 +25,7 @@
  *   - The final frame compares flush counts.
  */
 
-import type { AlgorithmModule, EntityState, VisualEntity, VisualFrame } from "@/types";
+import type { AlgorithmModule, EntityState, MetaValue, VisualEntity, VisualFrame } from "@/types";
 
 export interface GroupCommitBatch {
     members: number[];
@@ -139,7 +139,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         revealedNoGroup: number,
         revealedGroup: number,
         activeBatch: number,
-        extra: Record<string, number | string | number[] | string[]> = {},
+        extra: Record<string, MetaValue> = {},
     ): VisualFrame => {
         const frame: VisualFrame = {
             stepNumber: step,

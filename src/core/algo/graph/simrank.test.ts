@@ -44,9 +44,9 @@ function adjacencyOf(graph: Record<string, string[]>, labels: string[]): number[
 function reference(adj: number[][], damping: number, maxIterations: number): number[][] {
     const n = adj.length;
     const eps = 1e-9;
-    let s = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+    let s: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
     for (let t = 1; t <= maxIterations; t += 1) {
-        const next = Array.from({ length: n }, (_, i) =>
+        const next: number[][] = Array.from({ length: n }, (_, i) =>
             Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)),
         );
         let delta = 0;
@@ -76,7 +76,7 @@ function reference(adj: number[][], damping: number, maxIterations: number): num
 
 describe("SimRank Similarity", () => {
     it("matches an independent reference on small graphs", () => {
-        const graph = simrank.defaultInput.graph as Record<string, string[]>;
+        const graph = (simrank.defaultInput as { graph: Record<string, string[]> }).graph;
         const labels = [...new Set([...Object.keys(graph), ...Object.values(graph).flat()])].sort();
         const adj = adjacencyOf(graph, labels);
         const expected = reference(adj, 0.8, 40);

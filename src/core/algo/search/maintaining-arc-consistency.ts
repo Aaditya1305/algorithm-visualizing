@@ -239,11 +239,14 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
     yield* solve();
 
     // Line 6: final verdict.
+    // TypeScript cannot see assignments made inside the nested solve()
+    // generator, so it narrows solution to null here without the assertion.
+    const finalSolution = solution as number[] | null;
     yield frame(
         6,
-        solution ? `Done: solution ${solution.join(", ")} after ${backtracks} backtrack(s).` : `Done: no solution exists for ${n}-Queens.`,
-        solution ? new Map(solution.map((value, i) => [`${i}-${value}`, "sorted" as EntityState])) : new Map(),
-        { phase: "done", solved: solution !== null, solution: solution ? [...solution] : null },
+        finalSolution ? `Done: solution ${finalSolution.join(", ")} after ${backtracks} backtrack(s).` : `Done: no solution exists for ${n}-Queens.`,
+        finalSolution ? new Map(finalSolution.map((value, i) => [`${i}-${value}`, "sorted" as EntityState])) : new Map(),
+        { phase: "done", solved: finalSolution !== null, solution: finalSolution ? [...finalSolution] : null },
     );
 }
 

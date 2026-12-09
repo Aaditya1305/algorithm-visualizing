@@ -101,7 +101,7 @@ function minCut(
         let bottleneck = Infinity;
         let cursor: string | null = sink;
         while (cursor !== null && cursor !== source) {
-            const prev = parent.get(cursor) ?? null;
+            const prev: string | null = parent.get(cursor) ?? null;
             if (prev === null) {
                 break;
             }
@@ -208,7 +208,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
     let probes = 0;
     const breakpoints: Array<{ lambda: number; value: number }> = [];
 
-    const paint = (cut: CutResult, lambda: number, cutColor: "error" | "swapped"): void => {
+    const paint = (cut: CutResult, lambda: number, cutColor: "error" | "swapped" | "idle"): void => {
         for (const node of nodes) {
             const vertex = node.id.slice("node-".length);
             node.state = cut.side.has(vertex) ? "visited" : "unvisited";

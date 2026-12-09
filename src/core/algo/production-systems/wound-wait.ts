@@ -24,7 +24,7 @@
  *   - The final frame reports the wait-for direction invariant.
  */
 
-import type { AlgorithmModule, EntityState, VisualEntity, VisualFrame } from "@/types";
+import type { AlgorithmModule, EntityState, MetaValue, VisualEntity, VisualFrame } from "@/types";
 
 export interface LockOp {
     type: "lock" | "release";
@@ -206,7 +206,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         codeLineNumber: number,
         description: string,
         event: WoundWaitEvent | null,
-        extra: Record<string, string | number | string[]> = {},
+        extra: Record<string, MetaValue> = {},
     ): VisualFrame => {
         const frame: VisualFrame = {
             stepNumber: step,
