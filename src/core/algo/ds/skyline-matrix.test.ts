@@ -78,7 +78,7 @@ describe("Skyline Matrix", () => {
                 value: f.meta["queryValue"] as number,
             }));
         expect(queries.length).toBeGreaterThan(0);
-        const m = dense(5, mod.defaultInput.entries);
+        const m = dense(5, (mod.defaultInput as { size: number; entries: Entry[] }).entries);
         for (const q of queries) expect(q.value).toBe(m[q.row]?.[q.col]);
     });
 
