@@ -122,6 +122,17 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         stepNumber: step,
         entities: makeBars(samples, samples.length, true),
         edges: [],
+        description: `Estimate ${total.toFixed(3)} from ${samples.length} units; it is unbiased because every inclusion probability is positive.`,
+        codeLineNumber: 3,
+        layout: "array",
+        meta: { n: samples.length, total, naiveSum, ratioEstimate: inverseSum > 0 ? total / inverseSum : 0 },
+    };
+    step += 1;
+
+    yield {
+        stepNumber: step,
+        entities: makeBars(samples, samples.length, true),
+        edges: [],
         description: `Done: Horvitz-Thompson total ${total.toFixed(3)}, naive sum ${naiveSum.toFixed(3)}, ratio estimate ${(inverseSum > 0 ? total / inverseSum : 0).toFixed(3)}.`,
         codeLineNumber: 4,
         layout: "array",
