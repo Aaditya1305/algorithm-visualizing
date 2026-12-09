@@ -18,8 +18,8 @@ function sq(a: number[], b: number[]): number {
 
 function split(v: number[], books: number[][][], skipped: number): number[] {
     let offset = 0;
-    for (let s = 0; s < skipped; s += 1) offset += book[s]?.[0]?.length ?? 0;
-    return v.slice(offset, offset + (book[skipped]?.[0]?.length ?? 0));
+    for (let s = 0; s < skipped; s += 1) offset += books[s]?.[0]?.length ?? 0;
+    return v.slice(offset, offset + (books[skipped]?.[0]?.length ?? 0));
 }
 
 function encode(v: number[], books: number[][][]): number[] {
