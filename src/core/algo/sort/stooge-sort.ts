@@ -134,7 +134,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -185,8 +185,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with the tiny array for stooge recursion",
         "if ends are flipped: swap A[lo] and A[hi]",
-        "stooge sort the first two-thirds of the range",
-        "stooge sort the last two-thirds of the range",
+        "stooge sort the first two-thirds of the range; stooge sort the last two-thirds of the range",
         "repeat until the range collapses",
         "done: array is fully sorted",
     ],

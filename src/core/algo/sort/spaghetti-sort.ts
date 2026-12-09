@@ -96,7 +96,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(values, plucked, -1),
         edges: [],
         description: `All strands plucked: longest-to-shortest order [${order.join(", ")}].`,
-        codeLineNumber: 3,
+        codeLineNumber: 2,
         layout: "array",
         meta: { count: values.length, hand: 0, order: [...order], sorted: true },
     };
@@ -137,8 +137,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "stand one strand per value with length equal to the value",
         "while strands remain",
-        "lower the hand to the tallest remaining strand",
-        "pluck every strand touched at that level",
+        "lower the hand to the tallest remaining strand; pluck every strand touched at that level",
         "append the plucked values to the output",
         "done: report the values in longest-to-shortest order",
     ],

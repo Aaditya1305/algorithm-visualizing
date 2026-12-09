@@ -96,7 +96,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `After coin ${coin}: dp[${amount}] = ${dp[amount]} via dp[a] += dp[a - ${coin}].`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { amount },
         };
@@ -108,7 +108,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([[`0,${amount}`, "sorted"]])),
         edges: [],
         description: `Traceback: ${answer} ways to make ${amount}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -145,12 +145,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0..amount] with dp[0] <- 1 and rest 0",
-        "dp[a] holds ways to make amount a with coins seen so far",
-        "dp[a] <- dp[a] + dp[a - coin] for each coin in order",
+        "dp[a] holds ways to make amount a with coins seen so far; dp[a] <- dp[a] + dp[a - coin] for each coin in order",
         "iterate coins outer, amounts inner to avoid reorder duplicates",
         "each coin extends all reachable larger amounts",
-        "accumulate combination counts without permuting coin order",
-        "answer <- dp[amount] as total combinations using all coins",
+        "accumulate combination counts without permuting coin order; answer <- dp[amount] as total combinations using all coins",
     ],
 };
 

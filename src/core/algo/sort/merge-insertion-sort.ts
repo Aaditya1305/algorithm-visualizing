@@ -146,7 +146,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -161,7 +161,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -198,8 +198,7 @@ const module: AlgorithmModule = {
         "start with unpaired elements awaiting pairing",
         "pair up elements and order each pair",
         "sort the larger elements recursively",
-        "binary-insert each smaller element into place",
-        "scan pairs into final order",
+        "binary-insert each smaller element into place; scan pairs into final order",
         "done: array is fully sorted",
     ],
 };

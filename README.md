@@ -1,13 +1,13 @@
 # Algorithm Visualization Engine
 
-**Watch 3,000 algorithms think, one step at a time** - an interactive, offline-capable visualizer for computer science and math.
+**Watch 3,151 algorithms think, one step at a time** - an interactive, offline-capable visualizer for computer science and math.
 
 [**[Open the live app](https://richie-rich90454.github.io/algorithm-visualizing/)**] - [**[Browse the docs](https://richie-rich90454.github.io/algorithm-visualizing/docs/)**]
 
 [![CI](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/ci.yml/badge.svg)](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/ci.yml)
 [![Deploy](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/deploy.yml/badge.svg)](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/deploy.yml)
-![Tests](https://img.shields.io/badge/tests-9%2C431%20passing-brightgreen)
-![Algorithms](https://img.shields.io/badge/algorithms-3%2C000-blue)
+![Tests](https://img.shields.io/badge/tests-10%2C139%20passing-brightgreen)
+![Algorithms](https://img.shields.io/badge/algorithms-3%2C151-blue)
 ![Categories](https://img.shields.io/badge/categories-20-purple)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Runtime](https://img.shields.io/badge/runtime-Bun-fbf0df?logo=bun&logoColor=black)
@@ -31,13 +31,13 @@ Most algorithm visualizations are either a small curated set of toys or a blank 
 
 Everything is self-hosted. There are no third-party CDN dependencies, fonts are bundled locally, and each algorithm is loaded as its own small code chunk only when you open it. The result is a fast, offline-capable teaching tool that stays quick no matter how large the catalog grows.
 
-The library currently contains **3000 algorithm modules** across **20 categories**, backed by **9,431 automated tests**. Every module includes a structured writeup with intuition, invariants, a correctness sketch, complexity rationale, real-world uses, references, and a worked example.
+The library currently contains **3151 algorithm modules** across **20 categories**, backed by **10,139 automated tests**. Every module includes a structured writeup with intuition, invariants, a correctness sketch, complexity rationale, real-world uses, references, and a worked example.
 
 ## Features
 
 | Feature | What it means |
 | --- | --- |
-| Broad, categorized catalog | 3000 modules across 20 categories, from sorting and graphs to quantum algorithms and production systems. |
+| Broad, categorized catalog | 3151 modules across 20 categories, from sorting and graphs to quantum algorithms and production systems. |
 | Step-by-step replay | Every algorithm is a generator that yields one frame per step. Play, pause, step forward, step back, or reset. |
 | Deterministic playback | Frames are precomputed, so revisiting a step is instant and reproducible. |
 | Purpose-built layouts | Arrays, grids, matrices, trees, graphs, text, and point clouds each get a renderer matched to their shape. |
@@ -120,6 +120,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow and quality bar.
 | `ArrowLeft` | Step backward |
 | `ArrowRight` | Step forward |
 | `R` | Reset to the first step |
+| `N` | Open a random algorithm |
 | `Ctrl/Cmd+K` | Open the command palette |
 
 Shortcuts are ignored while the search box or another text input has focus.
@@ -156,7 +157,7 @@ Honest differences, based on each project's public positioning at the time of wr
 
 | | This project | VisuAlgo | algorithm-visualizer | USP-style applet collections |
 | --- | --- | --- | --- | --- |
-| Catalog | 3000 modules, 20 categories, growing | Curated set of classic algorithms | User-authored visualizations plus a public gallery | Smaller, topic-specific applet sets |
+| Catalog | 3151 modules, 20 categories, growing | Curated set of classic algorithms | User-authored visualizations plus a public gallery | Smaller, topic-specific applet sets |
 | Effort to see an algorithm | Click it in the sidebar | Click it in the catalog | Open an existing visualization or write code | Open the relevant applet |
 | Write code to visualize | No | No | Usually yes | No |
 | Offline-capable | Yes, self-hosted assets and no CDN | Hosted service | Hosted; can be self-hosted | Typically hosted |

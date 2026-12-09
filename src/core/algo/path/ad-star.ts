@@ -107,21 +107,36 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         epsilons?: number[];
         change?: [string, string, number];
     } | null) ?? {};
-    const wadj: WAdj = task.graph ?? {
-        A: [["B", 1], ["C", 3]],
-        B: [["D", 2], ["E", 5]],
-        C: [["D", 1], ["E", 4]],
-        D: [["F", 3]],
-        E: [["F", 1]],
-        F: [],
-    };
-    const coords: Coords = task.coords ?? {
-        A: [0, 0], B: [1, 0], C: [0, 1], D: [1, 1], E: [2, 1], F: [2, 2],
-    };
+    // Clone the caller's structures: a dynamic search mutates the graph, and
+    // the module's defaultInput must stay pristine across runs.
+    const wadj: WAdj = task.graph
+        ? Object.fromEntries(
+              Object.entries(task.graph).map(([node, edges]) => [
+                  node,
+                  edges.map(([to, weight]) => [to, weight] as [string, number]),
+              ]),
+          )
+        : {
+              A: [["B", 1], ["C", 3]],
+              B: [["D", 2], ["E", 5]],
+              C: [["D", 1], ["E", 4]],
+              D: [["F", 3]],
+              E: [["F", 1]],
+              F: [],
+          };
+    const coords: Coords = task.coords
+        ? Object.fromEntries(
+              Object.entries(task.coords).map(([node, [x, y]]) => [node, [x, y] as [number, number]]),
+          )
+        : {
+              A: [0, 0], B: [1, 0], C: [0, 1], D: [1, 1], E: [2, 1], F: [2, 2],
+          };
     const start = task.start ?? "A";
     const goal = task.goal ?? "F";
     const epsilons = (task.epsilons ?? [2.5, 1.5, 1]).slice().sort((a, b) => b - a);
-    const change = task.change ?? ["D", "F", 8];
+    const change: [string, string, number] = task.change
+        ? [task.change[0], task.change[1], task.change[2]]
+        : ["D", "F", 8];
     const labels = [
         ...new Set([
             ...Object.keys(wadj),

@@ -84,7 +84,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, states),
             edges: [],
             description: `dp[${i}] = ${how}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { n },
         };
@@ -96,7 +96,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(dp, done),
         edges: [],
         description: `Traceback: ${dp[n]} tilings of 2x${n}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { answer: dp[n] },
     };
@@ -133,12 +133,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0] <- 1 and dp[1] <- 1 as tiling bases",
-        "dp[i] holds tilings of the 2 x i board",
-        "dp[i] <- 2*dp[i-1] + dp[i-3] via domino and tromino fills",
+        "dp[i] holds tilings of the 2 x i board; dp[i] <- 2*dp[i-1] + dp[i-3] via domino and tromino fills",
         "iterate widths from 2 up to n accumulating counts",
         "each width extends prior tilings plus gapped tromino pairs",
-        "combine full and partial profile contributions per step",
-        "answer <- dp[n] as tilings of the 2 x n board",
+        "combine full and partial profile contributions per step; answer <- dp[n] as tilings of the 2 x n board",
     ],
 };
 

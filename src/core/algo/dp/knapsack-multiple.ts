@@ -115,7 +115,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, states),
                 edges: [],
                 description: `Item ${i} (w=${weight}, v=${value}, ×${count}): dp[${w}] = ${dp[w]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { capacity },
             };
@@ -127,7 +127,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp),
             edges: [],
             description: `Item ${i} done: dp[${capacity}] = ${dp[capacity]} after considering item ${i}.`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { capacity },
         };
@@ -142,7 +142,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, finalStates),
         edges: [],
         description: `Maximum value = ${dp[capacity] ?? 0}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { capacity, maxValue: dp[capacity] ?? 0 },
     };
@@ -181,10 +181,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0..W] with dp[0] <- 0 and rest 0",
-        "dp[w] holds best value with limited copies per type",
-        "dp[w] <- max over k copies of dp[w - k*wt[i]] + k*val[i]",
-        "iterate item types outer, capacities with copy bounds inner",
-        "each type contributes at most count[i] copies total",
+        "dp[w] holds best value with limited copies per type; dp[w] <- max over k copies of dp[w - k*wt[i]] + k*val[i]",
+        "iterate item types outer, capacities with copy bounds inner; each type contributes at most count[i] copies total",
         "bounded loop or monotone optimization enforces copy caps",
         "answer <- dp[W] with copy counts reconstructed from picks",
     ],

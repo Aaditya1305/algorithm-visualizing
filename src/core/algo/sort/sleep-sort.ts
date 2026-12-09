@@ -115,7 +115,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -166,8 +166,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with all timers armed but none fired",
         "arm one timer per element proportional to its value",
-        "when a timer fires: append its value to output",
-        "collect fired timers in wake-up order",
+        "when a timer fires: append its value to output; collect fired timers in wake-up order",
         "scan wake order into final order",
         "done: output holds values in sorted order",
     ],

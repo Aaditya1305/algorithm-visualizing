@@ -137,7 +137,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, swapStates),
                 edges: [],
                 description: `Sifting ${String(rootVal)} down: swapped positions ${root} and ${largest} (${String(childVal)} rises).`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -184,7 +184,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, extractStates),
             edges: [],
             description: `Largest element ${String(arr[end])} moved to its final position at index ${end}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -201,7 +201,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -240,8 +240,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with unsorted array, heap size ← n",
         "for i ← n/2-1 down to 0: heapify subtree at i",
-        "compare parent with children, swap with larger child",
-        "sift down after a swap to restore heap order",
+        "compare parent with children, swap with larger child; sift down after a swap to restore heap order",
         "swap root (max) to end, shrink heap, repeat",
         "done: array is fully sorted",
     ],

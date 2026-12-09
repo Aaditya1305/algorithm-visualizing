@@ -684,7 +684,7 @@ const LEARNING_PATHS: LearningPath[] = [
 const BLOG_POSTS: { slug: string; title: string; date: string; summary: string; body: string }[] = [
     {
         slug: "testing-3000-algorithms",
-        title: "How thousands of tests keep a 3,000-algorithm catalog honest",
+        title: "How thousands of tests keep a 3,151-algorithm catalog honest",
         date: "2026-12-08",
         summary: "Every module ships with its own test. Here is what those tests actually check.",
         body: [
@@ -1290,7 +1290,7 @@ async function main(): Promise<void> {
         ],
     };
     // A compact sidebar is deliberate: VitePress serializes the sidebar into
-    // every page, so listing all 3,000 algorithms per page would add hundreds
+    // every page, so listing all 3,151 algorithms per page would add hundreds
     // of megabytes to the deploy. Category pages list every algorithm, and
     // local search covers the whole catalog.
     const sidebar = [

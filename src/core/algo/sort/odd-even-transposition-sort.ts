@@ -123,7 +123,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -138,7 +138,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -174,8 +174,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with the brick wall of unsorted bars",
         "compare all even-indexed adjacent pairs",
-        "compare all odd-indexed adjacent pairs",
-        "swap any flipped pair within the phase",
+        "compare all odd-indexed adjacent pairs; swap any flipped pair within the phase",
         "repeat both phases until a full pass is clean",
         "done: array is fully sorted",
     ],

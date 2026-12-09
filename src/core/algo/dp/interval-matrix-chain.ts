@@ -148,7 +148,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeCells(dp, states),
                     edges: [],
                     description: `Interval [${i}, ${j}] split at k=${k} → cost ${cost}.`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "grid",
                     meta: { rows: n, cols: n },
                 };
@@ -163,7 +163,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, doneStates),
                 edges: [],
                 description: `dp[${i}][${j}] = ${best} (best split k=${bestK}).`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: { rows: n, cols: n },
             };
@@ -176,7 +176,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Minimum scalar multiplications = ${dp[0]?.[n - 1]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: n, cols: n, minCost: dp[0]?.[n - 1] },
     };
@@ -215,10 +215,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i][i] <- 0 for single-matrix intervals",
-        "dp[i][j] holds min multiplications for chain i..j",
-        "dp[i][j] <- min over k of dp[i][k] + dp[k+1][j] + dims cost",
-        "expand intervals by increasing chain length",
-        "try every split k as the final multiplication point",
+        "dp[i][j] holds min multiplications for chain i..j; dp[i][j] <- min over k of dp[i][k] + dp[k+1][j] + dims cost",
+        "expand intervals by increasing chain length; try every split k as the final multiplication point",
         "add left, right, and merge costs per split choice",
         "answer <- dp[0][n-1] with split tree from best-k picks",
     ],

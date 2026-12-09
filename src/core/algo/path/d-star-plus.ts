@@ -38,19 +38,28 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             target?: string;
             change?: [string, string, number];
         } | null) ?? {};
-    const wadj: WAdj = task.graph ?? {
-        A: [
-            ["B", 2],
-            ["C", 5],
-        ],
-        B: [
-            ["C", 1],
-            ["D", 6],
-        ],
-        C: [["D", 2]],
-        D: [["E", 1]],
-        E: [],
-    };
+    // Clone the caller's graph: D*+ updates edge costs in place, and the
+    // module's defaultInput must stay pristine across runs.
+    const wadj: WAdj = task.graph
+        ? Object.fromEntries(
+              Object.entries(task.graph).map(([node, edges]) => [
+                  node,
+                  edges.map(([to, weight]) => [to, weight] as [string, number]),
+              ]),
+          )
+        : {
+              A: [
+                  ["B", 2],
+                  ["C", 5],
+              ],
+              B: [
+                  ["C", 1],
+                  ["D", 6],
+              ],
+              C: [["D", 2]],
+              D: [["E", 1]],
+              E: [],
+          };
     const labels = [
         ...new Set([
             ...Object.keys(wadj),

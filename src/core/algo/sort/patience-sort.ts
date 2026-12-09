@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, dealStates),
             edges: [],
             description: `${value} dealt onto pile ${lo} (${piles.length} pile(s) so far).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { piles: piles.length },
         };
@@ -162,7 +162,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(output.length ? [...output, ...arr.slice(output.length)] : arr),
             edges: [],
             description: `Popped ${bestTop} from pile ${bestPile} – output grows.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { piles: piles.length },
         };
@@ -181,7 +181,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted – ${piles.length} piles were formed (the LIS length).`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { piles: piles.length },
     };
@@ -219,8 +219,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with no piles on the table",
-        "binary search the leftmost pile top >= x",
-        "deal x onto that pile (or start a new pile)",
+        "binary search the leftmost pile top >= x; deal x onto that pile (or start a new pile)",
         "repeatedly pop the smallest pile top to output",
         "merge piles in order until output is complete",
         "done: output is sorted, pile count is the LIS length",

@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, states),
                 edges: [],
                 description: `dp[${i}][${j}] = ${dp[i]?.[j]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { rows, cols },
             };
@@ -146,7 +146,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Edit distance = ${distance}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows, cols, distance },
     };
@@ -185,12 +185,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp with dp[i][0] <- i and dp[0][j] <- j",
-        "dp[i][j] holds distance between prefixes a[:i] and b[:j]",
-        "dp[i][j] <- dp[i-1][j-1] on match else 1 + min(del, ins, sub)",
+        "dp[i][j] holds distance between prefixes a[:i] and b[:j]; dp[i][j] <- dp[i-1][j-1] on match else 1 + min(del, ins, sub)",
         "fill rows over a and columns over b in order",
         "each cell picks cheapest of delete, insert, or substitute",
-        "matches copy the diagonal with zero extra cost",
-        "answer <- dp[n][m] with edits reconstructed via backtrace",
+        "matches copy the diagonal with zero extra cost; answer <- dp[n][m] with edits reconstructed via backtrace",
     ],
 };
 

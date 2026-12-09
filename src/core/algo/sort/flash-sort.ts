@@ -156,7 +156,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -194,8 +194,7 @@ const module: AlgorithmModule = {
         "classify each value into one of m buckets",
         "permute elements directly into their buckets",
         "finish with insertion sort on the nearly ordered array",
-        "scan buckets into final order",
-        "done: array is fully sorted",
+        "scan buckets into final order; done: array is fully sorted",
     ],
 };
 export default module;

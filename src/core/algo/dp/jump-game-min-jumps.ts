@@ -86,7 +86,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(nums, states),
             edges: [],
             description: `i=${i}: farthest = ${farthest}, jumps = ${jumps}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { n: nums.length },
         };
@@ -98,7 +98,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(nums, done),
         edges: [],
         description: `Traceback: reach the end in ${jumps} jumps.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { answer: jumps },
     };
@@ -135,12 +135,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up jumps <- 0, currentEnd <- 0, farthest <- 0",
-        "farthest holds reach of the current jump window",
-        "extend farthest <- max(farthest, i + nums[i]) per index",
+        "farthest holds reach of the current jump window; extend farthest <- max(farthest, i + nums[i]) per index",
         "scan once, closing a jump when i reaches currentEnd",
         "each closure increments jumps and opens a new window",
-        "track window bounds to count the fewest jumps used",
-        "answer <- jumps to reach the end with jump points listed",
+        "track window bounds to count the fewest jumps used; answer <- jumps to reach the end with jump points listed",
     ],
 };
 

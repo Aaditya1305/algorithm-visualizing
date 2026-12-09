@@ -125,7 +125,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(result, text, i),
             edges: [],
             description: `Filling row ${i}: matching suffixes copy the diagonal plus one, otherwise take the larger of the two suffixes below and to the right.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { rows: n, cols: n, answer: 0, sequence: "", row: i, text },
         };
@@ -137,7 +137,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(result, text, -1, result.path),
         edges: [],
         description: `Longest repeating subsequence is "${result.sequence}" with length ${result.length}, traced along the highlighted diagonal.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "grid",
         meta: {
             rows: n,
@@ -184,11 +184,9 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "read string s of length n and allocate an n by n table of zeros",
-        "for i from n-1 down to 0",
-        "for j from n-1 down to i+1",
+        "for i from n-1 down to 0; for j from n-1 down to i+1",
         "if s[i] equals s[j] set table[i][j] to table[i+1][j+1] plus one",
-        "else set table[i][j] to the larger of table[i+1][j] and table[i][j+1]",
-        "answer is the maximum table[0][j] over j greater than zero",
+        "else set table[i][j] to the larger of table[i+1][j] and table[i][j+1]; answer is the maximum table[0][j] over j greater than zero",
         "walk back along equal-character diagonal steps to print the subsequence",
     ],
 };

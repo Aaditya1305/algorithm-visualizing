@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(n, product, -1),
             edges: [],
             description: `Precomputed lookup table for block ${block + 1} of ${blocks} (${len} row(s)).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n, blockSize: t, blocks, blocksDone: block + 1, c: product.flat() },
         };
@@ -158,7 +158,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(n, product, i),
             edges: [],
             description: `Assembled row ${i} of the product with ${blocks} table lookup(s).`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { n, blockSize: t, blocks, c: product.flat() },
         };
@@ -170,7 +170,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(n, product, n),
         edges: [],
         description: `Boolean product complete using the Four Russians lookup tables.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, blockSize: t, blocks, c: product.flat() },
     };
@@ -223,10 +223,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "choose a block size t near log base two of n",
-        "split the inner dimension into consecutive blocks of at most t indices",
-        "for each block precompute every t-bit row selection as a column bitmask",
-        "for each result row build the selection mask in each block",
-        "look up the block bitmask and OR it into the row result",
+        "split the inner dimension into consecutive blocks of at most t indices; for each block precompute every t-bit row selection as a column bitmask",
+        "for each result row build the selection mask in each block; look up the block bitmask and OR it into the row result",
         "write the bits of the result mask into the product row",
         "done: report the Boolean product matrix",
     ],

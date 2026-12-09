@@ -145,7 +145,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: shown,
             edges: [],
             description: `Rank ${rank}: multiplied zeta-transformed size classes and summed the products.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { rows: n + 1, cols: size, rank },
         };
@@ -164,7 +164,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: inverted,
             edges: [],
             description: `Rank ${rank}: Mobius inversion recovers the exact subset-convolution values.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { rows: n + 1, cols: size, rank },
         };
@@ -189,7 +189,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: finalCells,
         edges: [],
         description: `Computed all ${size} subset-convolution values in O(n squared times 2 to the n).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: n + 1, cols: size, n, h },
     };
@@ -229,10 +229,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "group f and g values by the popcount of their subset mask",
-        "apply a zeta transform to every size class of f and g",
-        "for each rank k initialize the convolution row to zero",
-        "multiply transformed class i with class k minus i and accumulate",
-        "apply Mobius inversion to the rank k row",
+        "apply a zeta transform to every size class of f and g; for each rank k initialize the convolution row to zero",
+        "multiply transformed class i with class k minus i and accumulate; apply Mobius inversion to the rank k row",
         "after all ranks, read h of mask from the row of its popcount",
         "done: report the convolution value for every subset",
     ],

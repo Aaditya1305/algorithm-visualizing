@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...cuts]], new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: "${s}" needs ${cuts[n - 1]} cut(s).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: cuts[n - 1] },
     };
@@ -168,11 +168,9 @@ const module: AlgorithmModule = {
     pseudocode: [
         "set up palindrome table with singles marked true",
         "expand table for longer spans via inner-substring checks",
-        "cuts[i] <- 0 on full palindrome else 1 + min cuts[j+1]",
-        "iterate end i with split positions j before it",
+        "cuts[i] <- 0 on full palindrome else 1 + min cuts[j+1]; iterate end i with split positions j before it",
         "each palindrome suffix j+1..i enables one more cut",
-        "keep the minimum cuts across valid suffix splits",
-        "answer <- cuts[n-1] with cut positions reconstructed",
+        "keep the minimum cuts across valid suffix splits; answer <- cuts[n-1] with cut positions reconstructed",
     ],
 };
 

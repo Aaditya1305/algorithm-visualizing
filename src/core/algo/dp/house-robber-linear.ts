@@ -81,7 +81,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, states),
             edges: [],
             description: `dp[${i}] = max(${dp[i - 1]}, ${i > 1 ? (dp[i - 2] ?? 0) : 0} + ${nums[i]}) = ${dp[i]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { n: nums.length },
         };
@@ -95,7 +95,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(dp, done),
         edges: [],
         description: `Traceback: max loot = ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { answer },
     };
@@ -132,12 +132,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0] <- nums[0] for the single-house base",
-        "dp[i] holds max loot over houses 0..i",
-        "dp[i] <- max(dp[i-1], dp[i-2] + nums[i])",
+        "dp[i] holds max loot over houses 0..i; dp[i] <- max(dp[i-1], dp[i-2] + nums[i])",
         "iterate houses left to right honoring adjacency",
         "each house picks skip versus take with neighbor guard",
-        "carry the better loot total forward each step",
-        "answer <- dp[n-1] with robbed houses reconstructed",
+        "carry the better loot total forward each step; answer <- dp[n-1] with robbed houses reconstructed",
     ],
 };
 

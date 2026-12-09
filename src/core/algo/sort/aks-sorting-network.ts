@@ -118,7 +118,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -133,7 +133,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -169,8 +169,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with unsorted inputs on the network wires",
         "build epsilon-halver layer for the current block size",
-        "compare and swap paired wires across the halver",
-        "repeat halver passes with shrinking separation",
+        "compare and swap paired wires across the halver; repeat halver passes with shrinking separation",
         "scan settled wires into final order",
         "done: wires hold the sorted values",
     ],

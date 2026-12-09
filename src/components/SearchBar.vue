@@ -2,9 +2,10 @@
 /**
  * SearchBar.vue – Filters the algorithm tree by name.
  *
- * A plain text input with a 300ms debounce. Instead of filtering directly on
- * every keystroke (which would re-render the whole tree on each one), it waits
- * until the user pauses typing and only then emits the final query upward.
+ * A plain text input with a short debounce. Filtering is a cheap array scan
+ * over precomputed lowercase names, so the delay only needs to coalesce
+ * keystrokes, not protect against expensive work: 80ms feels instant while
+ * still collapsing a fast typist's burst into one update.
  */
 
 import { onBeforeUnmount, ref, watch } from "vue";
@@ -21,7 +22,7 @@ const query = ref("");
 let timer: ReturnType<typeof setTimeout> | null = null;
 
 // Debounce: each keystroke cancels any pending timer and starts a fresh one,
-// so the query is only emitted once the user has stopped typing for 300ms.
+// so the query is only emitted once the user has stopped typing for 80ms.
 watch(query, (value) => {
     if (timer) {
         clearTimeout(timer);
@@ -29,7 +30,7 @@ watch(query, (value) => {
     timer = setTimeout(() => {
         timer = null;
         emit("update", value);
-    }, 300);
+    }, 80);
 });
 
 // Avoid firing a stale emit if the component unmounts mid-debounce.

@@ -122,7 +122,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(heights, states),
             edges: [],
             description: `Row ${i} histogram: best ${rowBest}; global ${best}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { m, cols },
         };
@@ -133,7 +133,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(heights),
         edges: [],
         description: `Traceback: max rectangle area = ${best}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: best },
     };
@@ -177,12 +177,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up heights per column histogram starting at zero",
-        "heights[c] holds consecutive ones ending at current row",
-        "rowBest <- largest rectangle in histogram via stack scan",
+        "heights[c] holds consecutive ones ending at current row; rowBest <- largest rectangle in histogram via stack scan",
         "update heights row by row accumulating column runs",
         "each row solves a histogram max-rectangle subproblem",
-        "track global best across all processed rows",
-        "answer <- max area with rows and bounds reconstructed",
+        "track global best across all processed rows; answer <- max area with rows and bounds reconstructed",
     ],
 };
 

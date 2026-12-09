@@ -151,7 +151,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -189,8 +189,7 @@ const module: AlgorithmModule = {
         "find the largest pancake in the first size slots",
         "flip its prefix to bring it to the front",
         "flip the whole unsorted prefix to seat it at the end",
-        "shrink the stack and repeat",
-        "done: stack is sorted smallest on top",
+        "shrink the stack and repeat; done: stack is sorted smallest on top",
     ],
 };
 export default module;

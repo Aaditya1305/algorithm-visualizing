@@ -98,7 +98,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `Day ${d} (price ${p}): cash = ${cash}, hold = ${hold}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n: prices.length },
         };
@@ -109,7 +109,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([["0,0", "sorted"]])),
         edges: [],
         description: `Traceback: max profit with fee ${fee} = ${cash}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: cash },
     };
@@ -146,12 +146,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up hold <- -prices[0] and cash <- 0 as bases",
-        "hold is best owning stock, cash is best flat balance",
-        "hold <- max(hold, cash - price); cash <- max(cash, hold + price - fee)",
+        "hold is best owning stock, cash is best flat balance; hold <- max(hold, cash - price); cash <- max(cash, hold + price - fee)",
         "scan days updating hold before cash per price",
         "buys spend cash while sells deduct the fixed fee",
-        "fee applies once per completed round-trip trade",
-        "answer <- cash as max profit after all trading fees",
+        "fee applies once per completed round-trip trade; answer <- cash as max profit after all trading fees",
     ],
 };
 

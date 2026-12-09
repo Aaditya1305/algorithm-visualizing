@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(m, n, matches, new Set()),
             edges: [],
             description: `After scanning a[${i}] = ${a[i]}, LCS threshold length is ${L}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { rows: m, cols: n, lcsLength: L, threshold: [...threshold], matches: matches.size },
         };
@@ -155,7 +155,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(m, n, matches, path),
         edges: [],
         description: `LCS length ${L}; one longest common subsequence is "${lcs}".`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "grid",
         meta: { rows: m, cols: n, lcsLength: L, lcs, threshold: [...threshold], matches: matches.size },
     };
@@ -195,11 +195,9 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "list the positions of each character in the second string",
-        "initialize threshold with a sentinel of minus one and length zero",
-        "for each position i in the first string",
+        "initialize threshold with a sentinel of minus one and length zero; for each position i in the first string",
         "visit its matching positions in the second string in decreasing order",
-        "find the largest k whose threshold is less than the match position",
-        "extend that subsequence, updating threshold and predecessor links",
+        "find the largest k whose threshold is less than the match position; extend that subsequence, updating threshold and predecessor links",
         "backtrack the final link chain to recover one LCS",
         "done: report the LCS length and string",
     ],

@@ -94,7 +94,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...D]], states),
             edges: [],
             description: `D[1] = 0 (a single item cannot move).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -108,7 +108,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...D]], states),
             edges: [],
             description: `D[${i}] = ${i - 1} * (${D[i - 1]} + ${D[i - 2]}) = ${D[i]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...D]], new Map([[`0,${n}`, "sorted"]])),
         edges: [],
         description: `Traceback: D[${n}] = ${D[n]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: D[n] },
     };
@@ -156,12 +156,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up D[0] <- 1 and D[1] <- 0 as derangement bases",
-        "D[i] holds permutations of i items with none fixed",
-        "D[i] <- (i-1) * (D[i-1] + D[i-2])",
+        "D[i] holds permutations of i items with none fixed; D[i] <- (i-1) * (D[i-1] + D[i-2])",
         "iterate i from 2 up to n using two prior values",
         "pick partner for item i then handle fixed-or-swapped cases",
-        "multiply the summed subcases by the partner choices",
-        "answer <- D[n] as derangement count with recurrence history",
+        "multiply the summed subcases by the partner choices; answer <- D[n] as derangement count with recurrence history",
     ],
 };
 

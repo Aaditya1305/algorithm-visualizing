@@ -14,7 +14,7 @@
 
 import { computed, reactive, ref, watch } from "vue";
 import { defineStore } from "pinia";
-import { getAlgorithm, loadAlgorithmModule } from "@/core";
+import { getAlgorithm, isCatalogLoaded, loadAlgorithmModule } from "@/core";
 import { StepEngine } from "@/core/engine";
 import type { AlgorithmModule, VisualEntity } from "@/types";
 
@@ -82,6 +82,12 @@ export const useVisualizerStore = defineStore("visualizer", () => {
     /** The frame currently displayed, or null when no algorithm is loaded. */
     const currentFrame = computed(() => engine.getCurrentFrame());
 
+    /** The frame before the current one, for step explanations. */
+    const previousFrame = computed(() => engine.getFrame(engine.step - 1));
+
+    /** The whole buffered run, for the predict-the-next-step quiz. */
+    const frames = computed(() => engine.getFrames());
+
     /** Zero-based index of the current frame. */
     const stepIndex = computed(() => engine.step);
 
@@ -104,7 +110,7 @@ export const useVisualizerStore = defineStore("visualizer", () => {
     const compareAlgorithm = computed(() => (compareId.value ? getAlgorithm(compareId.value) : null));
 
     /** Default input of the loaded module, read from the lazy-loaded chunk.
-     *  Kept off the eager manifest so 3000 input objects are not bundled into
+     *  Kept off the eager manifest so 3151 input objects are not bundled into
      *  the initial download. */
     const defaultInput = computed(() => loadedModule.value?.defaultInput ?? null);
 
@@ -126,8 +132,9 @@ export const useVisualizerStore = defineStore("visualizer", () => {
      * @param id Kebab-case algorithm id, e.g. `"bubble-sort"`.
      */
     async function loadAlgorithm(id: string): Promise<void> {
-        // Unknown ids change nothing (and never show a spinner).
-        if (!getAlgorithm(id)) {
+        // Unknown ids change nothing (and never show a spinner). Before the
+        // catalog has loaded we cannot know yet, so let the loader decide.
+        if (isCatalogLoaded() && !getAlgorithm(id)) {
             return;
         }
         const token = ++loadToken;
@@ -324,6 +331,8 @@ export const useVisualizerStore = defineStore("visualizer", () => {
         speed,
         selectedEntity,
         currentFrame,
+        previousFrame,
+        frames,
         stepIndex,
         totalSteps,
         algorithm,

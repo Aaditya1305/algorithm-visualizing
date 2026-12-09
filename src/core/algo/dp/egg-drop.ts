@@ -100,7 +100,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(rows, states),
             edges: [],
             description: `m=${moves}: F(${eggs},${moves}) = ${dp[eggs]} floors covered.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { eggs, floors },
         };
@@ -111,7 +111,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(rows, new Map([[`${rows.length - 1},${eggs}`, "sorted"]])),
         edges: [],
         description: `Traceback: ${moves} moves cover ${dp[eggs]} floors \u2265 ${floors} \u2013 answer ${moves}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: moves },
     };
@@ -148,12 +148,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[e] <- floors covered with e eggs and m moves",
-        "base F(e, 0) <- 0 with zero moves covering nothing",
-        "F(e, m) <- F(e-1, m-1) + F(e, m-1) + 1",
+        "base F(e, 0) <- 0 with zero moves covering nothing; F(e, m) <- F(e-1, m-1) + F(e, m-1) + 1",
         "increase moves m until coverage reaches floors target",
         "each move splits into break versus survive subcases",
-        "accumulate coverage across egg counts per move round",
-        "answer <- smallest m with F(eggs, m) >= floors target",
+        "accumulate coverage across egg counts per move round; answer <- smallest m with F(eggs, m) >= floors target",
     ],
 };
 

@@ -96,7 +96,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...C]], states),
             edges: [],
             description: `C[${i}] = sum(C[j]*C[${i}-1-j]) = ${total}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -107,7 +107,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...C]], new Map([[`0,${n}`, "sorted"]])),
         edges: [],
         description: `Traceback: C[${n}] = ${C[n]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: C[n] },
     };
@@ -144,12 +144,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up C[0] <- 1 as the empty product base case",
-        "C[n] counts BSTs, bracketings, and Dyck paths",
-        "C[i] <- sum over j of C[j] * C[i-1-j]",
+        "C[n] counts BSTs, bracketings, and Dyck paths; C[i] <- sum over j of C[j] * C[i-1-j]",
         "iterate i from 1 to n building on smaller counts",
         "each split picks a root with left and right subcounts",
-        "accumulate products across all root positions",
-        "answer <- C[n] with structures reconstructed from split picks",
+        "accumulate products across all root positions; answer <- C[n] with structures reconstructed from split picks",
     ],
 };
 

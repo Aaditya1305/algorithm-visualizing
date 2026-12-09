@@ -137,7 +137,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(strings, cursor, cols),
             edges: [],
             description: `Chose '${ch}', advancing the matching cursor(s); supersequence so far "${built.join("")}".`,
-            codeLineNumber: 3,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { rows: k, cols, k, strings: strings.join("|"), positions: [...cursor], scsSoFar: built.join(""), length },
         };
@@ -150,7 +150,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(strings, cursor, cols),
         edges: [],
         description: `Shortest common supersequence is "${scs}" with length ${scs.length}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: k, cols, k, strings: strings.join("|"), positions: [...cursor], scs, length: scs.length },
     };
@@ -189,10 +189,8 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "list the input strings and their first cursor positions",
-        "define a state as the tuple of all cursor positions",
-        "for each state collect the characters at the active cursors",
-        "for each candidate character advance every matching cursor",
+        "list the input strings and their first cursor positions; define a state as the tuple of all cursor positions",
+        "for each state collect the characters at the active cursors; for each candidate character advance every matching cursor",
         "memoize one plus the minimum completion length over candidates",
         "reconstruct by following the recorded best character per state",
         "done: report the shortest common supersequence and its length",

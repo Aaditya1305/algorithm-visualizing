@@ -163,7 +163,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -201,8 +201,7 @@ const module: AlgorithmModule = {
         "build the reverse-bit weak-heap tree",
         "join each node with its distinguished ancestor",
         "extract each maximum to its final slot",
-        "scan extracted maxima into final order",
-        "done: array is fully sorted",
+        "scan extracted maxima into final order; done: array is fully sorted",
     ],
 };
 export default module;

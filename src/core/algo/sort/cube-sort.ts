@@ -125,7 +125,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -140,7 +140,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -176,8 +176,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with values sitting on cube vertices",
         "route along the next cube dimension",
-        "compare cube neighbors and exchange if flipped",
-        "advance through all cube dimensions",
+        "compare cube neighbors and exchange if flipped; advance through all cube dimensions",
         "scan vertices into final order",
         "done: cube order is sorted",
     ],

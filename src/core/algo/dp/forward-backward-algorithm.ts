@@ -213,7 +213,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(K, T, gamma, -1, new Set(Array.from({ length: T }, (_, t) => t))),
         edges: [],
         description: `Posterior state probabilities gamma; sequence probability ${probability.toFixed(6)}.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "grid",
         meta: {
             rows: K,
@@ -265,8 +265,7 @@ const module: AlgorithmModule = {
         "for each later time sum predecessors times transition times emission",
         "initialize beta at the final time to one for every state",
         "for each earlier time sum successors times transition times emission",
-        "combine alpha and beta and divide by the sequence probability",
-        "accumulate transition posteriors from alpha, beta, and the model",
+        "combine alpha and beta and divide by the sequence probability; accumulate transition posteriors from alpha, beta, and the model",
         "done: report the posterior state and transition probabilities",
     ],
 };

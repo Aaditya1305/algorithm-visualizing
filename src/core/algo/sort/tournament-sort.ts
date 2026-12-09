@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -134,7 +134,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -170,8 +170,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with players lined up for the bracket",
         "play bracket matches to crown each round winner",
-        "append each tournament winner to the output",
-        "replace winners and replay affected matches",
+        "append each tournament winner to the output; replace winners and replay affected matches",
         "scan winners into final order",
         "done: output lists players in sorted order",
     ],

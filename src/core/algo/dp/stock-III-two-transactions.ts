@@ -101,7 +101,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `Day ${d} (price ${p}): sell2 = ${sell2}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n: prices.length },
         };
@@ -112,7 +112,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([["0,3", "sorted"]])),
         edges: [],
         description: `Traceback: max profit with \u22642 trades = ${sell2}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: sell2 },
     };
@@ -149,12 +149,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up buy1 <- -inf, sell1 <- 0, buy2 <- -inf, sell2 <- 0",
-        "states hold best balance with 0, 1, or 2 trades done",
-        "sell2 <- max(sell2, buy2 + price) per day closing trade",
+        "states hold best balance with 0, 1, or 2 trades done; sell2 <- max(sell2, buy2 + price) per day closing trade",
         "scan prices updating buy1, sell1, buy2, sell2 in order",
         "each buy subtracts price, each sell adds price back",
-        "later states build only on earlier completed trades",
-        "answer <- sell2 as max profit with at most 2 trades",
+        "later states build only on earlier completed trades; answer <- sell2 as max profit with at most 2 trades",
     ],
 };
 

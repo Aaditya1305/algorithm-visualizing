@@ -148,7 +148,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -182,12 +182,16 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
+
         "start with unsorted flags heaped together",
+
         "count how many flags hold each digit value",
+
         "distribute equal-digit runs into place in one pass",
+
         "verify each digit block is now contiguous",
-        "scan blocks into final order",
-        "done: flags are grouped and sorted",
+
+        "scan blocks into final order; done: flags are grouped and sorted",
     ],
 };
 export default module;

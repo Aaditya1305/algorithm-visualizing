@@ -103,7 +103,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, states),
                 edges: [],
                 description: `Item ${i} (w=${weight}, v=${value}): dp[${w}] = ${dp[w]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { capacity },
             };
@@ -115,7 +115,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp),
             edges: [],
             description: `Item ${i} done: dp[${capacity}] = ${dp[capacity]} after considering item ${i}.`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "grid",
             meta: { capacity },
         };
@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, finalStates),
         edges: [],
         description: `Maximum value = ${dp[capacity] ?? 0}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { capacity, maxValue: dp[capacity] ?? 0 },
     };
@@ -169,10 +169,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[0..W] with dp[0] <- 0 and rest 0",
-        "dp[w] holds best value at capacity w with reuse allowed",
-        "dp[w] <- max(dp[w], dp[w - wt[i]] + val[i]) per item type",
-        "iterate item types outer and capacities ascending inner",
-        "ascending order permits unlimited reuse of each type",
+        "dp[w] holds best value at capacity w with reuse allowed; dp[w] <- max(dp[w], dp[w - wt[i]] + val[i]) per item type",
+        "iterate item types outer and capacities ascending inner; ascending order permits unlimited reuse of each type",
         "each capacity keeps the best value across types so far",
         "answer <- dp[W] with item counts reconstructed from picks",
     ],

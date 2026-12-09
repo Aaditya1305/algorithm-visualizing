@@ -117,7 +117,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `Peak candidate ${i} (value ${nums[i]}): ${inc[i]} + ${dec[i]} - 1 = ${total}; best ${best}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), marks),
         edges: [],
         description: `Traceback: peak at ${peak} (value ${nums[peak]}), bitonic length ${best}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: best },
     };
@@ -169,12 +169,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up inc[i] <- LIS ending at i and dec[i] <- LDS from i",
-        "inc uses forward LIS, dec uses reverse LIS passes",
-        "bitonic[i] <- inc[i] + dec[i] - 1 per peak candidate",
+        "inc uses forward LIS, dec uses reverse LIS passes; bitonic[i] <- inc[i] + dec[i] - 1 per peak candidate",
         "compute both directional tables before combining",
         "each index serves once as the bitonic peak point",
-        "subtract one to avoid double counting the peak",
-        "answer <- max bitonic length with peak index reported",
+        "subtract one to avoid double counting the peak; answer <- max bitonic length with peak index reported",
     ],
 };
 

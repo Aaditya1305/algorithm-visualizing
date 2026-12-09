@@ -171,7 +171,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -209,8 +209,7 @@ const module: AlgorithmModule = {
         "compare symmetric outside-in pairs around the circle",
         "if a pair is flipped: swap it",
         "repeat circle passes until a pass makes no swap",
-        "scan the circle into final order",
-        "done: array is fully sorted",
+        "scan the circle into final order; done: array is fully sorted",
     ],
 };
 export default module;

@@ -109,7 +109,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `End index ${j} (value ${nums[j]}): best so far ${best}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([["0,1", "sorted"]])),
         edges: [],
         description: `Traceback: longest arithmetic subsequence has length ${best}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: best },
     };
@@ -157,12 +157,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i][d] <- 1 for single-element starts",
-        "dp[i][d] holds LAS length ending at i with difference d",
-        "dp[j][d] <- dp[i][d] + 1 for pair (i, j) with diff d",
+        "dp[i][d] holds LAS length ending at i with difference d; dp[j][d] <- dp[i][d] + 1 for pair (i, j) with diff d",
         "iterate end index j with all start indices i < j",
         "each pair extends the chain sharing its difference",
-        "track best length across all differences and ends",
-        "answer <- max length with sequence backtraced via links",
+        "track best length across all differences and ends; answer <- max length with sequence backtraced via links",
     ],
 };
 

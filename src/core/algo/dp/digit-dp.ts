@@ -117,7 +117,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeDigits(digits, digits.length - 1),
         edges: [],
         description: `Digit DP states memoized – ${count} numbers from 0 to ${n} avoid digit 4.`,
-        codeLineNumber: 2,
+        codeLineNumber: 1,
         layout: "grid",
         meta: { count },
     };
@@ -128,7 +128,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeDigits(digits),
         edges: [],
         description: `Answer: ${count} valid numbers (0..${n} without the digit 4).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { count },
     };
@@ -167,12 +167,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up digit array of n plus memo[pos][tight][started]",
-        "state holds count of valid completions from this position",
-        "f(pos) <- sum over allowed digits d of f(pos+1 with flags)",
+        "state holds count of valid completions from this position; f(pos) <- sum over allowed digits d of f(pos+1 with flags)",
         "recurse positions left to right honoring the tight bound",
         "skip digit 4 transitions while propagating started flag",
-        "memoize on (pos, tight, started) to reuse suffix counts",
-        "answer <- f(0) as count of numbers in 0..n avoiding 4",
+        "memoize on (pos, tight, started) to reuse suffix counts; answer <- f(0) as count of numbers in 0..n avoiding 4",
     ],
 };
 

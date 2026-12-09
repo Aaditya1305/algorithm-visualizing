@@ -86,7 +86,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: buildCells(dp, cols, mask),
             edges: [],
             description: `Using ${mask.toString(2).padStart(n, "0")}, the largest balanced overhang is ${best.toFixed(3)}.`,
-            codeLineNumber: 5,
+            codeLineNumber: 3,
             layout: "grid",
             meta: { n, lengths, rows, cols, answer: best, bestOrder: [] },
         };
@@ -110,7 +110,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: buildCells(dp, cols, full),
         edges: [],
         description: `Done: maximum overhang ${bestOverhang.toFixed(3)}, stacking books from top to bottom in order [${order.map((b) => lengths[b]).join(", ")}].`,
-        codeLineNumber: 7,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, lengths, rows, cols, answer: bestOverhang, bestOrder: order, dp: [...dp] },
     };
@@ -149,14 +149,11 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "read the book lengths and let n be the count",
-        "precompute sum[mask], the total length of the books in mask",
+        "read the book lengths and let n be the count; precompute sum[mask], the total length of the books in mask",
         "set dp[0] = 0 and every other dp value to zero",
         "for each mask from 1 to two to the n minus one",
-        "for every book b inside mask, let rest be mask without b",
-        "let candidate be dp[rest] plus length[b] squared over twice sum[mask]",
-        "keep the largest candidate in dp[mask] and remember b",
-        "follow the remembered books from the full mask and report the overhang",
+        "for every book b inside mask, let rest be mask without b; let candidate be dp[rest] plus length[b] squared over twice sum[mask]",
+        "keep the largest candidate in dp[mask] and remember b; follow the remembered books from the full mask and report the overhang",
     ],
 };
 

@@ -101,7 +101,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         description: message,
-        codeLineNumber: 2,
+        codeLineNumber: 1,
         layout: "tree",
         meta: { step },
     });
@@ -169,7 +169,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         description: `Maximum weight independent set = ${best}, using {${[...selected].join(", ")}}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "tree",
         meta: { best, selected: [...selected] },
     };
@@ -212,12 +212,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up include[v] <- weight[v] and exclude[v] <- 0",
-        "include takes v, exclude skips v for best subtree values",
-        "include[v] <- w(v) + sum exclude[child]; exclude[v] <- sum max",
+        "include takes v, exclude skips v for best subtree values; include[v] <- w(v) + sum exclude[child]; exclude[v] <- sum max",
         "post-order traversal computes children before parents",
         "each node combines child results per take-or-skip rule",
-        "track choice flags to rebuild the selected set",
-        "answer <- max(include[root], exclude[root]) with set listed",
+        "track choice flags to rebuild the selected set; answer <- max(include[root], exclude[root]) with set listed",
     ],
 };
 

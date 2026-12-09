@@ -128,7 +128,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, states),
                 edges: [],
                 description: `Item ${i} (w=${weight}, v=${value}) at capacity ${w} → ${dp[i]?.[w]}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "grid",
                 meta: { rows, cols },
             };
@@ -144,7 +144,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Maximum value = ${maxValue}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows, cols, maxValue },
     };
@@ -183,12 +183,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp table (n+1) x (W+1) filled with 0",
-        "dp[i][w] holds best value using first i items under w",
-        "dp[i][w] <- max(skip, take) = max(dp[i-1][w], dp[i-1][w-wt[i]] + val[i])",
+        "dp[i][w] holds best value using first i items under w; dp[i][w] <- max(skip, take) = max(dp[i-1][w], dp[i-1][w-wt[i]] + val[i])",
         "iterate items outer and capacities inner in order",
         "skip when item weight exceeds current capacity w",
-        "otherwise keep the better of skipping or taking item i",
-        "answer <- dp[n][W] with chosen items backtraced",
+        "otherwise keep the better of skipping or taking item i; answer <- dp[n][W] with chosen items backtraced",
     ],
 };
 

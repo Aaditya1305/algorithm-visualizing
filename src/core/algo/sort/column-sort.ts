@@ -154,7 +154,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -192,8 +192,7 @@ const module: AlgorithmModule = {
         "sort every column top to bottom",
         "permute rows into columns (transpose-like reshape)",
         "sort every column again after reshaping",
-        "scan columns back into linear order",
-        "done: array is fully sorted",
+        "scan columns back into linear order; done: array is fully sorted",
     ],
 };
 export default module;

@@ -145,7 +145,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(q, policy, nS, nA),
             edges: [],
             description: `Iteration ${iteration}: evaluated policy, then improved actions from the action values.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: {
                 rows: nS,
@@ -183,7 +183,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(finalQ, policy, nS, nA),
         edges: [],
         description: `Converged after ${iteration} iteration(s) with state values ${V.map((v) => v.toFixed(3)).join(", ")}.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "grid",
         meta: {
             rows: nS,
@@ -232,11 +232,9 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "initialize a policy and state values to zero",
-        "policy evaluation: apply the Bellman expectation equation repeatedly",
-        "stop evaluating when the largest value change is tiny",
+        "policy evaluation: apply the Bellman expectation equation repeatedly; stop evaluating when the largest value change is tiny",
         "compute the action value of every state-action pair",
-        "policy improvement: pick the best action in each state",
-        "if the policy did not change, the optimum is reached",
+        "policy improvement: pick the best action in each state; if the policy did not change, the optimum is reached",
         "otherwise repeat evaluation and improvement",
         "done: report the optimal values and policy",
     ],

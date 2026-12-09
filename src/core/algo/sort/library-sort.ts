@@ -152,7 +152,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -190,8 +190,7 @@ const module: AlgorithmModule = {
         "binary search a gap slot for the next book",
         "shelve the book into its gap, shifting as needed",
         "rebalance shelves when gaps run low",
-        "scan shelves into final order",
-        "done: books are shelved in order",
+        "scan shelves into final order; done: books are shelved in order",
     ],
 };
 export default module;

@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, cmpStates),
                 edges: [],
                 description: `Comparing ${current} with pivot ${String(pivot)}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons, swaps },
             };
@@ -145,7 +145,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, swapStates),
                     edges: [],
                     description: `${current} is smaller than the pivot – swapping into place.`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 2,
                     layout: "array",
                     meta: { comparisons, swaps },
                 };
@@ -169,7 +169,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, pivotStates),
             edges: [],
             description: `Pivot ${String(arr[i])} is now in its final position at index ${i}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -202,7 +202,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -240,8 +240,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with range [lo..hi] and pivot ← A[hi]",
-        "set boundary i ← lo for the smaller region",
-        "for j ← lo to hi-1: compare A[j] with pivot",
+        "for j ← lo to hi-1 with boundary i ← lo: compare A[j] with pivot",
         "if A[j] < pivot: swap A[i] and A[j], grow i",
         "swap pivot into place at i, it is now final",
         "done: array is fully sorted",

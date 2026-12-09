@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, states),
                 edges: [],
                 description: `Comparing ${left} and ${right}.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "array",
                 meta: { comparisons: ++comparisons, swaps },
             };
@@ -147,7 +147,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, swapStates),
                     edges: [],
                     description: `${left} and ${right} were out of order – swapping.`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 2,
                     layout: "array",
                     meta: { comparisons, swaps: ++swaps },
                 };
@@ -162,7 +162,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, passStates),
             edges: [],
             description: `Pass ${i + 1} complete – ${String(arr[n - 1 - i])} is now in place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -181,7 +181,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -219,12 +219,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "repeat for pass i ← 0 to n-2 (shrinking unsorted region)",
-        "swapped ← false for this pass",
-        "for j ← 0 to n-2-i: compare A[j] and A[j+1]",
+        "swapped ← false for this pass; for j ← 0 to n-2-i: compare A[j] and A[j+1]",
         "if A[j] > A[j+1]: swap them, swapped ← true",
         "largest of region settles at n-1-i (mark sorted)",
-        "if no swap this pass: stop early — array is sorted",
-        "done: array is fully sorted",
+        "if no swap this pass: stop early — array is sorted; done: array is fully sorted",
     ],
 };
 

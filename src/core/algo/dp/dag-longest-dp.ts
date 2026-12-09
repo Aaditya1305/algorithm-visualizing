@@ -94,7 +94,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         description: message,
-        codeLineNumber: 2,
+        codeLineNumber: 1,
         layout: "graph",
         meta: { step },
     });
@@ -205,7 +205,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             targetDist === -Infinity
                 ? `${target} unreachable from ${start}.`
                 : `Longest path ${start} → ${target}: ${path.join(" → ")} (cost ${targetDist}).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "graph",
         meta: { distance: targetDist },
     };
@@ -264,12 +264,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up graph, indegrees, and dist[v] <- negative infinity",
-        "base dist[start] <- 0 before topological processing",
-        "dist[v] <- max over in-edges u->v of dist[u] + w(u, v)",
+        "base dist[start] <- 0 before topological processing; dist[v] <- max over in-edges u->v of dist[u] + w(u, v)",
         "process vertices in topological order from sources onward",
         "finalize each reachable vertex then relax outgoing edges",
-        "track parent pointers on each strict improvement",
-        "answer <- dist[target] with path reconstructed via parents",
+        "track parent pointers on each strict improvement; answer <- dist[target] with path reconstructed via parents",
     ],
 };
 

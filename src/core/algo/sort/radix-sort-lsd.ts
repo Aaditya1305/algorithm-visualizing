@@ -115,6 +115,16 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
 
     // One stable counting-sort pass per digit position, LSD → MSD.
     for (let place = 0; place < maxDigits; place += 1) {
+        yield {
+            stepNumber: step,
+            entities: makeBars(arr),
+            edges: [],
+            description: `Pass ${place + 1}: distribute by the ${String(10 ** place)}s digit.`,
+            codeLineNumber: 1,
+            layout: "array",
+            meta: { digitPlace: place },
+        };
+        step += 1;
         // Buckets 0–9 hold elements by their current digit.
         const buckets: number[][] = Array.from({ length: 10 }, () => []);
 

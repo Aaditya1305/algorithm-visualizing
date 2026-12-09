@@ -101,7 +101,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(show(), states),
             edges: [],
             description: `Day ${d} (price ${p}): hold = ${hold}, cash = ${cash}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n: prices.length },
         };
@@ -112,7 +112,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(show(), new Map([["0,1", "sorted"]])),
         edges: [],
         description: `Traceback: max profit with cooldown = ${cash}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: cash },
     };
@@ -149,12 +149,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up hold <- -inf and cash <- 0 before day one",
-        "hold is best owning stock, cash is best flat after cooldown",
-        "hold <- max(hold, prevCash - price); cash <- max(cash, hold + price)",
+        "hold is best owning stock, cash is best flat after cooldown; hold <- max(hold, prevCash - price); cash <- max(cash, hold + price)",
         "scan days keeping previous cash for the cooldown delay",
         "buys use cash from two days back honoring the rest day",
-        "sells convert held value into realized cash balance",
-        "answer <- cash as max profit honoring the cooldown rule",
+        "sells convert held value into realized cash balance; answer <- cash as max profit honoring the cooldown rule",
     ],
 };
 

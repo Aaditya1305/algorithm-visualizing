@@ -27,8 +27,9 @@ export default defineConfig({
         environment: "node",
         include: ["src/**/*.test.ts"],
         // Heavy algorithm tests (large streams, long simulations) can exceed
-        // the 5s default when thousands of files run in parallel on CI.
-        testTimeout: 30000,
+        // the 5s default when thousands of files run in parallel on CI, and
+        // coverage instrumentation roughly triples their time.
+        testTimeout: 120000,
         coverage: {
             provider: "v8",
             reporter: ["text-summary", "json-summary", "lcov"],
@@ -36,6 +37,7 @@ export default defineConfig({
             exclude: [
                 "src/**/*.test.ts",
                 "src/core/manifest.ts",
+                "src/core/catalog/**",
                 "src/core/algo/**",
                 "src/types/**",
             ],

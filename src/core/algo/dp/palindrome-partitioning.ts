@@ -113,7 +113,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeChars(s, -1, -1, committed),
                 edges: [],
                 description: `Partition ${partitions.length}: ${pieces.join(" | ")}.`,
-                codeLineNumber: 4,
+                codeLineNumber: 2,
                 layout: "text",
                 meta: { length: n, found: partitions.length },
             };
@@ -131,7 +131,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeChars(s, start, end, committed),
                 edges: [],
                 description: `Substring "${piece}" at [${start}, ${end}] is a palindrome; try it as the next piece.`,
-                codeLineNumber: 2,
+                codeLineNumber: 1,
                 layout: "text",
                 meta: { length: n, found: partitions.length, start, end },
             };
@@ -147,7 +147,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeChars(s, -1, -1, n),
         edges: [],
         description: `Found ${partitions.length} palindrome partition(s) of "${s}".`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "text",
         meta: { length: n, count: partitions.length, partitions: [...partitions] },
     };
@@ -187,10 +187,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "build isPal[i][j] by increasing substring length",
-        "isPal[i][j] <- s[i] = s[j] and isPal[i+1][j-1]",
-        "define search(start, pieces)",
-        "for each end from start to n-1 with isPal[start][end]",
-        "recurse on end+1 with the palindrome piece appended",
+        "isPal[i][j] <- s[i] = s[j] and isPal[i+1][j-1]; define search(start, pieces)",
+        "for each end from start to n-1 with isPal[start][end]; recurse on end+1 with the palindrome piece appended",
         "when start = n record the joined pieces as a partition",
         "return the complete list of recorded partitions",
     ],

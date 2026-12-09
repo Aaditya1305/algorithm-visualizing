@@ -107,7 +107,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Row ${i} filled; dp[${i}][${cols - 1}] = ${dp[i]?.[cols - 1]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { m, cols },
         };
@@ -119,7 +119,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`${m - 1},${cols - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: ${answer} obstacle-avoiding paths to the goal.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -162,12 +162,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp with dp[0][0] <- 1 unless blocked",
-        "dp[i][j] holds obstacle-avoiding paths to cell (i, j)",
-        "dp[i][j] <- 0 if blocked else dp[i-1][j] + dp[i][j-1]",
+        "dp[i][j] holds obstacle-avoiding paths to cell (i, j); dp[i][j] <- 0 if blocked else dp[i-1][j] + dp[i][j-1]",
         "fill rows top to bottom and columns left to right",
         "blocked cells contribute zero and stop propagation",
-        "each free cell sums paths from top and left neighbors",
-        "answer <- dp[m-1][cols-1] with a sample path backtraced",
+        "each free cell sums paths from top and left neighbors; answer <- dp[m-1][cols-1] with a sample path backtraced",
     ],
 };
 

@@ -126,7 +126,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, cmpStates),
                     edges: [],
                     description: `Gap ${gap}: comparing ${key} with ${left}.`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 2,
                     layout: "array",
                     meta: { comparisons, shifts, gap },
                 };
@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, shiftStates),
                     edges: [],
                     description: `Gap ${gap}: shifting ${left} right by ${gap}.`,
-                    codeLineNumber: 4,
+                    codeLineNumber: 3,
                     layout: "array",
                     meta: { comparisons, shifts, gap },
                 };
@@ -170,7 +170,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${shifts} shifts.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, shifts },
     };
@@ -209,8 +209,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with gap ← floor(n/2)",
         "begin a pass with the current gap",
-        "pick key at i and compare across the gap",
-        "if left > key: shift it right by gap",
+        "pick key at i and compare across the gap; if left > key: shift it right by gap",
         "insert key, shrink gap, repeat until gap is 0",
         "done: array is fully sorted",
     ],

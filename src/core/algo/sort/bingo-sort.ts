@@ -98,7 +98,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeBars(arr, allSorted),
                 edges: [],
                 description: `Every remaining bar equals ${minimum}, so the last group is placed.`,
-                codeLineNumber: 4,
+                codeLineNumber: 3,
                 layout: "array",
                 meta: { comparisons, placements, minimum },
             };
@@ -122,7 +122,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeBars(arr, states),
                     edges: [],
                     description: `Placed copy ${placements + 1} of value ${minimum} at index ${placed}.`,
-                    codeLineNumber: 3,
+                    codeLineNumber: 2,
                     layout: "array",
                     meta: { comparisons, placements, minimum, placed },
                 };
@@ -138,7 +138,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, settledPrefix(n)),
         edges: [],
         description: `Array sorted with ${comparisons} comparisons and ${placements} moves.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, placements, size: n },
     };
@@ -177,11 +177,15 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
+
         "set placed to zero and read the array length",
-        "find the smallest value in the unsorted suffix",
-        "find the next distinct value larger than it",
+
+        "find the smallest value in the unsorted suffix; find the next distinct value larger than it",
+
         "sweep the suffix and move each copy of the smallest into place",
+
         "if no larger value exists, the final group is already in place",
+
         "done: the whole array is sorted",
     ],
 };

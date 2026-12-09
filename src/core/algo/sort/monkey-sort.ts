@@ -132,6 +132,17 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
 
     // Keep shuffling until sorted (or until the safety limit is reached).
     while (!isSorted() && shuffles < MAX_SHUFFLES) {
+        yield {
+            stepNumber: step,
+            entities: makeBars(arr),
+            edges: [],
+            description: `Scan #${shuffles + 1}: looking for the first adjacent disorder.`,
+            codeLineNumber: 1,
+            layout: "array",
+            meta: { shuffles },
+        };
+        step += 1;
+
         // Show the failed check (the first disorder found).
         const checkStates = new Map<number, EntityState>();
         for (let i = 0; i < n - 1; i += 1) {

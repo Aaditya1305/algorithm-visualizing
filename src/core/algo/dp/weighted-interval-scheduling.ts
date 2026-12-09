@@ -121,7 +121,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...dp]], states),
             edges: [],
             description: `Job ${j} [${job.s},${job.e}] w=${job.w}: max(${take} take, ${skip} skip) = ${dp[j]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...dp]], new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: optimal weight = ${dp[n - 1]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: dp[n - 1] },
     };
@@ -175,12 +175,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up jobs sorted by end time with p(j) computed",
-        "p(j) holds last job compatible with job j",
-        "dp[j] <- max(dp[j-1], weight[j] + dp[p(j)])",
+        "p(j) holds last job compatible with job j; dp[j] <- max(dp[j-1], weight[j] + dp[p(j)])",
         "iterate jobs in end-time order from first to last",
         "each job picks skip versus take-with-compatible prefix",
-        "binary search finds p(j) over sorted end times",
-        "answer <- dp[n-1] with chosen jobs reconstructed",
+        "binary search finds p(j) over sorted end times; answer <- dp[n-1] with chosen jobs reconstructed",
     ],
 };
 

@@ -145,7 +145,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(T, new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: ${answer} parenthesizations evaluate true.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -183,11 +183,9 @@ const module: AlgorithmModule = {
     pseudocode: [
         "set up T[i][i] and F[i][i] from single symbol values",
         "tables hold true-ways and false-ways per interval",
-        "T[i][j] <- sum over splits and ops of true combinations",
-        "F[i][j] <- sum over splits and ops of false combinations",
+        "T[i][j] <- sum over splits and ops of true combinations; F[i][j] <- sum over splits and ops of false combinations",
         "fill intervals by increasing length from 2 to n",
-        "combine left and right counts per operator truth table",
-        "answer <- T[0][n-1] with parenthesization from split choices",
+        "combine left and right counts per operator truth table; answer <- T[0][n-1] with parenthesization from split choices",
     ],
 };
 

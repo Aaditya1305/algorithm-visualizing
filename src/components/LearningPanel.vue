@@ -8,9 +8,10 @@
  * metadata and pseudocode. No separate content files are required.
  */
 
-import { computed, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
-import { getAlgorithm } from "@/core";
+import { useCatalog } from "@/composables/useCatalog";
+import { recordQuizWin } from "@/composables/useDiscovery";
 import { useVisualizerStore } from "@/stores/visualizer";
 import {
     bookmarks,
@@ -24,12 +25,18 @@ import type { AlgorithmMeta } from "@/core/manifest";
 
 const store = useVisualizerStore();
 const { algorithm, algorithmId, loadedModule } = storeToRefs(store);
+const { algorithms, byId, ensureAll } = useCatalog();
+
+// Bookmarks and related entries may point at categories that are not open.
+onMounted(() => {
+    void ensureAll();
+});
 
 /** Bookmarked algorithms, in the order they were saved. */
 const saved = computed<AlgorithmMeta[]>(() =>
     bookmarks.value
-        .map((id) => getAlgorithm(id))
-        .filter((item): item is AlgorithmMeta => item !== null),
+        .map((id) => byId.value.get(id))
+        .filter((item): item is AlgorithmMeta => item !== undefined),
 );
 
 /** The five most-advanced algorithms in the learner's progress record. */
@@ -37,14 +44,16 @@ const recent = computed(() =>
     Object.entries(progress.value)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 5)
-        .map(([id, step]) => ({ meta: getAlgorithm(id), step }))
-        .filter((item): item is { meta: AlgorithmMeta; step: number } => item.meta !== null),
+        .map(([id, step]) => ({ meta: byId.value.get(id), step }))
+        .filter((item): item is { meta: AlgorithmMeta; step: number } => item.meta !== undefined),
 );
 
 /** Other algorithms in the same category as the current one. */
-const related = computed(() =>
-    algorithmId.value ? moreLikeThis(algorithmId.value) : [],
-);
+const related = computed(() => {
+    // Depend on the catalog so this recomputes as shards arrive.
+    void algorithms.value;
+    return algorithmId.value ? moreLikeThis(algorithmId.value) : [];
+});
 
 /** Questions derived from the current algorithm's metadata. */
 const questions = computed(() =>
@@ -70,8 +79,12 @@ watch(algorithmId, () => {
 
 /** Record an answer once; a quiz question cannot be retried in place. */
 function answer(questionIndex: number, choiceIndex: number): void {
-    if (answers.value[questionIndex] === undefined) {
-        answers.value[questionIndex] = choiceIndex;
+    if (answers.value[questionIndex] !== undefined) {
+        return;
+    }
+    answers.value[questionIndex] = choiceIndex;
+    if (questions.value[questionIndex]?.answer === choiceIndex) {
+        recordQuizWin();
     }
 }
 </script>

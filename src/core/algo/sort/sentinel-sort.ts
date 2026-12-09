@@ -102,7 +102,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(event.snapshot, states),
             edges: [],
             description: `Inserted key ${event.key} after ${event.shifts} shift(s); the sentinel stopped the scan at index 0.`,
-            codeLineNumber: 3,
+            codeLineNumber: 1,
             layout: "array",
             meta: { sentinel: event.sentinel, shifts, key: event.key, insertAt: event.insertAt },
         };
@@ -118,7 +118,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(result.sorted, sortedStates),
         edges: [],
         description: `Array sorted with ${shifts} shift(s), using one sentinel to remove the boundary test.`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "array",
         meta: { sentinel, shifts, sorted: [...result.sorted] },
     };
@@ -157,10 +157,8 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
-        "place a sentinel smaller than every value before the array",
-        "for each data value from left to right, save it as the key",
-        "scan left while the key is less than the current value",
-        "shift each larger value one place to the right",
+        "place a sentinel smaller than every value before the array; for each data value from left to right, save it as the key",
+        "scan left while the key is less than the current value; shift each larger value one place to the right",
         "the sentinel stops the scan, then insert the key",
         "repeat until every value has been inserted",
         "done: drop the sentinel; the data array is sorted",

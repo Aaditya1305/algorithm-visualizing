@@ -146,7 +146,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -180,12 +180,16 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
+
         "start with beads threaded as rows on poles",
+
         "drop one bead per unit of value down each pole",
+
         "let gravity settle beads, count beads per level",
+
         "read level counts bottom-up as sorted values",
-        "scan rows into final order",
-        "done: poles hold the sorted array",
+
+        "scan rows into final order; done: poles hold the sorted array",
     ],
 };
 export default module;

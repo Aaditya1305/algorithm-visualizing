@@ -142,7 +142,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -180,8 +180,7 @@ const module: AlgorithmModule = {
         "push the next element to the back of the deque",
         "choose front or back placement per element",
         "read the deque end-to-end toward sorted order",
-        "scan deque output into final order",
-        "done: deque holds a sorted permutation",
+        "scan deque output into final order; done: deque holds a sorted permutation",
     ],
 };
 export default module;

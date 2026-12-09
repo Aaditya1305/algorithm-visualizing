@@ -73,7 +73,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, 0),
             edges: [],
             description: `One post has exactly ${colors} color choices.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { posts, colors, answer, dp: [...dp] },
         };
@@ -85,7 +85,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, 1),
             edges: [],
             description: `Two posts are independent, giving ${colors} squared = ${dp[1]} colorings.`,
-            codeLineNumber: 3,
+            codeLineNumber: 2,
             layout: "array",
             meta: { posts, colors, answer, dp: [...dp] },
         };
@@ -97,7 +97,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(dp, i),
             edges: [],
             description: `Post ${i + 1}: (${colors} - 1) times (${dp[i - 1]} + ${dp[i - 2]}) = ${dp[i]} valid colorings.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { posts, colors, answer, dp: [...dp] },
         };
@@ -109,7 +109,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(dp, dp.length - 1, true),
         edges: [],
         description: `Final answer: ${answer} ways to paint ${posts} post(s) with ${colors} color(s).`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { posts, colors, answer, dp: [...dp] },
     };
@@ -149,12 +149,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "read the number of posts n and the number of colors k",
-        "if n is zero answer zero and stop",
-        "set dp[0] to k for a single post",
+        "if n is zero answer zero and stop; set dp[0] to k for a single post",
         "set dp[1] to k squared for two posts",
         "for post i from two to n-1 set dp[i] to (k-1) times (dp[i-1] plus dp[i-2])",
-        "the answer is dp[n-1]",
-        "report the full table and the final count",
+        "the answer is dp[n-1]; report the full table and the final count",
     ],
 };
 

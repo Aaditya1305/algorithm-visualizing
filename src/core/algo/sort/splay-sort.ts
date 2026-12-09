@@ -179,7 +179,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -217,8 +217,7 @@ const module: AlgorithmModule = {
         "insert the next value with splaying rotations",
         "splay each inserted node to the root",
         "walk the tree in order to emit sorted values",
-        "scan emitted values into final order",
-        "done: in-order walk is sorted",
+        "scan emitted values into final order; done: in-order walk is sorted",
     ],
 };
 export default module;

@@ -109,7 +109,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells([[...picked]], states),
             edges: [],
             description: `[${s},${e}]: ${picked[i] === 1 ? `take (count ${count})` : `skip (overlaps, last finish ${lastFinish})`}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -120,7 +120,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells([[...picked]]),
         edges: [],
         description: `Traceback: ${count} compatible activities selected.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: count },
     };
@@ -163,12 +163,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "sort activities by finish time, set lastFinish <- -1",
-        "selected <- empty set, count <- 0",
-        "for each activity i in finish order: check start[i] >= lastFinish",
+        "selected <- empty set, count <- 0; for each activity i in finish order: check start[i] >= lastFinish",
         "if compatible: take it, lastFinish <- finish[i], count += 1",
         "else skip it as overlapping the last selected activity",
-        "continue until all activities are classified take or skip",
-        "answer <- count with selected set reconstructed from takes",
+        "continue until all activities are classified take or skip; answer <- count with selected set reconstructed from takes",
     ],
 };
 

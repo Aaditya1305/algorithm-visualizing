@@ -173,7 +173,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeCells(dp, states),
                     edges: [],
                     description: `Group ${g}, element ${mid}: trying split k=${k} → ${total}.`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "grid",
                     meta: { rows: m + 1, cols: n },
                 };
@@ -186,7 +186,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, new Map([[`${g},${mid}`, "sorted"]])),
                 edges: [],
                 description: `dp[${g}][${mid}] = ${best} (best k=${bestK}).`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: { rows: m + 1, cols: n },
             };
@@ -205,7 +205,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Minimum total cost with ${groups} groups = ${dp[m]?.[n - 1]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: m + 1, cols: n, minCost: dp[m]?.[n - 1] },
     };
@@ -244,10 +244,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up cost table with dp[0][i] base partition costs",
-        "dp[g][i] holds min cost splitting prefix i into g groups",
-        "dp[g][i] <- min over k < i of dp[g-1][k] + C[k+1][i]",
-        "compute each layer g with divide-and-conquer over k range",
-        "opt[g][i] monotonicity bounds the k search per midpoint",
+        "dp[g][i] holds min cost splitting prefix i into g groups; dp[g][i] <- min over k < i of dp[g-1][k] + C[k+1][i]",
+        "compute each layer g with divide-and-conquer over k range; opt[g][i] monotonicity bounds the k search per midpoint",
         "recurse left and right halves with narrowed k windows",
         "answer <- dp[groups][n-1] with splits from opt choices",
     ],

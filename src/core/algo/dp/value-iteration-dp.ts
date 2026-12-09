@@ -144,7 +144,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(v, changed, bestActions),
             edges: [],
             description: `Iteration ${iteration}: largest value change ${delta.toExponential(2)}.`,
-            codeLineNumber: 4,
+            codeLineNumber: 2,
             layout: "array",
             meta: {
                 iteration,
@@ -162,7 +162,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(v, -1, bestActions),
         edges: [],
         description: `Done: value iteration settled with state values ${v.map((x) => x.toFixed(2)).join(", ")}.`,
-        codeLineNumber: 7,
+        codeLineNumber: 4,
         layout: "array",
         meta: { iteration: step - 2, delta: 0, values: [...v], actions: [...bestActions] },
     };
@@ -214,14 +214,11 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
-        "initialize every state value to zero",
-        "repeat for a bounded number of sweeps",
+        "initialize every state value to zero; repeat for a bounded number of sweeps",
         "for each state try every available action",
-        "compute expected reward plus discounted successor value",
-        "set the new value to the largest action value",
+        "compute expected reward plus discounted successor value; set the new value to the largest action value",
         "track the largest change across all states",
-        "stop early when the largest change is below tolerance",
-        "done: report the converged values and greedy actions",
+        "stop early when the largest change is below tolerance; done: report the converged values and greedy actions",
     ],
 };
 

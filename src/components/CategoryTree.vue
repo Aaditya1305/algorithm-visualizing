@@ -2,18 +2,15 @@
 /**
  * CategoryTree.vue – The collapsible list of algorithms, grouped by category.
  *
- * The sidebar's main content. It receives the full module list (optionally
- * filtered by the search query) and renders one expandable section per
- * category. Clicking a leaf loads that algorithm into the store.
- *
- * The component is written to be recursive in spirit: the category header is a
- * plain button and the leaves are flat list items, but the structure is kept
- * trivial here because there are exactly two levels (category → algorithm).
+ * The sidebar's main content. Category headers come from the always-resident
+ * category index, while a category's algorithm list is fetched only when it is
+ * expanded (or when a search needs the whole catalog). Clicking a leaf loads
+ * that algorithm into the store.
  */
 
-import { computed, ref } from "vue";
-import { getAllAlgorithms } from "@/core";
-import type { AlgorithmMeta } from "@/core/manifest";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { prefetchAlgorithm } from "@/core";
+import { useCatalog } from "@/composables/useCatalog";
 import { useVisualizerStore } from "@/stores/visualizer";
 import { CATEGORY_LABELS } from "@/composables/categories";
 import type { AlgorithmCategory } from "@/types";
@@ -24,84 +21,158 @@ const props = defineProps<{
 }>();
 
 const store = useVisualizerStore();
-
-/**
- * Group all algorithms by category, preserving category order and hiding any
- * algorithm that does not match the current search query.
- */
-const groups = computed(() => {
-    const q = props.query.trim().toLowerCase();
-
-    // Filter the full list once; empty queries match everything.
-    const filtered = getAllAlgorithms().filter((m) => {
-        if (!q) {
-            return true;
-        }
-        return m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q);
-    });
-
-    // Bucket algorithms into their category, keeping first-seen order.
-    const buckets = new Map<AlgorithmCategory, AlgorithmMeta[]>();
-    for (const module of filtered) {
-        const list = buckets.get(module.category) ?? [];
-        list.push(module);
-        buckets.set(module.category, list);
-    }
-
-    return [...buckets.entries()];
-});
-
-/** True while a search query is narrowing the tree. */
-const isSearching = computed(() => props.query.trim().length > 0);
+const { categories, algorithms, loadedCategories, ensureAll, openCategory } = useCatalog();
 
 /** Set of categories currently expanded; defaults to the first category. */
 const openCategories = ref<Set<AlgorithmCategory>>(new Set<AlgorithmCategory>(["sorting"]));
 
+/** Categories whose shard is being fetched right now. */
+const loading = ref<Set<AlgorithmCategory>>(new Set<AlgorithmCategory>());
+
+/** True while a search query is narrowing the tree. */
+const isSearching = computed(() => props.query.trim().length > 0);
+
+/** Loaded algorithms matching the current query, bucketed by category. */
+const matches = computed(() => {
+    const q = props.query.trim().toLowerCase();
+    const buckets = new Map<AlgorithmCategory, typeof algorithms.value>();
+    for (const meta of algorithms.value) {
+        if (q && !meta.name.toLowerCase().includes(q) && !meta.id.toLowerCase().includes(q)) {
+            continue;
+        }
+        const list = buckets.get(meta.category) ?? [];
+        list.push(meta);
+        buckets.set(meta.category, list);
+    }
+    return buckets;
+});
+
 /**
  * Categories whose leaves are visible. During a search every category with a
  * match is expanded so results are clickable immediately; the manual
- * `openCategories` state is never overwritten and is restored when search clears.
+ * `openCategories` state is restored when the search clears.
  */
 const visibleCategories = computed<Set<AlgorithmCategory>>(() =>
     isSearching.value
-        ? new Set(groups.value.map(([category]) => category))
+        ? new Set(matches.value.keys())
         : openCategories.value,
 );
 
-/** Toggle whether a category section is expanded. */
+/** @returns The rows to render for a category (empty until its shard lands). */
+function rows(category: AlgorithmCategory) {
+    return matches.value.get(category) ?? [];
+}
+
+/** @returns The count shown next to a category header. */
+function count(category: AlgorithmCategory): number {
+    const shard = categories.find((item) => item.id === category);
+    if (isSearching.value || loadedCategories.value.includes(category)) {
+        return rows(category).length;
+    }
+    return shard?.count ?? 0;
+}
+
+/** Fetch a category's shard the first time it is expanded. */
+async function ensureCategory(category: AlgorithmCategory): Promise<void> {
+    if (loadedCategories.value.includes(category)) {
+        return;
+    }
+    const next = new Set(loading.value);
+    next.add(category);
+    loading.value = next;
+    try {
+        await openCategory(category);
+    } finally {
+        const done = new Set(loading.value);
+        done.delete(category);
+        loading.value = done;
+    }
+}
+
+/** Toggle whether a category section is expanded, loading it on demand. */
 function toggleCategory(category: AlgorithmCategory): void {
     const next = new Set(openCategories.value);
     if (next.has(category)) {
         next.delete(category);
     } else {
         next.add(category);
+        void ensureCategory(category);
     }
     openCategories.value = next;
 }
 
+// Searching spans the whole catalog, so make sure every shard is present.
+watch(isSearching, (searching) => {
+    if (searching) {
+        void ensureAll();
+    }
+});
+
+onMounted(() => {
+    for (const category of openCategories.value) {
+        void ensureCategory(category);
+    }
+});
+
+/** Pending hover prefetch, cancelled when the pointer leaves quickly. */
+let prefetchTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Warm an algorithm's code chunk after a short hover or on keyboard focus. */
+function schedulePrefetch(id: string): void {
+    if (prefetchTimer) {
+        clearTimeout(prefetchTimer);
+    }
+    prefetchTimer = setTimeout(() => {
+        prefetchTimer = null;
+        prefetchAlgorithm(id);
+    }, 120);
+}
+
+/** Cancel a hover prefetch that never fired. */
+function cancelPrefetch(): void {
+    if (prefetchTimer) {
+        clearTimeout(prefetchTimer);
+        prefetchTimer = null;
+    }
+}
+
+onBeforeUnmount(cancelPrefetch);
 </script>
 
 <template>
     <ul class="category-list">
-        <li v-for="[category, modules] in groups" :key="category" class="category">
+        <li
+            v-for="shard in categories"
+            v-show="!isSearching || rows(shard.id).length > 0"
+            :key="shard.id"
+            class="category"
+        >
             <button
                 type="button"
                 class="category-header"
-                :aria-expanded="visibleCategories.has(category)"
-                @click="toggleCategory(category)"
+                :aria-expanded="visibleCategories.has(shard.id)"
+                :aria-busy="loading.has(shard.id)"
+                @click="toggleCategory(shard.id)"
             >
-                <span class="chevron">{{ visibleCategories.has(category) ? "▾" : "▸" }}</span>
-                <span class="category-name">{{ CATEGORY_LABELS[category] ?? category }}</span>
-                <span class="category-count">{{ modules.length }}</span>
+                <span class="chevron">{{ visibleCategories.has(shard.id) ? "▾" : "▸" }}</span>
+                <span class="category-name">{{ CATEGORY_LABELS[shard.id] ?? shard.id }}</span>
+                <span class="category-count">{{ count(shard.id) }}</span>
             </button>
 
-            <ul v-if="visibleCategories.has(category)" class="leaf-list">
-                <li v-for="module in modules" :key="module.id">
+            <ul v-if="visibleCategories.has(shard.id)" class="leaf-list">
+                <li v-if="rows(shard.id).length === 0" class="leaf-status">
+                    {{ loading.has(shard.id) ? "Loading…" : isSearching ? "No matches" : "No algorithms" }}
+                </li>
+                <li v-for="module in rows(shard.id)" :key="module.id">
                     <button
                         type="button"
                         class="leaf"
                         :class="{ selected: store.algorithmId === module.id }"
                         @click="store.loadAlgorithm(module.id)"
+                        @mouseenter="schedulePrefetch(module.id)"
+                        @mouseleave="cancelPrefetch"
+                        @focus="schedulePrefetch(module.id)"
+                        @blur="cancelPrefetch"
                     >
                         {{ module.name }}
                     </button>
@@ -159,6 +230,20 @@ function toggleCategory(category: AlgorithmCategory): void {
     list-style: none;
     margin: 0 0 var(--spacing-1) 0;
     padding: 0 0 0 var(--spacing-4);
+}
+
+/* Large categories can put hundreds of rows in the DOM. content-visibility
+   lets the browser skip layout and paint for off-screen rows while keeping
+   them in the accessibility tree and in find-in-page. */
+.leaf-list li {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 30px;
+}
+
+.leaf-status {
+    padding: var(--spacing-1) var(--spacing-2);
+    color: var(--color-text-secondary);
+    font-size: 12px;
 }
 
 .leaf {

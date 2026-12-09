@@ -8,18 +8,22 @@ test("loads the gallery and opens an algorithm", async ({ page }) => {
 });
 
 test("marks the canvas busy while loading an algorithm chunk", async ({ page }) => {
-    await page.goto("/");
+    // Delay the category shard a deep link needs. Unlike a specific module
+    // chunk, it is guaranteed to be requested on a fresh page, so the busy
+    // state is observable regardless of timing.
     let resume = () => {};
-    const delayed = new Promise<void>((resolve) => { resume = resolve; });
-    await page.route("**/bubble-sort-*.js", async (route) => {
+    const delayed = new Promise<void>((resolve) => {
+        resume = resolve;
+    });
+    await page.route(/sorting-.*\.js$/, async (route) => {
         await delayed;
         await route.continue();
     });
+    await page.goto("/?algo=bubble-sort");
+
     const canvas = page.locator(".visual-container");
     const status = page.locator(".loading-status");
     try {
-        await expect(canvas).toHaveAttribute("aria-busy", "false");
-        await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
         await expect(canvas).toHaveAttribute("aria-busy", "true");
         await expect(status).toHaveText("Loading algorithm…");
     } finally {
@@ -34,7 +38,8 @@ test("marks the canvas busy while loading an algorithm chunk", async ({ page }) 
 test("steps forward and backward with the keyboard", async ({ page }) => {
     await page.goto("/?algo=bubble-sort");
     const counter = page.locator(".step-counter");
-    await expect(counter).toContainText("/");
+    // The catalog is sharded, so wait for the module before stepping.
+    await expect(counter).not.toHaveText("0 / 0");
     const first = await counter.textContent();
     await page.keyboard.press("ArrowRight");
     await expect(counter).not.toHaveText(first ?? "");
@@ -66,19 +71,39 @@ test("offers an X share link for the active algorithm step", async ({ page }) =>
 test("jumps to an algorithm from the command palette", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Control+k");
-    const input = page.getByRole("combobox");
+    const input = page.locator(".palette-input");
     await expect(input).toBeFocused();
     await input.fill("dijkstra");
     await page.getByRole("option", { name: /Dijkstra \(Heap\)/ }).click();
     await expect(page.locator(".info-table")).toContainText("Dijkstra (Heap)");
 });
 
+test("print media hides the app chrome", async ({ page }) => {
+    await page.goto("/?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(".app-header")).toBeHidden();
+    await expect(page.locator(".sidebar-wrap")).toBeHidden();
+    await expect(page.locator(".visual-canvas")).toBeVisible();
+});
+
+test("the mobile drawer opens, selects, and closes", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open algorithm list" }).click();
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    await expect(page.locator(".sidebar-wrap")).not.toHaveClass(/open/);
+});
+
 test("moves through the command palette in ten-result jumps and keeps the active row visible", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Control+k");
-    const input = page.getByRole("combobox");
-    const active = page.getByRole("option", { selected: true });
+    const input = page.locator(".palette-input");
+    const active = page.locator(".palette-item.active");
     await expect(input).toBeFocused();
+    // The catalog streams in; wait for the full result page before jumping.
+    await expect(page.locator('[data-index="49"]')).toBeAttached();
     await input.press("PageDown");
     await expect(active).toHaveAttribute("data-index", "10");
     await input.press("End");
@@ -126,20 +151,29 @@ for (const id of ["bubble-sort", "bfs", "dsu", "knapsack-01"]) {
     test(`paints the canvas for ${id}`, async ({ page }) => {
         await page.goto(`/?algo=${id}`);
         await expect(page.locator(".visual-canvas")).toBeVisible();
-        const colors = await page.evaluate(() => {
-            const canvas = document.querySelector<HTMLCanvasElement>(".visual-canvas");
-            const ctx = canvas?.getContext("2d");
-            if (!canvas || !ctx) {
-                return 0;
-            }
-            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-            const seen = new Set<string>();
-            for (let i = 0; i < data.length; i += 4 * 13) {
-                seen.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
-            }
-            return seen.size;
-        });
-        expect(colors).toBeGreaterThan(1);
+        // Wait for the sharded catalog and module to load before sampling.
+        await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+        // The counter updates before the next animation frame paints, so poll
+        // the pixels instead of sampling once (slow CI runners need the retry).
+        await expect
+            .poll(
+                async () =>
+                    page.evaluate(() => {
+                        const canvas = document.querySelector<HTMLCanvasElement>(".visual-canvas");
+                        const ctx = canvas?.getContext("2d");
+                        if (!canvas || !ctx) {
+                            return 0;
+                        }
+                        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                        const seen = new Set<string>();
+                        for (let i = 0; i < data.length; i += 4 * 13) {
+                            seen.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+                        }
+                        return seen.size;
+                    }),
+                { timeout: 15_000 },
+            )
+            .toBeGreaterThan(1);
     });
 }
 

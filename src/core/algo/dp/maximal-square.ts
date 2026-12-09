@@ -113,7 +113,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Row ${i} done; best side ${side}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { m, cols },
         };
@@ -124,7 +124,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Traceback: max side ${side}, area ${side * side}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer: side * side },
     };
@@ -167,12 +167,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp table with zeros for side lengths",
-        "dp[i][j] holds largest square side ending at (i, j)",
-        "dp[i][j] <- 0 on zero else 1 + min(top, left, diagonal)",
+        "dp[i][j] holds largest square side ending at (i, j); dp[i][j] <- 0 on zero else 1 + min(top, left, diagonal)",
         "fill rows top to bottom and columns left to right",
         "each one-cell extends the smallest neighboring square",
-        "track best side seen across the whole matrix",
-        "answer <- best side with area side*side and bounds located",
+        "track best side seen across the whole matrix; answer <- best side with area side*side and bounds located",
     ],
 };
 

@@ -94,7 +94,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         description: message,
-        codeLineNumber: 2,
+        codeLineNumber: 1,
         layout: "tree",
         meta: { step },
     });
@@ -166,7 +166,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         description: "Rerooting complete – each node shows the sum of distances to all others.",
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "tree",
         meta: { answers: [...answer.values()] },
     };
@@ -208,12 +208,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up down[v] <- subtree distance sums via post-order",
-        "down[v] holds distances to nodes inside its subtree",
-        "up[child] <- full answer of parent adjusted across edge",
+        "down[v] holds distances to nodes inside its subtree; up[child] <- full answer of parent adjusted across edge",
         "first pass gathers subtree sizes and down sums",
         "second pass pushes parent contributions to children",
-        "each reroot shifts sums by subtree versus rest counts",
-        "answer <- per-node totals with every root value reported",
+        "each reroot shifts sums by subtree versus rest counts; answer <- per-node totals with every root value reported",
     ],
 };
 

@@ -115,7 +115,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(e, n, i, j, done),
                 edges: [],
                 description: `Interval keys ${i} to ${j}: minimum cost ${best.toFixed(3)} with root ${bestRoot}.`,
-                codeLineNumber: 4,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: { n, rows: n, cols: n, bestCost: Number(best.toFixed(6)), root: bestRoot, i, j },
             };
@@ -130,7 +130,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(e, n, -1, -1, done),
         edges: [],
         description: `Done: optimal expected search cost ${finalCost.toFixed(3)} with key ${finalRoot} at the root.`,
-        codeLineNumber: 7,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { n, rows: n, cols: n, bestCost: Number(finalCost.toFixed(6)), root: finalRoot },
     };
@@ -169,14 +169,11 @@ const module: AlgorithmModule = {
     visualType: "grid",
     run,
     pseudocode: [
-        "set e[i][i-1] to the failure probability q[i]",
-        "for every interval length from one to n",
+        "set e[i][i-1] to the failure probability q[i]; for every interval length from one to n",
         "for every start index i define the end j",
-        "compute w[i][j] as the probability mass in the interval",
-        "try each key k from i to j as the root",
+        "compute w[i][j] as the probability mass in the interval; try each key k from i to j as the root",
         "candidate cost is e[i][k-1] plus e[k+1][j] plus w[i][j]",
-        "keep the smallest candidate and remember its root",
-        "done: report e[0][n-1] as the minimum expected cost",
+        "keep the smallest candidate and remember its root; done: report e[0][n-1] as the minimum expected cost",
     ],
 };
 

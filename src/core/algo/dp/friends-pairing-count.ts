@@ -83,7 +83,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(f, states),
             edges: [],
             description: `f[${i}] = ${how}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "array",
             meta: { n },
         };
@@ -95,7 +95,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(f, done),
         edges: [],
         description: `Traceback: ${f[n]} ways to pair ${n} friends.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "array",
         meta: { answer: f[n] },
     };
@@ -132,12 +132,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up f[0] <- 1 and f[1] <- 1 as pairing bases",
-        "f[i] holds ways for i friends to stay single or pair",
-        "f[i] <- f[i-1] + (i-1) * f[i-2]",
+        "f[i] holds ways for i friends to stay single or pair; f[i] <- f[i-1] + (i-1) * f[i-2]",
         "iterate i from 2 up to n using two prior counts",
         "either friend i stays single or picks one of i-1 partners",
-        "multiply pair subcase by the partner choices available",
-        "answer <- f[n] as total single-or-pair arrangements",
+        "multiply pair subcase by the partner choices available; answer <- f[n] as total single-or-pair arrangements",
     ],
 };
 

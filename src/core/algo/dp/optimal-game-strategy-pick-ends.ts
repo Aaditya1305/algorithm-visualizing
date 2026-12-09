@@ -100,7 +100,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(dp, states),
             edges: [],
             description: `Length-${len} spans done; dp[0][${len - 1}] = ${dp[0]?.[len - 1]}.`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { n },
         };
@@ -112,7 +112,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp, new Map([[`0,${n - 1}`, "sorted"]])),
         edges: [],
         description: `Traceback: first player secures ${answer}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { answer },
     };
@@ -149,12 +149,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i][i] <- coins[i] for single-coin intervals",
-        "dp[l][r] holds max current player can secure from l..r",
-        "dp[l][r] <- max(take left + min of replies, take right + min)",
+        "dp[l][r] holds max current player can secure from l..r; dp[l][r] <- max(take left + min of replies, take right + min)",
         "fill intervals by increasing length from 1 to n",
         "each pick leaves opponent the worse of two replies",
-        "min models optimal opponent minimizing our remainder",
-        "answer <- dp[0][n-1] with pick sequence reconstructed",
+        "min models optimal opponent minimizing our remainder; answer <- dp[0][n-1] with pick sequence reconstructed",
     ],
 };
 

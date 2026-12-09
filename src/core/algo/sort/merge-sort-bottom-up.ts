@@ -150,6 +150,16 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
 
     // Outer loop: the run width doubles each round (1, 2, 4, 8, …).
     for (let width = 1; width < n; width *= 2) {
+        yield {
+            stepNumber: step,
+            entities: makeBars(arr),
+            edges: [],
+            description: `Round width ${width}: merge adjacent runs of length ${width}.`,
+            codeLineNumber: 1,
+            layout: "array",
+            meta: { merges },
+        };
+        step += 1;
         // Inner loop: walk the array in width-sized steps, merging each pair.
         for (let lo = 0; lo < n; lo += width * 2) {
             const mid = Math.min(lo + width - 1, n - 1);

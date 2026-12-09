@@ -149,7 +149,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -187,8 +187,7 @@ const module: AlgorithmModule = {
         "drop each value into its matching hole",
         "read holes back in order from low to high",
         "collect repeated values from each occupied hole",
-        "scan holes into final order",
-        "done: values are collected in sorted order",
+        "scan holes into final order; done: values are collected in sorted order",
     ],
 };
 export default module;

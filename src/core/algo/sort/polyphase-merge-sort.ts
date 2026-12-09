@@ -150,7 +150,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -188,8 +188,7 @@ const module: AlgorithmModule = {
         "distribute runs across tapes in Fibonacci counts",
         "merge from full tapes onto the empty tape",
         "repeat until a single run remains",
-        "scan tapes into final order",
-        "done: one sorted run remains",
+        "scan tapes into final order; done: one sorted run remains",
     ],
 };
 export default module;

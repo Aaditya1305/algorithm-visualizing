@@ -165,7 +165,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     entities: makeCells(dp, states),
                     edges: [],
                     description: `Interval [${i}, ${j}] split at k=${k} → ${total}.`,
-                    codeLineNumber: 2,
+                    codeLineNumber: 1,
                     layout: "grid",
                     meta: { rows: n, cols: n },
                 };
@@ -180,7 +180,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                 entities: makeCells(dp, new Map([[`${i},${j}`, "sorted"]])),
                 edges: [],
                 description: `dp[${i}][${j}] = ${best} (best split k=${bestK}).`,
-                codeLineNumber: 3,
+                codeLineNumber: 2,
                 layout: "grid",
                 meta: { rows: n, cols: n },
             };
@@ -193,7 +193,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeCells(dp),
         edges: [],
         description: `Optimal BST cost = ${dp[0]?.[n - 1]}.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { rows: n, cols: n, minCost: dp[0]?.[n - 1] },
     };
@@ -232,10 +232,8 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up dp[i][i] <- freq[i] with opt[i][i] <- i",
-        "dp[i][j] holds min weighted search cost over keys i..j",
-        "dp[i][j] <- min over k of dp[i][k-1] + dp[k+1][j] + sum(i, j)",
-        "expand intervals with k searched only in opt range",
-        "opt[i][j-1] <= opt[i][j] <= opt[i+1][j] narrows splits",
+        "dp[i][j] holds min weighted search cost over keys i..j; dp[i][j] <- min over k of dp[i][k-1] + dp[k+1][j] + sum(i, j)",
+        "expand intervals with k searched only in opt range; opt[i][j-1] <= opt[i][j] <= opt[i+1][j] narrows splits",
         "quadrangle inequality keeps the search window monotone",
         "answer <- dp[0][n-1] with BST shape from opt choices",
     ],

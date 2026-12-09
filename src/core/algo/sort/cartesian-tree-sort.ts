@@ -146,7 +146,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(values, 0, root),
         edges: [],
         description: `Cartesian tree built; the root holds the minimum ${values[root] as number}.`,
-        codeLineNumber: 2,
+        codeLineNumber: 1,
         layout: "array",
         meta: { count: 0, rootValue: values[root] as number, sorted: [] },
     };
@@ -171,7 +171,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(display, sorted.length, root),
             edges: [],
             description: `Extracted ${minValue}; ${sorted.length} of ${n} values are now in place.`,
-            codeLineNumber: 5,
+            codeLineNumber: 3,
             layout: "array",
             meta: { count: sorted.length, sorted: [...sorted] },
         };
@@ -183,7 +183,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(display, n, -1),
         edges: [],
         description: `Done: ${n} values sorted from smallest to largest.`,
-        codeLineNumber: 7,
+        codeLineNumber: 4,
         layout: "array",
         meta: { count: n, sorted: [...sorted] },
     };
@@ -223,13 +223,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "build a min Cartesian tree over the input values",
-        "use a monotonic stack so each parent is no larger than its children",
-        "the tree root is the smallest remaining value",
+        "use a monotonic stack so each parent is no larger than its children; the tree root is the smallest remaining value",
         "while the tree is not empty",
-        "output the root value and note its original position",
-        "merge the root's left and right subtrees by priority",
-        "reattach the merged root as the new tree root",
-        "done: the output sequence is sorted ascending",
+        "output the root value and note its original position; merge the root's left and right subtrees by priority",
+        "reattach the merged root as the new tree root; done: the output sequence is sorted ascending",
     ],
 };
 

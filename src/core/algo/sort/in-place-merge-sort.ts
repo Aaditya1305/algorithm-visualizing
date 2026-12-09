@@ -159,7 +159,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(event.snapshot, states),
             edges: [],
             description: `Rotation ${rotations}: swapped the middle blocks [${event.lo},${event.mid}) and [${event.mid},${event.hi}).`,
-            codeLineNumber: 3,
+            codeLineNumber: 1,
             layout: "array",
             meta: { rotations, lo: event.lo, mid: event.mid, hi: event.hi },
         };
@@ -175,7 +175,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, sortedStates),
         edges: [],
         description: `Sorted ${original.length} values in place using ${rotations} rotation(s).`,
-        codeLineNumber: 5,
+        codeLineNumber: 3,
         layout: "array",
         meta: { rotations, sorted: [...arr] },
     };
@@ -214,10 +214,8 @@ const module: AlgorithmModule = {
     visualType: "array",
     run,
     pseudocode: [
-        "recursively sort the left and right halves of each range",
-        "if the midpoint values are already ordered, the range is sorted",
-        "binary search the left half for the first value above the right minimum",
-        "binary search the right half for the last value below the left maximum",
+        "recursively sort the left and right halves of each range; if the midpoint values are already ordered, the range is sorted",
+        "binary search the left half for the first value above the right minimum; binary search the right half for the last value below the left maximum",
         "rotate the two misplaced middle blocks past each other",
         "repeat on the narrowed middle until no rotation is needed",
         "done: the whole array is sorted using only rotations",

@@ -199,6 +199,23 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             hi += 1;
         }
 
+        {
+            const runStates = new Map<number, EntityState>();
+            for (let k = lo; k < hi; k += 1) {
+                runStates.set(k, "comparing");
+            }
+            yield {
+                stepNumber: step,
+                entities: makeBars(arr, runStates),
+                edges: [],
+                description: `Natural run [${lo}..${hi - 1}] detected.`,
+                codeLineNumber: 1,
+                layout: "array",
+                meta: { run: [lo, hi] },
+            };
+            step += 1;
+        }
+
         // A run that is too short gets padded with an insertion sort.
         if (hi - lo < MIN_RUN) {
             const newHi = Math.min(n, lo + MIN_RUN);

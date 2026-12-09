@@ -143,7 +143,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeCells(arr, new Set(result.starts)),
             edges: [],
             description: `λ = ${mid}: used ${result.groups} group(s).`,
-            codeLineNumber: 2,
+            codeLineNumber: 1,
             layout: "grid",
             meta: { lambda: mid, groups: result.groups },
         };
@@ -168,7 +168,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             foundGroups === K
                 ? `Converged: ${K} groups with boundaries at [${bestStarts.join(", ")}].`
                 : `Closest λ found ${foundGroups} group(s) – exact ${K} groups unreachable.`,
-        codeLineNumber: 6,
+        codeLineNumber: 4,
         layout: "grid",
         meta: { groups: foundGroups, targetGroups: K, boundaries: bestStarts },
     };
@@ -207,12 +207,10 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "set up array of length n and target group count K",
-        "define cost(l, r) plus penalty lambda per group",
-        "dp[i] <- min over k < i of dp[k] + cost(k, i-1) + lambda",
+        "define cost(l, r) plus penalty lambda per group; dp[i] <- min over k < i of dp[k] + cost(k, i-1) + lambda",
         "binary search lambda so unconstrained optimum uses K groups",
         "for each lambda record groups used and boundary positions",
-        "adjust lambda up or down based on groups versus K",
-        "answer <- boundaries at converged lambda giving K groups",
+        "adjust lambda up or down based on groups versus K; answer <- boundaries at converged lambda giving K groups",
     ],
 };
 

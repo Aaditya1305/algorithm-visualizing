@@ -64,7 +64,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, new Map([[0, "sorted"]])),
             edges: [],
             description: "Fewer than two elements are already sorted.",
-            codeLineNumber: 7,
+            codeLineNumber: 5,
             layout: "array",
             meta: { n, bit: 0, partitions: 0 },
         };
@@ -144,7 +144,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(arr, finalStates),
         edges: [],
         description: `Array sorted by radix exchange over ${bits} bits and ${partitions} partitions.`,
-        codeLineNumber: 7,
+        codeLineNumber: 5,
         layout: "array",
         meta: { n, bit: bits, partitions, sorted: true },
     };
@@ -185,12 +185,10 @@ const module: AlgorithmModule = {
     pseudocode: [
         "find the number of bits in the largest value",
         "partition the range on the highest remaining bit",
-        "sweep right while the value's bit is zero",
-        "sweep left while the value's bit is one",
+        "sweep right while the value's bit is zero; sweep left while the value's bit is one",
         "swap the two misplaced values and keep scanning",
         "recurse on the zero half and the one half with the next bit",
-        "base case: one element or no bits remaining",
-        "done: the array is sorted",
+        "base case: one element or no bits remaining; done: the array is sorted",
     ],
 };
 

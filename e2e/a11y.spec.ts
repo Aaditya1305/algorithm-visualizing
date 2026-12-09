@@ -31,3 +31,11 @@ test("the command palette has no serious accessibility violations", async ({ pag
     await page.keyboard.press("Control+k");
     expect(await seriousViolations(page)).toEqual([]);
 });
+
+test("the high-contrast theme has no serious accessibility violations", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => localStorage.setItem("algoviz-theme", "contrast"));
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "contrast");
+    expect(await seriousViolations(page)).toEqual([]);
+});

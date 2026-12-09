@@ -132,7 +132,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
             entities: makeBars(arr, h),
             edges: [],
             description: `Scanning position ${step % Math.max(arr.length, 1)} holding value ${arr[step % Math.max(arr.length, 1)]} into place.`,
-            codeLineNumber: 4,
+            codeLineNumber: 3,
             layout: "array",
             meta: { comparisons, swaps },
         };
@@ -147,7 +147,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         ),
         edges: [],
         description: `Sorted in ${comparisons} comparisons and ${swaps} swaps.`,
-        codeLineNumber: 5,
+        codeLineNumber: 4,
         layout: "array",
         meta: { comparisons, swaps },
     };
@@ -183,8 +183,7 @@ const module: AlgorithmModule = {
     pseudocode: [
         "start with the tiny array for slow recursion",
         "recursively slow sort the left half",
-        "recursively slow sort the right half",
-        "compare the middle max with the end max and swap",
+        "recursively slow sort the right half; compare the middle max with the end max and swap",
         "repeat until the range collapses",
         "done: array is fully sorted",
     ],
