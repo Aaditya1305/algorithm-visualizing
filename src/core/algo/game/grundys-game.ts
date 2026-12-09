@@ -163,7 +163,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         `Done: a nonzero Grundy number means the heap is ${winning ? "a win" : "a loss"} for the player to move.`,
         4,
         makeCells(heap, g, 0, reachable, mex),
-        { mex, winning },
+        { table: g.slice(0, heap + 1), mex, winning, reachable: [...reachable].sort((p, q) => p - q) },
     );
 }
 
