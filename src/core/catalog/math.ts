@@ -1,7 +1,7 @@
 /**
  * catalog/math.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 223 algorithms in the
+ * Metadata and code loaders for the 231 algorithms in the
  * math category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -39,6 +39,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log^6 n)", space: "O(r log n)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/aks-primality-test"),
+    },
+    {
+        id: "amicable-numbers",
+        name: "Amicable Numbers",
+        category: "math" as const,
+        complexity: { time: "O(N log N)", space: "O(N)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/amicable-numbers"),
     },
     {
         id: "ant-colony-optimization",
@@ -241,6 +249,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/bluestein-fft"),
     },
     {
+        id: "booth-multiplication",
+        name: "Booth Multiplication",
+        category: "math" as const,
+        complexity: { time: "O(bits)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/booth-multiplication"),
+    },
+    {
         id: "bose-chowla-sequences",
         name: "Bose-Chowla Sidon Sequences",
         category: "math" as const,
@@ -329,6 +345,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/cipollas-algorithm"),
     },
     {
+        id: "clenshaw-chebyshev",
+        name: "Clenshaw Chebyshev Evaluation",
+        category: "math" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/clenshaw-chebyshev"),
+    },
+    {
+        id: "collatz",
+        name: "Collatz Sequence",
+        category: "math" as const,
+        complexity: { time: "O(steps)", space: "O(steps)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/collatz"),
+    },
+    {
         id: "combinadic-ranking",
         name: "Combinadic Ranking",
         category: "math" as const,
@@ -383,6 +415,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/coppersmith-winograd-multiplication"),
+    },
+    {
+        id: "cordic",
+        name: "CORDIC Rotation",
+        category: "math" as const,
+        complexity: { time: "O(iterations)", space: "O(1)" },
+        visualType: "point" as const,
+        load: () => import("../algo/math/cordic"),
     },
     {
         id: "cornacchia-algorithm",
@@ -769,6 +809,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/good-thomas-fft"),
     },
     {
+        id: "gosper-hack",
+        name: "Gosper's Hack",
+        category: "math" as const,
+        complexity: { time: "O(C(n,k))", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/gosper-hack"),
+    },
+    {
         id: "gradient-descent-1d",
         name: "Gradient Descent (1-D)",
         category: "math" as const,
@@ -1089,6 +1137,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/lucas-theorem"),
     },
     {
+        id: "machin-formula",
+        name: "Machin's Formula for Pi",
+        category: "math" as const,
+        complexity: { time: "O(t)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/machin-formula"),
+    },
+    {
         id: "matrix-exponentiation",
         name: "Matrix Exponentiation",
         category: "math" as const,
@@ -1191,6 +1247,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log R)", space: "O(1)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/montgomery-reduction"),
+    },
+    {
+        id: "motzkin-numbers",
+        name: "Motzkin Numbers",
+        category: "math" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/motzkin-numbers"),
     },
     {
         id: "multiplicative-order-finding",

@@ -1,7 +1,7 @@
 /**
  * catalog/tree.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 66 algorithms in the
+ * Metadata and code loaders for the 70 algorithms in the
  * tree category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -281,6 +281,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-automaton-traversal"),
     },
     {
+        id: "tree-automorphism-count",
+        name: "Tree Automorphism Counting",
+        category: "tree" as const,
+        complexity: { time: "O(n · h)", space: "O(n · h)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-automorphism-count"),
+    },
+    {
         id: "tree-center",
         name: "Tree Center",
         category: "tree" as const,
@@ -385,6 +393,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-hashing"),
     },
     {
+        id: "tree-hosoya-index",
+        name: "Tree Hosoya Index",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-hosoya-index"),
+    },
+    {
         id: "tree-isomorphism",
         name: "Tree Isomorphism",
         category: "tree" as const,
@@ -457,6 +473,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-path-cover"),
     },
     {
+        id: "tree-path-difference",
+        name: "Tree Path Difference",
+        category: "tree" as const,
+        complexity: { time: "O(n + q · depth)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-path-difference"),
+    },
+    {
         id: "tree-pattern-matching",
         name: "Tree Pattern Matching",
         category: "tree" as const,
@@ -519,6 +543,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n! * n^2)", space: "O(n^2)" },
         visualType: "graph" as const,
         load: () => import("../algo/tree/tree-width-decomposition"),
+    },
+    {
+        id: "tree-wiener-index",
+        name: "Tree Wiener Index",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-wiener-index"),
     },
     {
         id: "virtual-tree",

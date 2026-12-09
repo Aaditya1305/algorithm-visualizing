@@ -1,7 +1,7 @@
 /**
  * catalog/cryptography-security.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 236 algorithms in the
+ * Metadata and code loaders for the 242 algorithms in the
  * cryptography-security category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -143,6 +143,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "text" as const,
         load: () => import("../algo/cryptography-security/autokey-cipher"),
+    },
+    {
+        id: "bacon-cipher",
+        name: "Bacon's Cipher",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/cryptography-security/bacon-cipher"),
     },
     {
         id: "bch-code",
@@ -1169,6 +1177,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/cryptography-security/paillier-threshold-decryption"),
     },
     {
+        id: "path-oram",
+        name: "Path ORAM",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(log n) buckets per access", space: "O(n) server, O(log n) stash" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/path-oram"),
+    },
+    {
         id: "pbkdf2",
         name: "PBKDF2 with HMAC-SHA256",
         category: "cryptography-security" as const,
@@ -1223,6 +1239,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^k * N log N)", space: "O(N log N)" },
         visualType: "grid" as const,
         load: () => import("../algo/cryptography-security/polar-code"),
+    },
+    {
+        id: "poly1305-mac",
+        name: "Poly1305 One-Time MAC",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/poly1305-mac"),
+    },
+    {
+        id: "porta-cipher",
+        name: "Porta Cipher",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/cryptography-security/porta-cipher"),
     },
     {
         id: "poseidon-hash",
@@ -1721,6 +1753,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/cryptography-security/trivium-stream-cipher"),
     },
     {
+        id: "turning-grille-cipher",
+        name: "Turning Grille Transposition",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/turning-grille-cipher"),
+    },
+    {
         id: "two-square-cipher",
         name: "Two-Square Cipher",
         category: "cryptography-security" as const,
@@ -1751,6 +1791,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "text" as const,
         load: () => import("../algo/cryptography-security/variant-beaufort"),
+    },
+    {
+        id: "vdf-wesolowski",
+        name: "Wesolowski Verifiable Delay Function",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(T) evaluate, O(log T) verify", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/vdf-wesolowski"),
     },
     {
         id: "vector-commitment",

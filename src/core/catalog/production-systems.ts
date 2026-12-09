@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 184 algorithms in the
+ * Metadata and code loaders for the 190 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -585,6 +585,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/grace-hash-join"),
     },
     {
+        id: "group-commit",
+        name: "Group Commit",
+        category: "production-systems" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/group-commit"),
+    },
+    {
         id: "hash-join",
         name: "Hash Join",
         category: "production-systems" as const,
@@ -873,6 +881,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/nagle-algorithm"),
     },
     {
+        id: "napi-interrupt-coalescing",
+        name: "NAPI Interrupt Coalescing",
+        category: "production-systems" as const,
+        complexity: { time: "O(total packets)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/napi-interrupt-coalescing"),
+    },
+    {
         id: "negative-cache",
         name: "Negative Caching",
         category: "production-systems" as const,
@@ -1017,6 +1033,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/read-through-cache"),
     },
     {
+        id: "redis-active-expiration",
+        name: "Redis Key Expiration",
+        category: "production-systems" as const,
+        complexity: { time: "O(1) per access, O(samples) per cycle", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/redis-active-expiration"),
+    },
+    {
         id: "redo-log",
         name: "Redo Log (Immediate Recovery)",
         category: "production-systems" as const,
@@ -1121,6 +1145,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/session-window"),
     },
     {
+        id: "shadow-paging",
+        name: "Shadow Paging Recovery",
+        category: "production-systems" as const,
+        complexity: { time: "O(w)", space: "O(pages)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/shadow-paging"),
+    },
+    {
         id: "shortest-job-first",
         name: "Shortest Job First",
         category: "production-systems" as const,
@@ -1135,6 +1167,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(T * p)", space: "O(p + T)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/shortest-remaining-time-first"),
+    },
+    {
+        id: "sieve-cache",
+        name: "SIEVE Cache Eviction",
+        category: "production-systems" as const,
+        complexity: { time: "O(n)", space: "O(capacity)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/sieve-cache"),
     },
     {
         id: "single-flight-cache",
@@ -1415,6 +1455,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n * r)", space: "O(n + r)" },
         visualType: "array" as const,
         load: () => import("../algo/production-systems/weighted-round-robin"),
+    },
+    {
+        id: "wound-wait",
+        name: "Wound-Wait Deadlock Prevention",
+        category: "production-systems" as const,
+        complexity: { time: "O(r * t)", space: "O(r + t)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/wound-wait"),
     },
     {
         id: "write-ahead-log-recovery",

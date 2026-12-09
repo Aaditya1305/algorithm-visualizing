@@ -1,7 +1,7 @@
 /**
  * catalog/geometry.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 137 algorithms in the
+ * Metadata and code loaders for the 145 algorithms in the
  * geometry category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -105,12 +105,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/bug-algorithm-navigation"),
     },
     {
+        id: "catmull-rom-spline",
+        name: "Catmull-Rom Spline",
+        category: "geometry" as const,
+        complexity: { time: "O(n · samples)", space: "O(n · samples)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/catmull-rom-spline"),
+    },
+    {
         id: "cdt-constrained-delaunay",
         name: "Constrained Delaunay Triangulation",
         category: "geometry" as const,
         complexity: { time: "O(n^2 + k*n)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/cdt-constrained-delaunay"),
+    },
+    {
+        id: "chaikin-subdivision",
+        name: "Chaikin Subdivision",
+        category: "geometry" as const,
+        complexity: { time: "O(n·2^r)", space: "O(n·2^r)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/chaikin-subdivision"),
     },
     {
         id: "chan-convex-hull",
@@ -247,6 +263,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n²)", space: "O(n)" },
         visualType: "graph" as const,
         load: () => import("../algo/geo/dbscan-clustering"),
+    },
+    {
+        id: "de-boor-b-spline",
+        name: "B-Spline Evaluation (de Boor)",
+        category: "geometry" as const,
+        complexity: { time: "O(p^2)", space: "O(p)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/de-boor-b-spline"),
     },
     {
         id: "delaunay-edge-flip",
@@ -417,6 +441,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/hammersley-point-set"),
     },
     {
+        id: "harris-corner-detection",
+        name: "Harris Corner Detection",
+        category: "geometry" as const,
+        complexity: { time: "O(W·H)", space: "O(W·H)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/harris-corner-detection"),
+    },
+    {
+        id: "hausdorff-distance",
+        name: "Hausdorff Distance",
+        category: "geometry" as const,
+        complexity: { time: "O(|A|·|B|)", space: "O(1)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/hausdorff-distance"),
+    },
+    {
         id: "hertel-mehlhorn-triangulation",
         name: "Hertel-Mehlhorn Convex Partition",
         category: "geometry" as const,
@@ -529,6 +569,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/kronecker-sequence"),
     },
     {
+        id: "laplacian-mesh-smoothing",
+        name: "Laplacian Mesh Smoothing",
+        category: "geometry" as const,
+        complexity: { time: "O(iterations · (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/laplacian-mesh-smoothing"),
+    },
+    {
         id: "largest-empty-circle-voronoi",
         name: "Largest Empty Circle",
         category: "geometry" as const,
@@ -543,6 +591,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^3 log n)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/largest-empty-rectangle"),
+    },
+    {
+        id: "largest-inscribed-circle-convex-polygon",
+        name: "Largest Inscribed Circle (Convex Polygon)",
+        category: "geometry" as const,
+        complexity: { time: "O(iterations · n)", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/largest-inscribed-circle-convex-polygon"),
     },
     {
         id: "lattice-boltzmann",
@@ -687,6 +743,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n + m)", space: "O(n + m)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/minkowski-sum"),
+    },
+    {
+        id: "moller-trumbore-ray-triangle",
+        name: "Möller–Trumbore Ray/Triangle Intersection",
+        category: "geometry" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/moller-trumbore-ray-triangle"),
     },
     {
         id: "monotone-polygon-triangulation",

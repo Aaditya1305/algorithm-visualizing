@@ -1,7 +1,7 @@
 /**
  * catalog/sorting.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 124 algorithms in the
+ * Metadata and code loaders for the 132 algorithms in the
  * sorting category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -239,6 +239,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/deque-sortable-permutations"),
+    },
+    {
+        id: "driftsort",
+        name: "Driftsort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/driftsort"),
     },
     {
         id: "drop-sort",
@@ -569,6 +577,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/oscillating-merge-sort"),
     },
     {
+        id: "pairing-heap-sort",
+        name: "Pairing Heap Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n) amortized", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/pairing-heap-sort"),
+    },
+    {
         id: "pairwise-sorting-network",
         name: "Pairwise Sorting Network",
         category: "sorting" as const,
@@ -617,12 +633,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/polyphase-merge-sort"),
     },
     {
+        id: "postman-sort",
+        name: "Postman Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(d · n)", space: "O(n + 10 · d)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/postman-sort"),
+    },
+    {
         id: "powersort",
         name: "Powersort",
         category: "sorting" as const,
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/powersort"),
+    },
+    {
+        id: "proportion-extend-sort",
+        name: "Proportion Extend Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(log n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/proportion-extend-sort"),
     },
     {
         id: "proxmap-sort",
@@ -695,6 +727,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d × n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/radix-sort-msd"),
+    },
+    {
+        id: "rank-sort",
+        name: "Rank Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/rank-sort"),
     },
     {
         id: "replacement-selection-sort",
@@ -799,6 +839,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n) amortized", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/skew-heap-sort"),
+    },
+    {
+        id: "skip-list-sort",
+        name: "Skip List Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n) expected", space: "O(n) expected" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/skip-list-sort"),
     },
     {
         id: "sleep-sort",
@@ -993,11 +1041,27 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/weak-heap-sort"),
     },
     {
+        id: "weave-merge-sort",
+        name: "Weave Merge Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(log n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/weave-merge-sort"),
+    },
+    {
         id: "wiggle-sort",
         name: "Wiggle Sort",
         category: "sorting" as const,
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/wiggle-sort"),
+    },
+    {
+        id: "young-tableau-sort",
+        name: "Young Tableau Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n · (rows + cols))", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/sort/young-tableau-sort"),
     },
 ];

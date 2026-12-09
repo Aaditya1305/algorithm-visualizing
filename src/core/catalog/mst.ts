@@ -1,13 +1,21 @@
 /**
  * catalog/mst.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 36 algorithms in the
+ * Metadata and code loaders for the 40 algorithms in the
  * mst category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
 import type { CatalogEntry } from "./index";
 
 export const ENTRIES: CatalogEntry[] = [
+    {
+        id: "all-terminal-reliability",
+        name: "All-Terminal Reliability",
+        category: "mst" as const,
+        complexity: { time: "O(2^E) worst", space: "O(subgraphs)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/mst/all-terminal-reliability"),
+    },
     {
         id: "boruvka",
         name: "Borůvka's MST",
@@ -119,6 +127,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k E^2 log E)", space: "O(k E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/k-best-spanning-trees"),
+    },
+    {
+        id: "k-minimum-spanning-tree",
+        name: "k-Minimum Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(C(V,k) · E log E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/k-minimum-spanning-tree"),
     },
     {
         id: "karger-klein-tarjan-randomized-mst",
@@ -249,6 +265,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/mst-verification-tarjan"),
     },
     {
+        id: "pareto-spanning-tree",
+        name: "Pareto Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(V^(V-2) · (V + P))", space: "O(V + E + P)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/pareto-spanning-tree"),
+    },
+    {
         id: "prim-heap",
         name: "Prim's MST (Heap)",
         category: "mst" as const,
@@ -263,6 +287,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V²)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/prim-matrix"),
+    },
+    {
+        id: "rainbow-spanning-tree",
+        name: "Rainbow Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(r·E²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/rainbow-spanning-tree"),
     },
     {
         id: "rectilinear-mst",

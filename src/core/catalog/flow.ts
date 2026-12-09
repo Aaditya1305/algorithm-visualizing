@@ -1,7 +1,7 @@
 /**
  * catalog/flow.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 63 algorithms in the
+ * Metadata and code loaders for the 68 algorithms in the
  * flow category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -71,6 +71,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E^2 log U)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/capacity-scaling-max-flow"),
+    },
+    {
+        id: "convex-cost-flow",
+        name: "Convex Cost Flow",
+        category: "flow" as const,
+        complexity: { time: "O(F·V·E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/convex-cost-flow"),
     },
     {
         id: "cost-scaling",
@@ -329,6 +337,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/flow/max-closure-directed-graph"),
     },
     {
+        id: "max-min-fair-flow",
+        name: "Max-Min Fair Flow",
+        category: "flow" as const,
+        complexity: { time: "O(2^s · MF · s)", space: "O(V + E + 2^s)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/max-min-fair-flow"),
+    },
+    {
         id: "maximum-density-subgraph",
         name: "Maximum Density Subgraph",
         category: "flow" as const,
@@ -369,6 +385,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/flow/mpm-algorithm"),
     },
     {
+        id: "multicommodity-flow-approximation",
+        name: "Multicommodity Flow (Garg-Könemann)",
+        category: "flow" as const,
+        complexity: { time: "O(rounds · k · E log V)", space: "O(V + E + paths)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/multicommodity-flow-approximation"),
+    },
+    {
         id: "multiway-cut-isolation",
         name: "Multiway Cut by Isolating Cuts",
         category: "flow" as const,
@@ -407,6 +431,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations * V * E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/out-of-kilter-algorithm"),
+    },
+    {
+        id: "parametric-max-flow",
+        name: "Parametric Maximum Flow",
+        category: "flow" as const,
+        complexity: { time: "O(B · max-flow · log(λmax/ε))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/parametric-max-flow"),
     },
     {
         id: "popular-matching",
@@ -495,6 +527,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(F * V * E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/transshipment-problem"),
+    },
+    {
+        id: "tutte-matrix-matching",
+        name: "Tutte Matrix Matching",
+        category: "flow" as const,
+        complexity: { time: "O(V³)", space: "O(V²)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/tutte-matrix-matching"),
     },
     {
         id: "vertex-split-disjoint-paths",

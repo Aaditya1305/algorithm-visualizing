@@ -1,7 +1,7 @@
 /**
  * catalog/dynamic-programming.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 119 algorithms in the
+ * Metadata and code loaders for the 127 algorithms in the
  * dynamic-programming category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -23,6 +23,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log range)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/aliens-trick"),
+    },
+    {
+        id: "assembly-line-scheduling",
+        name: "Assembly Line Scheduling",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/assembly-line-scheduling"),
     },
     {
         id: "assignment-bitmask-dp",
@@ -49,12 +57,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/best-time-to-buy-sell-stock"),
     },
     {
+        id: "binary-tree-maximum-path-sum",
+        name: "Binary Tree Maximum Path Sum",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/dp/binary-tree-maximum-path-sum"),
+    },
+    {
         id: "bitmask-tsp",
         name: "Bitmask TSP (Held-Karp)",
         category: "dynamic-programming" as const,
         complexity: { time: "O(2^n·n²)", space: "O(2^n·n)" },
         visualType: "graph" as const,
         load: () => import("../algo/dp/bitmask-tsp"),
+    },
+    {
+        id: "bitonic-tsp",
+        name: "Bitonic TSP",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/dp/bitonic-tsp"),
     },
     {
         id: "book-stack-dp",
@@ -295,6 +319,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/dp/friends-pairing-count"),
+    },
+    {
+        id: "frog-jump",
+        name: "Frog Jump",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n·J)", space: "O(n·J)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/dp/frog-jump"),
     },
     {
         id: "grid-paths-count-with-obstacles",
@@ -625,6 +657,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/min-plus-convolution"),
     },
     {
+        id: "minimum-cost-for-tickets",
+        name: "Minimum Cost for Tickets",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/minimum-cost-for-tickets"),
+    },
+    {
         id: "minimum-cost-merge-stones",
         name: "Minimum Cost to Merge Stones",
         category: "dynamic-programming" as const,
@@ -721,6 +761,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/palindrome-partitioning-min-cuts"),
     },
     {
+        id: "palindromic-subsequence-count",
+        name: "Count Palindromic Subsequences",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n²)", space: "O(n²)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/palindromic-subsequence-count"),
+    },
+    {
         id: "partition-equal-subset-sum",
         name: "Equal Subset Partition",
         category: "dynamic-programming" as const,
@@ -799,6 +847,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^4) memoized", space: "O(n^3)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/scramble-string"),
+    },
+    {
+        id: "segmented-least-squares",
+        name: "Segmented Least Squares",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/dp/segmented-least-squares"),
     },
     {
         id: "shortest-common-supersequence",
@@ -919,6 +975,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V)", space: "O(V)" },
         visualType: "tree" as const,
         load: () => import("../algo/dp/tree-dp-rerooting"),
+    },
+    {
+        id: "ugly-numbers",
+        name: "Ugly Numbers (Multi-Pointer Merge)",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/ugly-numbers"),
     },
     {
         id: "value-iteration-dp",

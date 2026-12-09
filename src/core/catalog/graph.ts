@@ -1,7 +1,7 @@
 /**
  * catalog/graph.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 161 algorithms in the
+ * Metadata and code loaders for the 173 algorithms in the
  * graph category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -49,12 +49,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/balanced-tree-embedding"),
     },
     {
+        id: "bandwidth-exact",
+        name: "Exact Graph Bandwidth",
+        category: "graph" as const,
+        complexity: { time: "O(n! · n)", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/bandwidth-exact"),
+    },
+    {
         id: "barabasi-albert-model",
         name: "Barabasi-Albert Model",
         category: "graph" as const,
         complexity: { time: "O(n * m * d)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/barabasi-albert-model"),
+    },
+    {
+        id: "best-theorem-eulerian-circuits",
+        name: "Counting Eulerian Circuits (BEST)",
+        category: "graph" as const,
+        complexity: { time: "O(n^3 + n!)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/best-theorem-eulerian-circuits"),
     },
     {
         id: "betweenness-centrality-brandes",
@@ -161,6 +177,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/chromatic-polynomial"),
     },
     {
+        id: "chung-lu-model",
+        name: "Chung-Lu Random Graph",
+        category: "graph" as const,
+        complexity: { time: "O(n^2)", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/chung-lu-model"),
+    },
+    {
         id: "clarke-wright-savings",
         name: "Clarke-Wright Savings",
         category: "graph" as const,
@@ -209,6 +233,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/cnm-community-detection"),
     },
     {
+        id: "cograph-recognition",
+        name: "Cograph Recognition",
+        category: "graph" as const,
+        complexity: { time: "O(n^2 + n·m)", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/cograph-recognition"),
+    },
+    {
         id: "color-refinement",
         name: "Color Refinement (1-WL)",
         category: "graph" as const,
@@ -223,6 +255,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(P * min(deg(u), deg(v)))", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/common-neighbors-link-prediction"),
+    },
+    {
+        id: "comparability-recognition",
+        name: "Comparability Graph Recognition",
+        category: "graph" as const,
+        complexity: { time: "O(2^m · (n + m))", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/comparability-recognition"),
     },
     {
         id: "configuration-model",
@@ -809,6 +849,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/lexicographic-bfs"),
     },
     {
+        id: "lights-out-gf2",
+        name: "Lights Out (GF(2))",
+        category: "graph" as const,
+        complexity: { time: "O(n^3 / 64)", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/lights-out-gf2"),
+    },
+    {
         id: "line-graph-construction",
         name: "Line Graph Construction",
         category: "graph" as const,
@@ -1017,6 +1065,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/pagerank-power-iteration"),
     },
     {
+        id: "pathwidth-vertex-separation",
+        name: "Pathwidth (Vertex Separation)",
+        category: "graph" as const,
+        complexity: { time: "O(2^n · n)", space: "O(2^n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/pathwidth-vertex-separation"),
+    },
+    {
         id: "paton-cycle-basis",
         name: "Paton Cycle Basis",
         category: "graph" as const,
@@ -1041,12 +1097,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/planar-graph-dual"),
     },
     {
+        id: "power-domination",
+        name: "Power Domination Number",
+        category: "graph" as const,
+        complexity: { time: "O(2^n · (n + m))", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/power-domination"),
+    },
+    {
         id: "preflow-push-graph-matching",
         name: "Maximum Bipartite Matching via Preflow-Push",
         category: "graph" as const,
         complexity: { time: "O(V^2 sqrt(E))", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/preflow-push-graph-matching"),
+    },
+    {
+        id: "random-geometric-graph",
+        name: "Random Geometric Graph",
+        category: "graph" as const,
+        complexity: { time: "O(n^2)", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/random-geometric-graph"),
     },
     {
         id: "resource-allocation-index",
@@ -1089,12 +1161,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/shortest-cycle-girth-bfs"),
     },
     {
+        id: "simrank",
+        name: "SimRank Similarity",
+        category: "graph" as const,
+        complexity: { time: "O(t · n · m^2)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/simrank"),
+    },
+    {
         id: "smallest-last-coloring",
         name: "Smallest-Last Ordering Coloring",
         category: "graph" as const,
         complexity: { time: "O(V^2)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/smallest-last-coloring"),
+    },
+    {
+        id: "snake-in-the-box",
+        name: "Snake in the Box",
+        category: "graph" as const,
+        complexity: { time: "O(2^(2^d)) worst case", space: "O(2^d)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/snake-in-the-box"),
     },
     {
         id: "spectral-graph-partitioning",
@@ -1223,6 +1311,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V * E * iterations)", space: "O(V + E)" },
         visualType: "point" as const,
         load: () => import("../algo/graph/tutte-embedding"),
+    },
+    {
+        id: "tutte-polynomial",
+        name: "Tutte Polynomial",
+        category: "graph" as const,
+        complexity: { time: "O(2^m) worst case", space: "O(2^m) worst case" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/tutte-polynomial"),
     },
     {
         id: "two-sat-implication-graph",

@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 145 algorithms in the
+ * Metadata and code loaders for the 148 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -225,6 +225,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/quantum/discrete-logarithm-quantum"),
     },
     {
+        id: "draper-quantum-adder",
+        name: "Draper Quantum Adder",
+        category: "quantum" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/draper-quantum-adder"),
+    },
+    {
         id: "dynamical-decoupling",
         name: "Dynamical Decoupling (CPMG Train)",
         category: "quantum" as const,
@@ -375,6 +383,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/hamiltonian-simulation"),
+    },
+    {
+        id: "helstrom-state-discrimination",
+        name: "Helstrom State Discrimination",
+        category: "quantum" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/helstrom-state-discrimination"),
     },
     {
         id: "hhl-linear-system",
@@ -655,6 +671,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1) for four bits", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/quantum-hamming-weight-estimation"),
+    },
+    {
+        id: "quantum-imaginary-time-evolution",
+        name: "Imaginary-Time Evolution",
+        category: "quantum" as const,
+        complexity: { time: "O(steps·terms·2^q)", space: "O(2^q)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/quantum-imaginary-time-evolution"),
     },
     {
         id: "quantum-inverse-qft",

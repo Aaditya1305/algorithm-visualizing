@@ -1,7 +1,7 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 90 algorithms in the
+ * Metadata and code loaders for the 96 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -63,6 +63,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(e·d²)", space: "O(e·d)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/arc-consistency-ac7"),
+    },
+    {
+        id: "backmarking-search",
+        name: "Backmarking Search",
+        category: "searching" as const,
+        complexity: { time: "O(d^n) worst", space: "O(n·d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/backmarking-search"),
     },
     {
         id: "backtracking-csp-search",
@@ -177,6 +185,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/count-search"),
     },
     {
+        id: "cycle-cutset-conditioning",
+        name: "Cycle Cutset Conditioning",
+        category: "searching" as const,
+        complexity: { time: "O(d^k·(n+e))", space: "O(n+e)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/cycle-cutset-conditioning"),
+    },
+    {
         id: "davis-putnam-sat",
         name: "Davis-Putnam SAT",
         category: "searching" as const,
@@ -273,6 +289,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/frequency-search"),
     },
     {
+        id: "generalized-arc-consistency",
+        name: "Generalized Arc Consistency (GAC-2001)",
+        category: "searching" as const,
+        complexity: { time: "O(e·d·t)", space: "O(n·d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/generalized-arc-consistency"),
+    },
+    {
         id: "greedy-best-first-search",
         name: "Greedy Best-First Search",
         category: "searching" as const,
@@ -295,6 +319,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log k)", space: "O(k)" },
         visualType: "array" as const,
         load: () => import("../algo/search/heap-select"),
+    },
+    {
+        id: "horn-sat",
+        name: "Horn-SAT",
+        category: "searching" as const,
+        complexity: { time: "O(v · c)", space: "O(v)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/horn-sat"),
     },
     {
         id: "ida-star-search",
@@ -375,6 +407,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(N) amortized", space: "O((1/epsilon) log(epsilon N))" },
         visualType: "grid" as const,
         load: () => import("../algo/search/lossy-counting"),
+    },
+    {
+        id: "maintaining-arc-consistency",
+        name: "Maintaining Arc Consistency (MAC)",
+        category: "searching" as const,
+        complexity: { time: "O(d^n) worst case", space: "O(n²)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/maintaining-arc-consistency"),
     },
     {
         id: "majority-vote-search",
@@ -639,6 +679,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/search/sss-star"),
+    },
+    {
+        id: "stalmarck-dilemma",
+        name: "Stålmarck's Method",
+        category: "searching" as const,
+        complexity: { time: "O(2^n) worst", space: "O(n+m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/stalmarck-sat"),
     },
     {
         id: "sticky-sampling",

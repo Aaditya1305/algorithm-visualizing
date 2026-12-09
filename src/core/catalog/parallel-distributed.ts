@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 179 algorithms in the
+ * Metadata and code loaders for the 182 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -417,6 +417,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/distributed-lock-redlock"),
     },
     {
+        id: "dolev-strong",
+        name: "Dolev-Strong Broadcast",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(f·n²)", space: "O(n²)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/dolev-strong"),
+    },
+    {
         id: "dotted-version-vector",
         name: "Dotted Version Vector",
         category: "parallel-distributed" as const,
@@ -817,6 +825,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/parallel-bfs"),
     },
     {
+        id: "parallel-list-ranking",
+        name: "Parallel List Ranking",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(n log n) work, O(log n) depth", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/parallel-distributed/parallel-list-ranking"),
+    },
+    {
         id: "parallel-merge-sort",
         name: "Parallel Merge Sort",
         category: "parallel-distributed" as const,
@@ -1023,6 +1039,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k) reply messages, k <= n", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/parallel-distributed/raynal-mutex"),
+    },
+    {
+        id: "read-copy-update",
+        name: "Read-Copy-Update",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/read-copy-update"),
     },
     {
         id: "read-one-write-all",

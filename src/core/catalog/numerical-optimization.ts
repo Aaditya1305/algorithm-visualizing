@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 173 algorithms in the
+ * Metadata and code loaders for the 176 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -289,6 +289,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/numerical-optimization/cholesky-decomposition"),
     },
     {
+        id: "clenshaw-curtis-quadrature",
+        name: "Clenshaw-Curtis Quadrature",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/clenshaw-curtis-quadrature"),
+    },
+    {
         id: "cma-es",
         name: "CMA-ES",
         category: "numerical-optimization" as const,
@@ -359,6 +367,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations * grid * planes)", space: "O(planes)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/cutting-plane-method"),
+    },
+    {
+        id: "cyclic-reduction",
+        name: "Cyclic Reduction",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/cyclic-reduction"),
     },
     {
         id: "dai-yuan",
@@ -1055,6 +1071,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps * corrections)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/predictor-corrector"),
+    },
+    {
+        id: "procrustes-analysis",
+        name: "Procrustes Analysis",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/numerical-optimization/procrustes-analysis"),
     },
     {
         id: "projected-gradient",
