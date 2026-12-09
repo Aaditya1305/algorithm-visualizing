@@ -151,7 +151,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
                     if (a) a.state = "comparing";
                     if (b) b.state = "comparing";
                     yield snap(
-                        `Conflict on edge ${id}: ${to} already has label ${label.get(to) < 0 ? "-" : "+"} but needs ${expected < 0 ? "-" : "+"}.`,
+                        `Conflict on edge ${id}: ${to} already has label ${(label.get(to) ?? 0) < 0 ? "-" : "+"} but needs ${expected < 0 ? "-" : "+"}.`,
                         3,
                         label,
                         { edge: id, components, conflict: id, balanced: false },
