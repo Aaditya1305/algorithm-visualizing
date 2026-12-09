@@ -136,6 +136,8 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         round += 1;
     }
 
+    yield frame(arr, new Map(), `Loop finished after ${round} round(s); the survivors are sorted.`, 3);
+
     const doneStates = new Map<number, EntityState>(arr.map((_, index) => [index, "sorted"]));
     yield frame(
         arr,
