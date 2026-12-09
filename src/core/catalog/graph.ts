@@ -1,7 +1,7 @@
 /**
  * catalog/graph.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 185 algorithms in the
+ * Metadata and code loaders for the 191 algorithms in the
  * graph category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -247,6 +247,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2 + n·m)", space: "O(n + m)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/cograph-recognition"),
+    },
+    {
+        id: "color-coding-simple-path",
+        name: "Color-Coding Simple Path",
+        category: "graph" as const,
+        complexity: { time: "O(attempts * 2^k * k * (V + E))", space: "O(2^k * V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/color-coding-simple-path"),
     },
     {
         id: "color-refinement",
@@ -537,6 +545,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/fruchterman-reingold-layout"),
     },
     {
+        id: "functional-graph-decomposition",
+        name: "Functional Graph Decomposition",
+        category: "graph" as const,
+        complexity: { time: "O(V + E)", space: "O(V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/functional-graph-decomposition"),
+    },
+    {
         id: "gabow-scc",
         name: "Gabow SCC",
         category: "graph" as const,
@@ -767,6 +783,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V^3·(V+E))", space: "O(V+E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/interval-graph-recognition"),
+    },
+    {
+        id: "ising-partition-function",
+        name: "Ising Partition Function",
+        category: "graph" as const,
+        complexity: { time: "O(2^V * E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/ising-partition-function"),
     },
     {
         id: "iterative-deepening-dfs",
@@ -1089,6 +1113,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/motif-finding"),
     },
     {
+        id: "multicut",
+        name: "Minimum Multicut",
+        category: "graph" as const,
+        complexity: { time: "O(2^E * (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/multicut"),
+    },
+    {
         id: "mycielskian-graph",
         name: "Mycielskian Graph",
         category: "graph" as const,
@@ -1177,6 +1209,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/planar-graph-dual"),
     },
     {
+        id: "poset-dimension",
+        name: "Poset Dimension",
+        category: "graph" as const,
+        complexity: { time: "O(n! + 2^R * L)", space: "O(2^R + L * n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/poset-dimension"),
+    },
+    {
         id: "power-domination",
         name: "Power Domination Number",
         category: "graph" as const,
@@ -1239,6 +1279,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V·(V + E))", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/shortest-cycle-girth-bfs"),
+    },
+    {
+        id: "signed-graph-balancing",
+        name: "Signed Graph Balancing",
+        category: "graph" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/signed-graph-balancing"),
     },
     {
         id: "simrank",

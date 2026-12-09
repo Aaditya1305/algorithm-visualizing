@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 184 algorithms in the
+ * Metadata and code loaders for the 185 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -439,6 +439,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(r)", space: "O(r)" },
         visualType: "grid" as const,
         load: () => import("../algo/parallel-distributed/dynamo-vector-reconciliation"),
+    },
+    {
+        id: "elimination-backoff-stack",
+        name: "Elimination Stack",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(k)", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/parallel-distributed/elimination-backoff-stack"),
     },
     {
         id: "epaxos",

@@ -1,7 +1,7 @@
 /**
  * catalog/tree.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 74 algorithms in the
+ * Metadata and code loaders for the 76 algorithms in the
  * tree category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -377,6 +377,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-edge-cover-dp"),
     },
     {
+        id: "tree-edge-separator",
+        name: "Tree Edge Separator",
+        category: "tree" as const,
+        complexity: { time: "O(V)", space: "O(V)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-edge-separator"),
+    },
+    {
         id: "tree-edit-distance",
         name: "Tree Edit Distance",
         category: "tree" as const,
@@ -423,6 +431,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-hosoya-index"),
+    },
+    {
+        id: "tree-independence-polynomial",
+        name: "Tree Independence Polynomial",
+        category: "tree" as const,
+        complexity: { time: "O(V^2)", space: "O(V^2)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-independence-polynomial"),
     },
     {
         id: "tree-isomorphism",

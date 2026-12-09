@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 178 algorithms in the
+ * Metadata and code loaders for the 179 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -623,6 +623,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/numerical-optimization/gaussian-quadrature"),
+    },
+    {
+        id: "gershgorin-disks",
+        name: "Gershgorin Disks",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/gershgorin-disks"),
     },
     {
         id: "givens-rotation",

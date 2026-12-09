@@ -1,7 +1,7 @@
 /**
  * catalog/string.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 150 algorithms in the
+ * Metadata and code loaders for the 154 algorithms in the
  * string category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -31,6 +31,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n + matches)", space: "O(patterns)" },
         visualType: "tree" as const,
         load: () => import("../algo/string/aho-corasick"),
+    },
+    {
+        id: "anagram-grouping",
+        name: "Anagram Grouping",
+        category: "string" as const,
+        complexity: { time: "O(total letters · log per word)", space: "O(total letters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/anagram-grouping"),
     },
     {
         id: "anagram-substring-search",
@@ -1113,6 +1121,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/sunday-quick-shift"),
     },
     {
+        id: "text-justification",
+        name: "Text Justification",
+        category: "string" as const,
+        complexity: { time: "O(total characters)", space: "O(total characters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/text-justification"),
+    },
+    {
         id: "thompson-nfa-construction",
         name: "Thompson NFA",
         category: "string" as const,
@@ -1153,6 +1169,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/unary-coding"),
     },
     {
+        id: "utf8-encoding",
+        name: "UTF-8 Encoding",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/utf8-encoding"),
+    },
+    {
         id: "weighted-edit-distance",
         name: "Weighted Edit Distance",
         category: "string" as const,
@@ -1167,6 +1191,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2) teaching version", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/string/weiner-algorithm"),
+    },
+    {
+        id: "winnowing-fingerprint",
+        name: "Winnowing Fingerprint",
+        category: "string" as const,
+        complexity: { time: "O(n·w)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/winnowing-fingerprint"),
     },
     {
         id: "wu-manber-search",

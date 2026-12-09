@@ -1,7 +1,7 @@
 /**
  * catalog/sorting.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 140 algorithms in the
+ * Metadata and code loaders for the 144 algorithms in the
  * sorting category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -585,6 +585,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/ninther-quicksort"),
     },
     {
+        id: "noisy-comparison-sort",
+        name: "Noisy Comparison Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(r n log n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/noisy-comparison-sort"),
+    },
+    {
         id: "odd-even-transposition-sort",
         name: "Odd-Even Transposition Sort",
         category: "sorting" as const,
@@ -623,6 +631,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n²)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/pancake-sort"),
+    },
+    {
+        id: "partial-quicksort",
+        name: "Partial Quicksort",
+        category: "sorting" as const,
+        complexity: { time: "O(n + k log k) expected", space: "O(log n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/partial-quicksort"),
     },
     {
         id: "patience-sort",
@@ -719,6 +735,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/quadsort"),
+    },
+    {
+        id: "queue-sort",
+        name: "Queue Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/queue-sort"),
     },
     {
         id: "quick-sort-3-way",
@@ -983,6 +1007,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/stalin-sort"),
+    },
+    {
+        id: "star-transposition-sort",
+        name: "Star Transposition Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/star-transposition-sort"),
     },
     {
         id: "stooge-sort",

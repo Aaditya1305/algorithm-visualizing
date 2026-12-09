@@ -1,7 +1,7 @@
 /**
  * catalog/flow.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 72 algorithms in the
+ * Metadata and code loaders for the 74 algorithms in the
  * flow category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -79,6 +79,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E^2 log U)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/capacity-scaling-max-flow"),
+    },
+    {
+        id: "convex-bipartite-matching",
+        name: "Convex Bipartite Matching",
+        category: "flow" as const,
+        complexity: { time: "O(L·R)", space: "O(L + R + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/convex-bipartite-matching"),
     },
     {
         id: "convex-cost-flow",
@@ -463,6 +471,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n · 2^n)", space: "O(n²)" },
         visualType: "grid" as const,
         load: () => import("../algo/flow/permanent-ryser"),
+    },
+    {
+        id: "planar-min-cut-duality",
+        name: "Planar Minimum Cut (Dual)",
+        category: "flow" as const,
+        complexity: { time: "O(E² log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/planar-min-cut-duality"),
     },
     {
         id: "popular-matching",

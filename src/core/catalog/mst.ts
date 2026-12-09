@@ -1,7 +1,7 @@
 /**
  * catalog/mst.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 44 algorithms in the
+ * Metadata and code loaders for the 46 algorithms in the
  * mst category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -265,6 +265,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/minimum-spanning-forest"),
     },
     {
+        id: "minimum-stretch-spanning-tree",
+        name: "Minimum Stretch Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(V³ + E·V²·passes)", space: "O(V² + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/minimum-stretch-spanning-tree"),
+    },
+    {
         id: "mst-sensitivity-analysis",
         name: "MST Sensitivity Analysis",
         category: "mst" as const,
@@ -351,6 +359,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^E V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/spanning-tree-enumeration"),
+    },
+    {
+        id: "steiner-forest-approximation",
+        name: "Steiner Forest (Primal-Dual)",
+        category: "mst" as const,
+        complexity: { time: "O(E² log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/steiner-forest-approximation"),
     },
     {
         id: "strongly-connected-spanning-subgraph",

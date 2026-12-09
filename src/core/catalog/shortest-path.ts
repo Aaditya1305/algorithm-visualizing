@@ -1,7 +1,7 @@
 /**
  * catalog/shortest-path.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 78 algorithms in the
+ * Metadata and code loaders for the 80 algorithms in the
  * shortest-path category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -103,6 +103,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V² + E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/count-shortest-paths"),
+    },
+    {
+        id: "critical-path-method",
+        name: "Critical Path Method",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/critical-path-method"),
     },
     {
         id: "customizable-route-planning",
@@ -431,6 +439,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(L·(V + E))", space: "O(L·V)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/pareto-bicriteria-shortest-path"),
+    },
+    {
+        id: "partial-expansion-a-star",
+        name: "Partial Expansion A*",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/partial-expansion-a-star"),
     },
     {
         id: "perimeter-search",

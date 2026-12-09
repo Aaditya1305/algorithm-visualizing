@@ -1,7 +1,7 @@
 /**
  * catalog/cryptography-security.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 246 algorithms in the
+ * Metadata and code loaders for the 248 algorithms in the
  * cryptography-security category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -511,6 +511,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/dilithium-signature"),
+    },
+    {
+        id: "dining-cryptographers",
+        name: "Dining Cryptographers",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/dining-cryptographers"),
     },
     {
         id: "dmac",
@@ -1151,6 +1159,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/cryptography-security/one-time-pad"),
+    },
+    {
+        id: "onion-routing",
+        name: "Onion Routing",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(r * m)", space: "O(r * m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/onion-routing"),
     },
     {
         id: "opaque-pake",

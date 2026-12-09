@@ -1,7 +1,7 @@
 /**
  * catalog/data-structures.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 275 algorithms in the
+ * Metadata and code loaders for the 277 algorithms in the
  * data-structures category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -1689,6 +1689,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/rope"),
     },
     {
+        id: "rrb-tree",
+        name: "RRB Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) index, concat", space: "O(n) shared" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/rrb-tree"),
+    },
+    {
         id: "scalable-bloom-filter",
         name: "Scalable Bloom Filter",
         category: "data-structures" as const,
@@ -1807,6 +1815,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n) insert", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/sorted-linked-list"),
+    },
+    {
+        id: "space-saving",
+        name: "Space-Saving",
+        category: "data-structures" as const,
+        complexity: { time: "O(n · k)", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/space-saving"),
     },
     {
         id: "sparse-set",

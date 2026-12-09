@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 194 algorithms in the
+ * Metadata and code loaders for the 195 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -55,6 +55,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/production-systems/b-tree-insert-split"),
+    },
+    {
+        id: "backpressure-flow-control",
+        name: "Backpressure Flow Control",
+        category: "production-systems" as const,
+        complexity: { time: "O(t)", space: "O(t)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/backpressure-flow-control"),
     },
     {
         id: "bitmap-index",
@@ -367,6 +375,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/dictionary-encoding-rle"),
+    },
+    {
+        id: "doublewrite-buffer",
+        name: "Doublewrite Buffer",
+        category: "production-systems" as const,
+        complexity: { time: "O(w + p)", space: "O(p)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/doublewrite-buffer"),
     },
     {
         id: "dp-sgd",
@@ -1263,14 +1279,6 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O((L + R) log(L + R))", space: "O(L + R)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/sort-merge-join"),
-    },
-    {
-        id: "space-saving",
-        name: "SpaceSaving",
-        category: "production-systems" as const,
-        complexity: { time: "O(m * k)", space: "O(k)" },
-        visualType: "grid" as const,
-        load: () => import("../algo/production-systems/space-saving"),
     },
     {
         id: "stochastic-fair-queuing",

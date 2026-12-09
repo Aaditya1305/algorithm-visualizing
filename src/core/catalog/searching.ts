@@ -1,7 +1,7 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 104 algorithms in the
+ * Metadata and code loaders for the 107 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -321,12 +321,36 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/frequency-search"),
     },
     {
+        id: "frontier-search",
+        name: "Frontier Search",
+        category: "searching" as const,
+        complexity: { time: "O(E + V²)", space: "O(V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/frontier-search"),
+    },
+    {
         id: "generalized-arc-consistency",
         name: "Generalized Arc Consistency (GAC-2001)",
         category: "searching" as const,
         complexity: { time: "O(e·d·t)", space: "O(n·d)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/generalized-arc-consistency"),
+    },
+    {
+        id: "goal-regression",
+        name: "Goal Regression Search",
+        category: "searching" as const,
+        complexity: { time: "O(B^L) worst", space: "O(V)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/goal-regression"),
+    },
+    {
+        id: "graphplan",
+        name: "Graphplan",
+        category: "searching" as const,
+        complexity: { time: "polynomial graph, exponential extraction", space: "O(|P| L + |A| L)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/graphplan"),
     },
     {
         id: "greedy-best-first-search",
@@ -383,6 +407,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n) expected and worst", space: "O(1) auxiliary" },
         visualType: "array" as const,
         load: () => import("../algo/search/introselect"),
+    },
+    {
+        id: "iterative-broadening-search",
+        name: "Iterative Broadening Search",
+        category: "searching" as const,
+        complexity: { time: "O(b^d) worst", space: "O(d)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/search/iterative-broadening-search"),
     },
     {
         id: "jump-search",
@@ -695,14 +727,6 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(rows + cols)", space: "O(1)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/sorted-matrix-binary-search"),
-    },
-    {
-        id: "space-saving-algorithm",
-        name: "Space Saving Algorithm",
-        category: "searching" as const,
-        complexity: { time: "O(N k)", space: "O(k)" },
-        visualType: "grid" as const,
-        load: () => import("../algo/search/space-saving-algorithm"),
     },
     {
         id: "sqrt-decomposition-search",

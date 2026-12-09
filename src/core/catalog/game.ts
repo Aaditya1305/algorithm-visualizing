@@ -1,7 +1,7 @@
 /**
  * catalog/game.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 114 algorithms in the
+ * Metadata and code loaders for the 115 algorithms in the
  * game category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -455,6 +455,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/game/lone-divider-method"),
+    },
+    {
+        id: "mancala-kalah",
+        name: "Kalah (Mancala)",
+        category: "game" as const,
+        complexity: { time: "O(m * s)", space: "O(p)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/mancala-kalah"),
     },
     {
         id: "mastermind-minimax-solver",

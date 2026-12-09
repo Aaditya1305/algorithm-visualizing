@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 150 algorithms in the
+ * Metadata and code loaders for the 151 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -511,6 +511,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O((m-1)!!)", space: "O(m)" },
         visualType: "point" as const,
         load: () => import("../algo/quantum/minimum-weight-perfect-matching-decoder"),
+    },
+    {
+        id: "parameter-shift-rule",
+        name: "Parameter-Shift Rule",
+        category: "quantum" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/parameter-shift-rule"),
     },
     {
         id: "path-integral-monte-carlo",

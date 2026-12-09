@@ -1,7 +1,7 @@
 /**
  * catalog/math.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 239 algorithms in the
+ * Metadata and code loaders for the 243 algorithms in the
  * math category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -1313,6 +1313,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/multipoint-evaluation"),
     },
     {
+        id: "narcissistic-numbers",
+        name: "Narcissistic Numbers",
+        category: "math" as const,
+        complexity: { time: "O(d)", space: "O(d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/narcissistic-numbers"),
+    },
+    {
         id: "ncr-precompute-factorials",
         name: "nCr via Factorial Table",
         category: "math" as const,
@@ -1625,6 +1633,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/residue-number-system"),
     },
     {
+        id: "russian-peasant-multiplication",
+        name: "Russian Peasant Multiplication",
+        category: "math" as const,
+        complexity: { time: "O(log a)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/russian-peasant-multiplication"),
+    },
+    {
         id: "schoenhage-strassen",
         name: "Schonhage-Strassen Multiplication",
         category: "math" as const,
@@ -1825,6 +1841,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/tanh-sinh-quadrature"),
     },
     {
+        id: "taxicab-numbers",
+        name: "Taxicab Numbers",
+        category: "math" as const,
+        complexity: { time: "O(limit^2)", space: "O(limit^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/taxicab-numbers"),
+    },
+    {
         id: "tonelli-shanks",
         name: "Tonelli-Shanks",
         category: "math" as const,
@@ -1847,6 +1871,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/totient-sieve"),
+    },
+    {
+        id: "towers-of-hanoi",
+        name: "Tower of Hanoi",
+        category: "math" as const,
+        complexity: { time: "O(2^n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/towers-of-hanoi"),
     },
     {
         id: "trial-division-factorization",

@@ -1,7 +1,7 @@
 /**
  * catalog/geometry.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 153 algorithms in the
+ * Metadata and code loaders for the 157 algorithms in the
  * geometry category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -361,6 +361,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/dual-contouring"),
     },
     {
+        id: "dubins-path",
+        name: "Dubins Path",
+        category: "geometry" as const,
+        complexity: { time: "O(1)", space: "O(k)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/dubins-path"),
+    },
+    {
         id: "dynamic-window-approach",
         name: "Dynamic Window Approach",
         category: "geometry" as const,
@@ -705,6 +713,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/line-clipping-nicholl-lee"),
     },
     {
+        id: "loop-subdivision",
+        name: "Loop Subdivision",
+        category: "geometry" as const,
+        complexity: { time: "O(V + E + F)", space: "O(V + E + F)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/loop-subdivision"),
+    },
+    {
+        id: "lucas-kanade-optical-flow",
+        name: "Lucas-Kanade Optical Flow",
+        category: "geometry" as const,
+        complexity: { time: "O(window·image)", space: "O(image)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/lucas-kanade-optical-flow"),
+    },
+    {
         id: "marching-cubes",
         name: "Marching Cubes",
         category: "geometry" as const,
@@ -855,6 +879,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n³ · v)", space: "O(n² · v)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/order-2-voronoi"),
+    },
+    {
+        id: "perlin-noise",
+        name: "Perlin Noise",
+        category: "geometry" as const,
+        complexity: { time: "O(1) per sample", space: "O(1) per sample" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/perlin-noise"),
     },
     {
         id: "pick-theorem-lattice-points",

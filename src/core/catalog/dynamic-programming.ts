@@ -1,7 +1,7 @@
 /**
  * catalog/dynamic-programming.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 134 algorithms in the
+ * Metadata and code loaders for the 138 algorithms in the
  * dynamic-programming category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -23,6 +23,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log range)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/aliens-trick"),
+    },
+    {
+        id: "arithmetic-slices-count",
+        name: "Arithmetic Slices",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/arithmetic-slices-count"),
     },
     {
         id: "assembly-line-scheduling",
@@ -233,6 +241,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/derangements-dp"),
     },
     {
+        id: "dice-throw-count-dp",
+        name: "Dice Throw Counting",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(rolls·target·faces)", space: "O(rolls·target)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/dice-throw-count-dp"),
+    },
+    {
         id: "digit-dp",
         name: "Digit DP",
         category: "dynamic-programming" as const,
@@ -295,6 +311,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E * F^2)", space: "O(E * F)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/egg-dropping-dp"),
+    },
+    {
+        id: "entringer-alternating-permutations",
+        name: "Entringer Numbers",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(N²)", space: "O(N²)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/entringer-alternating-permutations"),
     },
     {
         id: "eulerian-numbers",
@@ -743,6 +767,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n³)", space: "O(n²)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/nussinov-rna-folding"),
+    },
+    {
+        id: "odd-even-jump-dp",
+        name: "Odd-Even Jump Reachability",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/dp/odd-even-jump-dp"),
     },
     {
         id: "optimal-binary-search-tree",

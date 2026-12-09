@@ -1,7 +1,7 @@
 /**
  * catalog/ml-ai.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 398 algorithms in the
+ * Metadata and code loaders for the 402 algorithms in the
  * ml-ai category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -151,6 +151,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps * d)", space: "O(d)" },
         visualType: "array" as const,
         load: () => import("../algo/ml-ai/amsgrad"),
+    },
+    {
+        id: "apriori-association-rules",
+        name: "Apriori Association Rules",
+        category: "ml-ai" as const,
+        complexity: { time: "O(2^I * T)", space: "O(frequent itemsets)" },
+        visualType: "array" as const,
+        load: () => import("../algo/ml-ai/apriori-association-rules"),
     },
     {
         id: "arcface",
@@ -1473,6 +1481,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/learning-rate-warmup-cosine"),
     },
     {
+        id: "learning-vector-quantization",
+        name: "Learning Vector Quantization",
+        category: "ml-ai" as const,
+        complexity: { time: "O(epochs * n * k * d)", space: "O(k * d)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/learning-vector-quantization"),
+    },
+    {
         id: "least-squares-gan",
         name: "Least-Squares GAN",
         category: "ml-ai" as const,
@@ -2033,6 +2049,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/paged-attention"),
     },
     {
+        id: "passive-aggressive-classifier",
+        name: "Passive-Aggressive Classifier",
+        category: "ml-ai" as const,
+        complexity: { time: "O(epochs * n * d)", space: "O(d)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/passive-aggressive-classifier"),
+    },
+    {
         id: "perceiver",
         name: "Perceiver",
         category: "ml-ai" as const,
@@ -2311,6 +2335,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k^2 * in * out / g)", space: "O(in + out)" },
         visualType: "array" as const,
         load: () => import("../algo/ml-ai/resnext"),
+    },
+    {
+        id: "restricted-boltzmann-machine",
+        name: "Restricted Boltzmann Machine",
+        category: "ml-ai" as const,
+        complexity: { time: "O(epochs * n * V * H)", space: "O(V * H)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ml-ai/restricted-boltzmann-machine"),
     },
     {
         id: "retnet",

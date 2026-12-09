@@ -1,7 +1,7 @@
 /**
  * catalog/statistics-probability.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 276 algorithms in the
+ * Metadata and code loaders for the 280 algorithms in the
  * statistics-probability category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -921,6 +921,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/harmonic-mean"),
     },
     {
+        id: "hawkes-process",
+        name: "Hawkes Process",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(E^2 + candidates)", space: "O(E)" },
+        visualType: "array" as const,
+        load: () => import("../algo/statistics-probability/hawkes-process"),
+    },
+    {
         id: "hellinger-distance",
         name: "Hellinger Distance",
         category: "statistics-probability" as const,
@@ -1369,6 +1377,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/matthews-correlation-coefficient"),
     },
     {
+        id: "mauchly-sphericity-test",
+        name: "Mauchly's Sphericity Test",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(n * p^2 + p^3)", space: "O(p^2)" },
+        visualType: "matrix" as const,
+        load: () => import("../algo/statistics-probability/mauchly-sphericity-test"),
+    },
+    {
         id: "maximum-a-posteriori-estimation",
         name: "Maximum A Posteriori Estimation",
         category: "statistics-probability" as const,
@@ -1455,6 +1471,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(t)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/statistics-probability/monty-hall"),
+    },
+    {
+        id: "mood-median-test",
+        name: "Mood's Median Test",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(N log N)", space: "O(N + g)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/statistics-probability/mood-median-test"),
     },
     {
         id: "mood-test",
@@ -2159,6 +2183,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d^3)", space: "O(d^2)" },
         visualType: "grid" as const,
         load: () => import("../algo/statistics-probability/wishart-distribution"),
+    },
+    {
+        id: "wright-fisher-drift",
+        name: "Wright-Fisher Genetic Drift",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(generations * N)", space: "O(generations)" },
+        visualType: "array" as const,
+        load: () => import("../algo/statistics-probability/wright-fisher-drift"),
     },
     {
         id: "yeo-johnson-transformation",
