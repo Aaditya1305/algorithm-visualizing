@@ -10,6 +10,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Nothing yet.
 
+## [1.2.0] - 2026-12-09
+
+### Added
+
+- The catalog grows from 3,151 to 3,442 verified algorithms across all 20 categories, added by seven parallel review waves. Every module has full metadata, textbook pseudocode with every line referenced by a frame, all seven education fields, and a companion test with an independent oracle.
+- A catalog-free engine library build (`bun run build:lib`): the step engine, frame types, seven layout engines, renderers, hit testing, HiDPI helpers, and category labels, emitted as a 13.6 KB ES module.
+
+### Fixed
+
+- Non-deterministic modules that mutated their own `defaultInput`: `ad-star`, `d-star-plus`, `flood-fill-bfs`, and `flood-fill-dfs`.
+- Pseudocode listings with unreferenced lines or out-of-range line numbers in `grundys-game`, `thanos-sort`, and `horvitz-thompson-estimator`.
+- Thirteen type errors in new modules spanning metadata records, tuple casts, generator delegation, and duplicate object keys.
+- Three copies of Space-Saving collapsed into one, and duplicate hash-table and Bell-triangle modules rejected before landing.
+- The quality-gate marker check now ignores published technical terms, so "Gosper's Hack" is not read as a HACK marker.
+
+### Changed
+
+- The manifest generator refuses duplicate algorithm ids, and the catalog test fails if any entry would be silently dropped.
+- README, page metadata, package description, share text, and launch drafts report the current counts.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added
