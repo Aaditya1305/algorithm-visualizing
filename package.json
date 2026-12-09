@@ -41,6 +41,7 @@
         "test:e2e": "playwright test",
         "test:a11y": "playwright test e2e/a11y.spec.ts",
         "check:bundle": "bun scripts/check-bundle-budget.ts",
+        "build:lib": "vite build --config vite.lib.config.ts",
         "lighthouse": "lhci autorun"
     },
     "dependencies": {

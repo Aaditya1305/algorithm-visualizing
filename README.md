@@ -112,6 +112,25 @@ bun scripts/quality-gate.ts
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow and quality bar.
 
+## Using the engine as a library
+
+The replay engine, frame contract, layout engines, renderers, hit testing, and HiDPI helpers are also built as a catalog-free library, so another project can bring its own algorithm modules:
+
+```sh
+bun run build:lib   # writes dist-lib/algorithm-visualizing.js
+```
+
+```ts
+import { StepEngine } from "./dist-lib/algorithm-visualizing.js";
+import myModule from "./my-module";
+
+const engine = new StepEngine();
+engine.load(myModule, myModule.defaultInput);
+const frame = engine.getCurrentFrame();
+```
+
+The library deliberately excludes the 3,000-entry catalog and the app shell. Publishing it to npm is a separate decision, since it needs a stable package name and versioning.
+
 ## Keyboard shortcuts
 
 | Key | Action |
