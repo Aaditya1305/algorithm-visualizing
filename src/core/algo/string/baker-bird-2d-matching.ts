@@ -167,7 +167,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         }
     }
 
-    const rowMatch: number[][] = [];
+    const rowMatch: number[][][] = [];
     for (let row = 0; row < rows; row += 1) {
         const line = text[row] ?? "";
         let state = 0;
