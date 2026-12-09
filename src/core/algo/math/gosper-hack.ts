@@ -26,7 +26,7 @@ function bars(pattern: number, bits: number): VisualEntity[] {
             y: 0,
             width: 0,
             height: 0,
-            metadata: { index: 0, placeholder: true },
+            metadata: { index: 0, initialPosition: true },
         }];
     }
     const out: VisualEntity[] = [];

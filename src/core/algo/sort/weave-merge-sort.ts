@@ -200,8 +200,8 @@ const module: AlgorithmModule = {
         "if the range has at most one element: it is already sorted",
         "sort the left half, then sort the right half",
         "weave the halves: R[0], L[0], R[1], L[1], …",
-        "compare the next woven element with its left neighbour",
-        "while out of order: shift the neighbour right and insert",
+        "compare the next woven element with its left neighbor",
+        "while out of order: shift the neighbor right and insert",
         "done: every woven range has been repaired and is sorted",
     ],
     education: {

@@ -51,7 +51,10 @@ for (const file of files) {
     const violations = new Set<string>();
     const source = await Bun.file(file).text();
 
-    if (MARKER.test(source) || /\bplaceholder\b/i.test(source.replace(TECHNICAL_TERMS, ""))) {
+    // Strip published titles and technical terms first so a real name such
+    // as "Gosper's Hack" is not mistaken for a HACK marker.
+    const withoutTerms = source.replace(TECHNICAL_TERMS, "");
+    if (MARKER.test(withoutTerms) || /\bplaceholder\b/i.test(withoutTerms)) {
         violations.add("todo-marker");
     }
     if (MOJIBAKE.test(source)) {

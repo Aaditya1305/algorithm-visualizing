@@ -31,7 +31,7 @@
  * ---------------------------------------------------------------------------
  * Visualization mapping
  * ---------------------------------------------------------------------------
- *   - Triangle vertices are labelled v0..v2 and the ray runs from O.
+ *   - Triangle vertices are labeled v0..v2 and the ray runs from O.
  *   - Entities used by the current step are YELLOW (comparing).
  *   - The hit point is GREEN (sorted) with edges to each vertex.
  *

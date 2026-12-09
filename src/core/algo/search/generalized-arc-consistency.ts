@@ -269,7 +269,7 @@ const module: AlgorithmModule = {
     ],
     education: {
         intuition:
-            "Arc consistency asks whether each value of a variable can be paired with some value of every neighbour. With a constraint over three or more variables the same idea needs a whole tuple as the witness. GAC-2001 stores where the last witness was found and starts there next time, because deleted values never come back.",
+            "Arc consistency asks whether each value of a variable can be paired with some value of every neighbor. With a constraint over three or more variables the same idea needs a whole tuple as the witness. GAC-2001 stores where the last witness was found and starts there next time, because deleted values never come back.",
         invariants: [
             "Every value still in a domain has a support tuple for each constraint that mentions it.",
             "Support indices only move forward, never backward.",
