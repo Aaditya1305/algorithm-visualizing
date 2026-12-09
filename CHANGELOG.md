@@ -10,6 +10,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Nothing yet.
 
+## [1.1.0] - 2026-12-09
+
+### Added
+
+- The catalog grows from 3,000 to 3,151 verified algorithms across 20 categories, each added by a parallel review wave with full metadata, textbook pseudocode, all seven education fields, and a companion property test. Every algorithm is its own conventional commit.
+- Category-sharded catalog: the app entry imports only a 20-entry category index, and each category's metadata and code loaders load on demand. The initial payload drops from 194.5 KB to 56.7 KB gzipped and stays flat as the catalog grows.
+- Command palette, embed mode, scoped random picker, algorithm of the day, streaks, local achievements, high-contrast theme, copy-pseudocode, print stylesheet, touch zoom and swipe, and sidebar project links.
+- "Why this step" explanations, a predict-the-next-step quiz generated from real frames, and an accessible glossary over every writeup.
+- Guided learning paths, three design articles, per-category social cards, `llms.txt`, and an RSS feed in the documentation site.
+- Pseudocode accuracy validator and a catalog-wide frame-integrity and determinism harness.
+- Playwright end-to-end and axe accessibility suites, coverage thresholds, Lighthouse budgets, a gzip-aware bundle budget, and a post-deploy smoke check.
+
+### Fixed
+
+- Non-deterministic modules that mutated their own default input (`ad-star`, `d-star-plus`, `flood-fill-bfs`, `flood-fill-dfs`), found by the new harness.
+- 169 modules whose pseudocode highlighting skipped lines, resolving 284 orphan lines with their tests re-run.
+- A duplicated `elias-fano` module and the `stoer-wagner-min-cut` id collision, now rejected by the generator.
+- A scrollable details panel that was not keyboard reachable.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
