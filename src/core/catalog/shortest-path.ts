@@ -1,7 +1,7 @@
 /**
  * catalog/shortest-path.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 69 algorithms in the
+ * Metadata and code loaders for the 80 algorithms in the
  * shortest-path category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -81,12 +81,36 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/bidirectional-dijkstra"),
     },
     {
+        id: "conflict-based-search",
+        name: "Conflict-Based Search",
+        category: "shortest-path" as const,
+        complexity: { time: "O(agents · CT nodes · low-level)", space: "O(agents · path)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/conflict-based-search"),
+    },
+    {
         id: "contraction-hierarchies",
         name: "Contraction Hierarchies",
         category: "shortest-path" as const,
         complexity: { time: "O(E log V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/contraction-hierarchies"),
+    },
+    {
+        id: "count-shortest-paths",
+        name: "Counting Shortest Paths",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V² + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/count-shortest-paths"),
+    },
+    {
+        id: "critical-path-method",
+        name: "Critical Path Method",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/critical-path-method"),
     },
     {
         id: "customizable-route-planning",
@@ -257,6 +281,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/greedy-spanner"),
     },
     {
+        id: "hop-spanner",
+        name: "Hop Spanner",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V·(V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/hop-spanner"),
+    },
+    {
         id: "howard-minimum-cost-to-time-ratio",
         name: "Howard Minimum Cost-to-Time Ratio Cycle",
         category: "shortest-path" as const,
@@ -271,6 +303,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^4)", space: "O(n^2)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/hub-labeling"),
+    },
+    {
+        id: "hybrid-a-star",
+        name: "Hybrid A*",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V·H log(V·H))", space: "O(V·H)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/hybrid-a-star"),
     },
     {
         id: "johnson",
@@ -361,12 +401,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/minimax-path-mst"),
     },
     {
+        id: "minimum-color-path",
+        name: "Minimum Color Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O(2^C (V + E))", space: "O(2^C V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/minimum-color-path"),
+    },
+    {
         id: "multi-source-bfs",
         name: "Multi-Source BFS",
         category: "shortest-path" as const,
         complexity: { time: "O(V + E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/multi-source-bfs"),
+    },
+    {
+        id: "multiobjective-shortest-path",
+        name: "Biobjective Shortest Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O(L·E·log L)", space: "O(V + E + L)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/multiobjective-shortest-path"),
     },
     {
         id: "pallottino-algorithm",
@@ -385,6 +441,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/pareto-bicriteria-shortest-path"),
     },
     {
+        id: "partial-expansion-a-star",
+        name: "Partial Expansion A*",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/partial-expansion-a-star"),
+    },
+    {
         id: "perimeter-search",
         name: "Perimeter Search",
         category: "shortest-path" as const,
@@ -399,6 +463,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log V)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/plateau-branching"),
+    },
+    {
+        id: "probabilistic-roadmap",
+        name: "Probabilistic Roadmap",
+        category: "shortest-path" as const,
+        complexity: { time: "O(N² + E log V)", space: "O(N + E)" },
+        visualType: "point" as const,
+        load: () => import("../algo/path/probabilistic-roadmap"),
     },
     {
         id: "reach-routing",
@@ -481,6 +553,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/shortest-path-dag"),
     },
     {
+        id: "shortest-path-verification",
+        name: "Shortest-Path Verification",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/shortest-path-verification"),
+    },
+    {
         id: "spfa",
         name: "SPFA",
         category: "shortest-path" as const,
@@ -511,6 +591,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/time-dependent-fifo-shortest-path"),
+    },
+    {
+        id: "time-window-shortest-path",
+        name: "Time-Window Shortest Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O((V + E) log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/time-window-shortest-path"),
     },
     {
         id: "transit-node-routing",

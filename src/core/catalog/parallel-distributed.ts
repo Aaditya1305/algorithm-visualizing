@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 179 algorithms in the
+ * Metadata and code loaders for the 185 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -417,6 +417,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/distributed-lock-redlock"),
     },
     {
+        id: "dolev-strong",
+        name: "Dolev-Strong Broadcast",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(f·n²)", space: "O(n²)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/dolev-strong"),
+    },
+    {
         id: "dotted-version-vector",
         name: "Dotted Version Vector",
         category: "parallel-distributed" as const,
@@ -431,6 +439,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(r)", space: "O(r)" },
         visualType: "grid" as const,
         load: () => import("../algo/parallel-distributed/dynamo-vector-reconciliation"),
+    },
+    {
+        id: "elimination-backoff-stack",
+        name: "Elimination Stack",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(k)", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/parallel-distributed/elimination-backoff-stack"),
     },
     {
         id: "epaxos",
@@ -817,6 +833,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/parallel-bfs"),
     },
     {
+        id: "parallel-list-ranking",
+        name: "Parallel List Ranking",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(n log n) work, O(log n) depth", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/parallel-distributed/parallel-list-ranking"),
+    },
+    {
         id: "parallel-merge-sort",
         name: "Parallel Merge Sort",
         category: "parallel-distributed" as const,
@@ -855,6 +879,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d * (n + b))", space: "O(n + b)" },
         visualType: "array" as const,
         load: () => import("../algo/parallel-distributed/parallel-radix-sort"),
+    },
+    {
+        id: "parameter-server",
+        name: "Parameter Server",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(rounds * workers * dimensions)", space: "O(workers * dimensions)" },
+        visualType: "array" as const,
+        load: () => import("../algo/parallel-distributed/parameter-server"),
     },
     {
         id: "pastry-dht",
@@ -1001,6 +1033,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/proof-of-work"),
     },
     {
+        id: "push-sum-gossip",
+        name: "Push-Sum Gossip Averaging",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(rounds * nodes)", space: "O(nodes)" },
+        visualType: "array" as const,
+        load: () => import("../algo/parallel-distributed/push-sum-gossip"),
+    },
+    {
         id: "quorum-read-write",
         name: "Quorum Read/Write",
         category: "parallel-distributed" as const,
@@ -1023,6 +1063,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k) reply messages, k <= n", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/parallel-distributed/raynal-mutex"),
+    },
+    {
+        id: "read-copy-update",
+        name: "Read-Copy-Update",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/read-copy-update"),
     },
     {
         id: "read-one-write-all",

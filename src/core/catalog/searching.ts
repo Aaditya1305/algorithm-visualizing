@@ -1,7 +1,7 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 90 algorithms in the
+ * Metadata and code loaders for the 107 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -31,6 +31,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(e·d²)", space: "O(e·d²)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/ac6-arc-consistency"),
+    },
+    {
+        id: "adaptive-group-testing",
+        name: "Adaptive Group Testing",
+        category: "searching" as const,
+        complexity: { time: "O(d log n) tests", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/adaptive-group-testing"),
     },
     {
         id: "and-or-search",
@@ -63,6 +71,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(e·d²)", space: "O(e·d)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/arc-consistency-ac7"),
+    },
+    {
+        id: "backmarking-search",
+        name: "Backmarking Search",
+        category: "searching" as const,
+        complexity: { time: "O(d^n) worst", space: "O(n·d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/backmarking-search"),
     },
     {
         id: "backtracking-csp-search",
@@ -129,6 +145,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/binary-search-upper-bound"),
     },
     {
+        id: "binary-search-with-lies",
+        name: "Binary Search with One Lie",
+        category: "searching" as const,
+        complexity: { time: "O(n log n) teaching form", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/binary-search-with-lies"),
+    },
+    {
         id: "bitonic-array-search",
         name: "Bitonic Array Search",
         category: "searching" as const,
@@ -143,6 +167,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(b^d) worst", space: "O(d)" },
         visualType: "graph" as const,
         load: () => import("../algo/search/branch-and-bound-search"),
+    },
+    {
+        id: "bucket-elimination",
+        name: "Bucket Elimination",
+        category: "searching" as const,
+        complexity: { time: "O(n d^(w+1))", space: "O(n d^w)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/bucket-elimination"),
     },
     {
         id: "cdcl-sat-solver",
@@ -177,6 +209,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/count-search"),
     },
     {
+        id: "cycle-cutset-conditioning",
+        name: "Cycle Cutset Conditioning",
+        category: "searching" as const,
+        complexity: { time: "O(d^k·(n+e))", space: "O(n+e)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/cycle-cutset-conditioning"),
+    },
+    {
         id: "davis-putnam-sat",
         name: "Davis-Putnam SAT",
         category: "searching" as const,
@@ -199,6 +239,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1) expected", space: "O(m)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/double-hashing"),
+    },
+    {
+        id: "dpll-model-counting",
+        name: "DPLL Model Counting",
+        category: "searching" as const,
+        complexity: { time: "O(2^n · m)", space: "O(n + m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/dpll-model-counting"),
     },
     {
         id: "dpll-sat-search",
@@ -273,6 +321,38 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/frequency-search"),
     },
     {
+        id: "frontier-search",
+        name: "Frontier Search",
+        category: "searching" as const,
+        complexity: { time: "O(E + V²)", space: "O(V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/frontier-search"),
+    },
+    {
+        id: "generalized-arc-consistency",
+        name: "Generalized Arc Consistency (GAC-2001)",
+        category: "searching" as const,
+        complexity: { time: "O(e·d·t)", space: "O(n·d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/generalized-arc-consistency"),
+    },
+    {
+        id: "goal-regression",
+        name: "Goal Regression Search",
+        category: "searching" as const,
+        complexity: { time: "O(B^L) worst", space: "O(V)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/goal-regression"),
+    },
+    {
+        id: "graphplan",
+        name: "Graphplan",
+        category: "searching" as const,
+        complexity: { time: "polynomial graph, exponential extraction", space: "O(|P| L + |A| L)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/graphplan"),
+    },
+    {
         id: "greedy-best-first-search",
         name: "Greedy Best-First Search",
         category: "searching" as const,
@@ -297,6 +377,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/heap-select"),
     },
     {
+        id: "horn-sat",
+        name: "Horn-SAT",
+        category: "searching" as const,
+        complexity: { time: "O(v · c)", space: "O(v)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/horn-sat"),
+    },
+    {
         id: "ida-star-search",
         name: "IDA* Search",
         category: "searching" as const,
@@ -319,6 +407,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n) expected and worst", space: "O(1) auxiliary" },
         visualType: "array" as const,
         load: () => import("../algo/search/introselect"),
+    },
+    {
+        id: "iterative-broadening-search",
+        name: "Iterative Broadening Search",
+        category: "searching" as const,
+        complexity: { time: "O(b^d) worst", space: "O(d)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/search/iterative-broadening-search"),
     },
     {
         id: "jump-search",
@@ -377,12 +473,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/lossy-counting"),
     },
     {
+        id: "maintaining-arc-consistency",
+        name: "Maintaining Arc Consistency (MAC)",
+        category: "searching" as const,
+        complexity: { time: "O(d^n) worst case", space: "O(n²)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/maintaining-arc-consistency"),
+    },
+    {
         id: "majority-vote-search",
         name: "Majority Vote Search",
         category: "searching" as const,
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/search/majority-vote-search"),
+    },
+    {
+        id: "maxsat",
+        name: "MaxSAT (Branch and Bound)",
+        category: "searching" as const,
+        complexity: { time: "O(2^n m)", space: "O(n + m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/maxsat"),
     },
     {
         id: "median-of-medians-select",
@@ -617,14 +729,6 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/sorted-matrix-binary-search"),
     },
     {
-        id: "space-saving-algorithm",
-        name: "Space Saving Algorithm",
-        category: "searching" as const,
-        complexity: { time: "O(N k)", space: "O(k)" },
-        visualType: "grid" as const,
-        load: () => import("../algo/search/space-saving-algorithm"),
-    },
-    {
         id: "sqrt-decomposition-search",
         name: "Sqrt Decomposition Search",
         category: "searching" as const,
@@ -641,6 +745,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/sss-star"),
     },
     {
+        id: "stalmarck-dilemma",
+        name: "Stålmarck's Method",
+        category: "searching" as const,
+        complexity: { time: "O(2^n) worst", space: "O(n+m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/stalmarck-dilemma"),
+    },
+    {
         id: "sticky-sampling",
         name: "Sticky Sampling",
         category: "searching" as const,
@@ -655,6 +767,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n × m)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/search/sublist-search"),
+    },
+    {
+        id: "successive-halving",
+        name: "Successive Halving",
+        category: "searching" as const,
+        complexity: { time: "O(k log k)", space: "O(k)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/successive-halving"),
     },
     {
         id: "ternary-search",
@@ -719,6 +839,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(flips × clauses)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/walksat-search"),
+    },
+    {
+        id: "weighted-median",
+        name: "Weighted Median",
+        category: "searching" as const,
+        complexity: { time: "O(n) expected", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/weighted-median"),
+    },
+    {
+        id: "xor-sat",
+        name: "XOR-SAT (Gaussian Elimination)",
+        category: "searching" as const,
+        complexity: { time: "O(m n^2)", space: "O(m n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/xor-sat"),
     },
     {
         id: "zhu-takaoka",

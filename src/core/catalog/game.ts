@@ -1,7 +1,7 @@
 /**
  * catalog/game.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 109 algorithms in the
+ * Metadata and code loaders for the 115 algorithms in the
  * game category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -369,6 +369,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/game/green-hackenbush-stalk"),
     },
     {
+        id: "grundys-game",
+        name: "Grundy's Game",
+        category: "game" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/grundys-game"),
+    },
+    {
         id: "hawk-dove",
         name: "Hawk-Dove Game",
         category: "game" as const,
@@ -447,6 +455,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/game/lone-divider-method"),
+    },
+    {
+        id: "mancala-kalah",
+        name: "Kalah (Mancala)",
+        category: "game" as const,
+        complexity: { time: "O(m * s)", space: "O(p)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/mancala-kalah"),
+    },
+    {
+        id: "mastermind-minimax-solver",
+        name: "Mastermind Minimax Solver",
+        category: "game" as const,
+        complexity: { time: "O(turns * codes^2)", space: "O(codes^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/mastermind-minimax-solver"),
     },
     {
         id: "matching-pennies",
@@ -681,6 +705,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/game/retrograde-analysis"),
     },
     {
+        id: "rubinstein-bargaining",
+        name: "Rubinstein Bargaining",
+        category: "game" as const,
+        complexity: { time: "O(T)", space: "O(T)" },
+        visualType: "array" as const,
+        load: () => import("../algo/game/rubinstein-bargaining"),
+    },
+    {
         id: "shapley-shubik-power-index",
         name: "Shapley-Shubik Power Index",
         category: "game" as const,
@@ -695,6 +727,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n! * n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/game/shapley-value"),
+    },
+    {
+        id: "silver-dollar-game",
+        name: "Silver Dollar Game",
+        category: "game" as const,
+        complexity: { time: "O(coins)", space: "O(strip)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/silver-dollar-game"),
     },
     {
         id: "single-transferable-vote",
@@ -727,6 +767,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(moves)", space: "O(spots)" },
         visualType: "grid" as const,
         load: () => import("../algo/game/sprouts"),
+    },
+    {
+        id: "stackelberg-security-game",
+        name: "Stackelberg Security Game",
+        category: "game" as const,
+        complexity: { time: "O(C(t, k) * t)", space: "O(t)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/stackelberg-security-game"),
     },
     {
         id: "staircase-nim",

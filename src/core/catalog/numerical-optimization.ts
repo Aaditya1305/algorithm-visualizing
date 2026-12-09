@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 173 algorithms in the
+ * Metadata and code loaders for the 179 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -289,6 +289,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/numerical-optimization/cholesky-decomposition"),
     },
     {
+        id: "clenshaw-curtis-quadrature",
+        name: "Clenshaw-Curtis Quadrature",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/clenshaw-curtis-quadrature"),
+    },
+    {
         id: "cma-es",
         name: "CMA-ES",
         category: "numerical-optimization" as const,
@@ -359,6 +367,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations * grid * planes)", space: "O(planes)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/cutting-plane-method"),
+    },
+    {
+        id: "cyclic-reduction",
+        name: "Cyclic Reduction",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/cyclic-reduction"),
     },
     {
         id: "dai-yuan",
@@ -607,6 +623,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/numerical-optimization/gaussian-quadrature"),
+    },
+    {
+        id: "gershgorin-disks",
+        name: "Gershgorin Disks",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/gershgorin-disks"),
     },
     {
         id: "givens-rotation",
@@ -1057,12 +1081,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/numerical-optimization/predictor-corrector"),
     },
     {
+        id: "procrustes-analysis",
+        name: "Procrustes Analysis",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/numerical-optimization/procrustes-analysis"),
+    },
+    {
         id: "projected-gradient",
         name: "Projected Gradient Descent",
         category: "numerical-optimization" as const,
         complexity: { time: "O(iterations * d)", space: "O(d)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/projected-gradient"),
+    },
+    {
+        id: "prony-method",
+        name: "Prony's Method",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(p^3 + N p^2)", space: "O(p^2 + N)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/prony-method"),
     },
     {
         id: "proximal-gradient",
@@ -1231,6 +1271,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/secant-method"),
+    },
+    {
+        id: "sequential-quadratic-programming",
+        name: "Sequential Quadratic Programming",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(iterations * n^3)", space: "O(n^2)" },
+        visualType: "array" as const,
+        load: () => import("../algo/numerical-optimization/sequential-quadratic-programming"),
     },
     {
         id: "sherman-morrison-formula",

@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 145 algorithms in the
+ * Metadata and code loaders for the 151 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -121,6 +121,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/quantum/boson-sampling"),
     },
     {
+        id: "bucket-brigade-qram",
+        name: "Bucket-Brigade QRAM",
+        category: "quantum" as const,
+        complexity: { time: "O(depth)", space: "O(2^depth)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/bucket-brigade-qram"),
+    },
+    {
         id: "classical-shadows",
         name: "Classical Shadows (Bell State Simulation)",
         category: "quantum" as const,
@@ -223,6 +231,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(q) simulated", space: "O(q) simulated" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/discrete-logarithm-quantum"),
+    },
+    {
+        id: "draper-quantum-adder",
+        name: "Draper Quantum Adder",
+        category: "quantum" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/draper-quantum-adder"),
     },
     {
         id: "dynamical-decoupling",
@@ -377,6 +393,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/quantum/hamiltonian-simulation"),
     },
     {
+        id: "helstrom-state-discrimination",
+        name: "Helstrom State Discrimination",
+        category: "quantum" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/helstrom-state-discrimination"),
+    },
+    {
         id: "hhl-linear-system",
         name: "HHL Linear System (Small Model)",
         category: "quantum" as const,
@@ -487,6 +511,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O((m-1)!!)", space: "O(m)" },
         visualType: "point" as const,
         load: () => import("../algo/quantum/minimum-weight-perfect-matching-decoder"),
+    },
+    {
+        id: "parameter-shift-rule",
+        name: "Parameter-Shift Rule",
+        category: "quantum" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/parameter-shift-rule"),
     },
     {
         id: "path-integral-monte-carlo",
@@ -655,6 +687,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1) for four bits", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/quantum-hamming-weight-estimation"),
+    },
+    {
+        id: "quantum-imaginary-time-evolution",
+        name: "Imaginary-Time Evolution",
+        category: "quantum" as const,
+        complexity: { time: "O(steps·terms·2^q)", space: "O(2^q)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/quantum-imaginary-time-evolution"),
     },
     {
         id: "quantum-inverse-qft",
@@ -1127,6 +1167,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(excitations * 2^n) simulated", space: "O(2^n) simulated" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/unitary-coupled-cluster"),
+    },
+    {
+        id: "universal-quantum-cloning",
+        name: "Universal Quantum Cloning",
+        category: "quantum" as const,
+        complexity: { time: "O(1) three qubits", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/universal-quantum-cloning"),
     },
     {
         id: "variational-quantum-classifier",

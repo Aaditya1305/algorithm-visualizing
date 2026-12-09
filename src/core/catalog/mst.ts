@@ -1,13 +1,21 @@
 /**
  * catalog/mst.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 36 algorithms in the
+ * Metadata and code loaders for the 46 algorithms in the
  * mst category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
 import type { CatalogEntry } from "./index";
 
 export const ENTRIES: CatalogEntry[] = [
+    {
+        id: "all-terminal-reliability",
+        name: "All-Terminal Reliability",
+        category: "mst" as const,
+        complexity: { time: "O(2^E) worst", space: "O(subgraphs)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/mst/all-terminal-reliability"),
+    },
     {
         id: "boruvka",
         name: "Borůvka's MST",
@@ -97,6 +105,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/gabow-mst"),
     },
     {
+        id: "ghs-distributed-mst",
+        name: "GHS Distributed MST",
+        category: "mst" as const,
+        complexity: { time: "O(E log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/ghs-distributed-mst"),
+    },
+    {
         id: "hanan-grid-rectilinear-steiner",
         name: "Hanan Grid Rectilinear Steiner Tree",
         category: "mst" as const,
@@ -119,6 +135,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k E^2 log E)", space: "O(k E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/k-best-spanning-trees"),
+    },
+    {
+        id: "k-minimum-spanning-tree",
+        name: "k-Minimum Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(C(V,k) · E log E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/k-minimum-spanning-tree"),
     },
     {
         id: "karger-klein-tarjan-randomized-mst",
@@ -151,6 +175,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/kruskal"),
+    },
+    {
+        id: "kruskal-reconstruction-tree",
+        name: "Kruskal Reconstruction Tree",
+        category: "mst" as const,
+        complexity: { time: "O(E log E) build, O(log n) query", space: "O(V)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/mst/kruskal-reconstruction-tree"),
     },
     {
         id: "matrix-tree-theorem-counting",
@@ -233,6 +265,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/minimum-spanning-forest"),
     },
     {
+        id: "minimum-stretch-spanning-tree",
+        name: "Minimum Stretch Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(V³ + E·V²·passes)", space: "O(V² + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/minimum-stretch-spanning-tree"),
+    },
+    {
         id: "mst-sensitivity-analysis",
         name: "MST Sensitivity Analysis",
         category: "mst" as const,
@@ -249,6 +289,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/mst-verification-tarjan"),
     },
     {
+        id: "pareto-spanning-tree",
+        name: "Pareto Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(V^(V-2) · (V + P))", space: "O(V + E + P)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/pareto-spanning-tree"),
+    },
+    {
         id: "prim-heap",
         name: "Prim's MST (Heap)",
         category: "mst" as const,
@@ -263,6 +311,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V²)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/prim-matrix"),
+    },
+    {
+        id: "prize-collecting-steiner-tree",
+        name: "Prize-Collecting Steiner Tree",
+        category: "mst" as const,
+        complexity: { time: "O(3^k V + 2^k E log V)", space: "O(2^k V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/prize-collecting-steiner-tree"),
+    },
+    {
+        id: "rainbow-spanning-tree",
+        name: "Rainbow Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(r·E²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/rainbow-spanning-tree"),
     },
     {
         id: "rectilinear-mst",
@@ -295,5 +359,21 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^E V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/spanning-tree-enumeration"),
+    },
+    {
+        id: "steiner-forest-approximation",
+        name: "Steiner Forest (Primal-Dual)",
+        category: "mst" as const,
+        complexity: { time: "O(E² log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/steiner-forest-approximation"),
+    },
+    {
+        id: "strongly-connected-spanning-subgraph",
+        name: "Strongly Connected Spanning Subgraph",
+        category: "mst" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/strongly-connected-spanning-subgraph"),
     },
 ];

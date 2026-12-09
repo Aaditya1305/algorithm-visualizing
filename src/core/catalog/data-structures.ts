@@ -1,13 +1,21 @@
 /**
  * catalog/data-structures.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 261 algorithms in the
+ * Metadata and code loaders for the 277 algorithms in the
  * data-structures category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
 import type { CatalogEntry } from "./index";
 
 export const ENTRIES: CatalogEntry[] = [
+    {
+        id: "2q-cache",
+        name: "2Q Cache",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) expected access", space: "O(capacity)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/2q-cache"),
+    },
     {
         id: "aa-tree",
         name: "AA Tree",
@@ -89,6 +97,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/avl-tree"),
     },
     {
+        id: "b-epsilon-tree",
+        name: "B-epsilon Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O((log_B n) / epsilon) amortized", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/b-epsilon-tree"),
+    },
+    {
         id: "b-heap-external",
         name: "B-Heap",
         category: "data-structures" as const,
@@ -127,6 +143,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n) ops", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/b-tree"),
+    },
+    {
+        id: "balanced-parentheses-tree",
+        name: "Balanced Parentheses Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) rank/select", space: "O(n) bits" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/balanced-parentheses-tree"),
     },
     {
         id: "ball-tree",
@@ -279,6 +303,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n) insert and deleteMin", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/bootstrapped-heap"),
+    },
+    {
+        id: "braun-tree",
+        name: "Braun Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) cons, tail, index", space: "O(n) shared" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/braun-tree"),
     },
     {
         id: "brodal-heap",
@@ -729,12 +761,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/elias-fano"),
     },
     {
+        id: "elimination-stack",
+        name: "Elimination Stack",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) push/pop", space: "O(n + W)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/elimination-stack"),
+    },
+    {
         id: "euler-tour-tree",
         name: "Euler Tour Tree",
         category: "data-structures" as const,
         complexity: { time: "O(log n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/euler-tour-tree"),
+    },
+    {
+        id: "exponential-tree",
+        name: "Exponential Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(log u) levels", space: "O(n log u)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/exponential-tree"),
     },
     {
         id: "extendible-hashing",
@@ -1033,6 +1081,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/kdb-tree"),
     },
     {
+        id: "kinetic-heap",
+        name: "Kinetic Heap",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) per event", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/kinetic-heap"),
+    },
+    {
+        id: "kinetic-tournament-tree",
+        name: "Kinetic Tournament Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) repair per event", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/kinetic-tournament-tree"),
+    },
+    {
         id: "kll-sketch",
         name: "KLL Sketch",
         category: "data-structures" as const,
@@ -1159,6 +1223,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n) avg", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/m-tree"),
+    },
+    {
+        id: "masstree",
+        name: "Masstree",
+        category: "data-structures" as const,
+        complexity: { time: "O((key length / slice) log B)", space: "O(total key length)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/masstree"),
     },
     {
         id: "merge-sort-tree",
@@ -1385,12 +1457,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/persistent-stack"),
     },
     {
+        id: "persistent-union-find",
+        name: "Persistent Union-Find",
+        category: "data-structures" as const,
+        complexity: { time: "O(log² n) find at a past version", space: "O(n log n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/persistent-union-find"),
+    },
+    {
         id: "persistent-vector",
         name: "Persistent Vector",
         category: "data-structures" as const,
         complexity: { time: "O(log n) get/set, amortized O(1) push", space: "O(n) shared" },
         visualType: "array" as const,
         load: () => import("../algo/ds/persistent-vector"),
+    },
+    {
+        id: "ph-tree",
+        name: "PH-tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(k) chunks per operation", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/ph-tree"),
     },
     {
         id: "piece-table",
@@ -1415,6 +1503,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n + k) query", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/priority-search-tree"),
+    },
+    {
+        id: "q-digest",
+        name: "Q-Digest",
+        category: "data-structures" as const,
+        complexity: { time: "O(log sigma) insert", space: "O(k log sigma)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/q-digest"),
     },
     {
         id: "quad-edge",
@@ -1553,6 +1649,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/special/reservoir-sampling"),
     },
     {
+        id: "retroactive-priority-queue",
+        name: "Retroactive Priority Queue",
+        category: "data-structures" as const,
+        complexity: { time: "O(n log n) per edit", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/retroactive-priority-queue"),
+    },
+    {
+        id: "ribbon-filter",
+        name: "Ribbon Filter",
+        category: "data-structures" as const,
+        complexity: { time: "O(r·n·w) build, O(w) query", space: "O(r·m) bits" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/ribbon-filter"),
+    },
+    {
         id: "roaring-bitmap",
         name: "Roaring Bitmap",
         category: "data-structures" as const,
@@ -1575,6 +1687,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n) index", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/rope"),
+    },
+    {
+        id: "rrb-tree",
+        name: "RRB Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O(log n) index, concat", space: "O(n) shared" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/rrb-tree"),
     },
     {
         id: "scalable-bloom-filter",
@@ -1695,6 +1815,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n) insert", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/sorted-linked-list"),
+    },
+    {
+        id: "space-saving",
+        name: "Space-Saving",
+        category: "data-structures" as const,
+        complexity: { time: "O(n · k)", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/space-saving"),
     },
     {
         id: "sparse-set",

@@ -1,7 +1,7 @@
 /**
  * catalog/string.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 134 algorithms in the
+ * Metadata and code loaders for the 154 algorithms in the
  * string category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -33,6 +33,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/aho-corasick"),
     },
     {
+        id: "anagram-grouping",
+        name: "Anagram Grouping",
+        category: "string" as const,
+        complexity: { time: "O(total letters · log per word)", space: "O(total letters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/anagram-grouping"),
+    },
+    {
+        id: "anagram-substring-search",
+        name: "Anagram Substring Search",
+        category: "string" as const,
+        complexity: { time: "O(n + m)", space: "O(alphabet)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/anagram-substring-search"),
+    },
+    {
         id: "apostolico-giancarlo-search",
         name: "Apostolico-Giancarlo Search",
         category: "string" as const,
@@ -49,12 +65,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/special/arithmetic-coding"),
     },
     {
+        id: "baker-bird-2d-matching",
+        name: "Baker-Bird 2D Matching",
+        category: "string" as const,
+        complexity: { time: "O(n*m + p*w)", space: "O(n*m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/baker-bird-2d-matching"),
+    },
+    {
         id: "banded-dp-approx-matching",
         name: "Banded DP Approx",
         category: "string" as const,
         complexity: { time: "O(nk)", space: "O(nk)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/banded-dp-approx-matching"),
+    },
+    {
+        id: "base64-encoding",
+        name: "Base64 Encoding",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/base64-encoding"),
     },
     {
         id: "bndm-dawg-matching",
@@ -135,6 +167,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/checksum-fletcher"),
+    },
+    {
+        id: "cologne-phonetics",
+        name: "Cologne Phonetics",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/cologne-phonetics"),
     },
     {
         id: "colussi-search",
@@ -223,6 +263,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k^n)", space: "O(k^n)" },
         visualType: "text" as const,
         load: () => import("../algo/string/de-bruijn-sequence"),
+    },
+    {
+        id: "dice-coefficient",
+        name: "Sørensen-Dice Coefficient",
+        category: "string" as const,
+        complexity: { time: "O(n + m)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/dice-coefficient"),
     },
     {
         id: "distinct-substrings-count",
@@ -449,6 +497,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/jaro-winkler-similarity"),
     },
     {
+        id: "kangaroo-approximate-matching",
+        name: "Kangaroo Approximate Matching",
+        category: "string" as const,
+        complexity: { time: "O(n * m * k)", space: "O(m)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/kangaroo-approximate-matching"),
+    },
+    {
         id: "knuth-morris-pratt",
         name: "KMP",
         category: "string" as const,
@@ -657,6 +713,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/minimal-string-generator"),
     },
     {
+        id: "minimum-window-substring",
+        name: "Minimum Window Substring",
+        category: "string" as const,
+        complexity: { time: "O(n + m)", space: "O(alphabet)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/minimum-window-substring"),
+    },
+    {
         id: "move-to-front-transform",
         name: "Move-To-Front",
         category: "string" as const,
@@ -705,12 +769,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/nysiis"),
     },
     {
+        id: "order-preserving-matching",
+        name: "Order-Preserving Matching",
+        category: "string" as const,
+        complexity: { time: "O(n * m log m)", space: "O(m)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/order-preserving-matching"),
+    },
+    {
         id: "osa-distance",
         name: "Optimal String Alignment Distance",
         category: "string" as const,
         complexity: { time: "O(n*m)", space: "O(n*m)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/osa-distance"),
+    },
+    {
+        id: "packrat-parsing",
+        name: "Packrat Parsing",
+        category: "string" as const,
+        complexity: { time: "O(n * grammar size)", space: "O(n * grammar size)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/packrat-parsing"),
     },
     {
         id: "palindromic-factorization",
@@ -759,6 +839,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n + m·σ)", space: "O(m·σ)" },
         visualType: "graph" as const,
         load: () => import("../algo/string/prefix-function-auto"),
+    },
+    {
+        id: "punycode",
+        name: "Punycode",
+        category: "string" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/punycode"),
     },
     {
         id: "q-gram-filter-search",
@@ -825,6 +913,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/rolling-hash-2d"),
     },
     {
+        id: "roman-numeral-conversion",
+        name: "Roman Numeral Conversion",
+        category: "string" as const,
+        complexity: { time: "O(k)", space: "O(k)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/roman-numeral-conversion"),
+    },
+    {
         id: "run-length-encoding",
         name: "Run-Length Encoding",
         category: "string" as const,
@@ -855,6 +951,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n) build, O(m) query", space: "O(n)" },
         visualType: "text" as const,
         load: () => import("../algo/string/sam-occurrence-queries"),
+    },
+    {
+        id: "sardinas-patterson-code-check",
+        name: "Sardinas-Patterson Code Check",
+        category: "string" as const,
+        complexity: { time: "O(t * s * c)", space: "O(t * s)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/sardinas-patterson-code-check"),
     },
     {
         id: "sequitur-grammar-inference",
@@ -897,6 +1001,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/shift-or-bitap"),
     },
     {
+        id: "shortest-common-superstring",
+        name: "Shortest Common Superstring (Greedy)",
+        category: "string" as const,
+        complexity: { time: "O(n^3 * L)", space: "O(total length)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/shortest-common-superstring"),
+    },
+    {
         id: "shortest-unique-substring",
         name: "Shortest Unique Substring",
         category: "string" as const,
@@ -929,12 +1041,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/soundex-phonetic-coding"),
     },
     {
+        id: "spaced-seed-matching",
+        name: "Spaced-Seed Matching",
+        category: "string" as const,
+        complexity: { time: "O(n * m) worst case", space: "O(m)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/spaced-seed-matching"),
+    },
+    {
         id: "string-attractor-greedy",
         name: "String Attractor (Greedy)",
         category: "string" as const,
         complexity: { time: "O(n^3)", space: "O(n^2)" },
         visualType: "text" as const,
         load: () => import("../algo/string/string-attractor-greedy"),
+    },
+    {
+        id: "subsequence-automaton",
+        name: "Subsequence Automaton",
+        category: "string" as const,
+        complexity: { time: "O(n*sigma + total query length)", space: "O(n*sigma)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/subsequence-automaton"),
     },
     {
         id: "subset-construction",
@@ -993,12 +1121,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/sunday-quick-shift"),
     },
     {
+        id: "text-justification",
+        name: "Text Justification",
+        category: "string" as const,
+        complexity: { time: "O(total characters)", space: "O(total characters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/text-justification"),
+    },
+    {
         id: "thompson-nfa-construction",
         name: "Thompson NFA",
         category: "string" as const,
         complexity: { time: "O(|regex|)", space: "O(|regex|)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/thompson-nfa-construction"),
+    },
+    {
+        id: "thue-morse-sequence",
+        name: "Thue-Morse Sequence",
+        category: "string" as const,
+        complexity: { time: "O(2^r)", space: "O(2^r)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/thue-morse-sequence"),
     },
     {
         id: "tunstall-coding",
@@ -1025,6 +1169,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/unary-coding"),
     },
     {
+        id: "utf8-encoding",
+        name: "UTF-8 Encoding",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/utf8-encoding"),
+    },
+    {
         id: "weighted-edit-distance",
         name: "Weighted Edit Distance",
         category: "string" as const,
@@ -1039,6 +1191,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2) teaching version", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/string/weiner-algorithm"),
+    },
+    {
+        id: "winnowing-fingerprint",
+        name: "Winnowing Fingerprint",
+        category: "string" as const,
+        complexity: { time: "O(n·w)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/winnowing-fingerprint"),
     },
     {
         id: "wu-manber-search",

@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 184 algorithms in the
+ * Metadata and code loaders for the 195 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -55,6 +55,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/production-systems/b-tree-insert-split"),
+    },
+    {
+        id: "backpressure-flow-control",
+        name: "Backpressure Flow Control",
+        category: "production-systems" as const,
+        complexity: { time: "O(t)", space: "O(t)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/backpressure-flow-control"),
     },
     {
         id: "bitmap-index",
@@ -281,6 +289,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/command-logging"),
     },
     {
+        id: "connection-pool",
+        name: "Connection Pool",
+        category: "production-systems" as const,
+        complexity: { time: "O(events * pool size)", space: "O(pool size + waiters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/connection-pool"),
+    },
+    {
         id: "content-defined-chunking",
         name: "Content-Defined Chunking",
         category: "production-systems" as const,
@@ -359,6 +375,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/dictionary-encoding-rle"),
+    },
+    {
+        id: "doublewrite-buffer",
+        name: "Doublewrite Buffer",
+        category: "production-systems" as const,
+        complexity: { time: "O(w + p)", space: "O(p)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/doublewrite-buffer"),
     },
     {
         id: "dp-sgd",
@@ -585,6 +609,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/grace-hash-join"),
     },
     {
+        id: "group-commit",
+        name: "Group Commit",
+        category: "production-systems" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/group-commit"),
+    },
+    {
         id: "hash-join",
         name: "Hash Join",
         category: "production-systems" as const,
@@ -615,6 +647,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(m * k)", space: "O(k)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/heavy-keepers"),
+    },
+    {
+        id: "hierarchical-timing-wheel",
+        name: "Hierarchical Timing Wheel",
+        category: "production-systems" as const,
+        complexity: { time: "O(1) amortized per timer", space: "O(W * levels + timers)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/hierarchical-timing-wheel"),
     },
     {
         id: "hierarchical-token-bucket",
@@ -825,6 +865,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/mark-and-sweep-garbage-collection"),
     },
     {
+        id: "merkle-mountain-range",
+        name: "Merkle Mountain Range",
+        category: "production-systems" as const,
+        complexity: { time: "O(n log n)", space: "O(log n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/merkle-mountain-range"),
+    },
+    {
         id: "mru-cache",
         name: "Most Recently Used Cache",
         category: "production-systems" as const,
@@ -871,6 +919,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(w + s)", space: "O(s)" },
         visualType: "array" as const,
         load: () => import("../algo/production-systems/nagle-algorithm"),
+    },
+    {
+        id: "napi-interrupt-coalescing",
+        name: "NAPI Interrupt Coalescing",
+        category: "production-systems" as const,
+        complexity: { time: "O(total packets)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/napi-interrupt-coalescing"),
     },
     {
         id: "negative-cache",
@@ -1017,6 +1073,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/read-through-cache"),
     },
     {
+        id: "redis-active-expiration",
+        name: "Redis Key Expiration",
+        category: "production-systems" as const,
+        complexity: { time: "O(1) per access, O(samples) per cycle", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/redis-active-expiration"),
+    },
+    {
         id: "redo-log",
         name: "Redo Log (Immediate Recovery)",
         category: "production-systems" as const,
@@ -1073,6 +1137,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/round-robin-scheduling"),
     },
     {
+        id: "s3-fifo-cache",
+        name: "S3-FIFO Cache",
+        category: "production-systems" as const,
+        complexity: { time: "O(n * capacity)", space: "O(capacity)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/s3-fifo-cache"),
+    },
+    {
         id: "segment-cleaning",
         name: "LFS Segment Cleaning (Cost-Benefit)",
         category: "production-systems" as const,
@@ -1121,6 +1193,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/session-window"),
     },
     {
+        id: "shadow-paging",
+        name: "Shadow Paging Recovery",
+        category: "production-systems" as const,
+        complexity: { time: "O(w)", space: "O(pages)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/shadow-paging"),
+    },
+    {
         id: "shortest-job-first",
         name: "Shortest Job First",
         category: "production-systems" as const,
@@ -1135,6 +1215,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(T * p)", space: "O(p + T)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/shortest-remaining-time-first"),
+    },
+    {
+        id: "sieve-cache",
+        name: "SIEVE Cache Eviction",
+        category: "production-systems" as const,
+        complexity: { time: "O(n)", space: "O(capacity)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/sieve-cache"),
     },
     {
         id: "single-flight-cache",
@@ -1191,14 +1279,6 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O((L + R) log(L + R))", space: "O(L + R)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/sort-merge-join"),
-    },
-    {
-        id: "space-saving",
-        name: "SpaceSaving",
-        category: "production-systems" as const,
-        complexity: { time: "O(m * k)", space: "O(k)" },
-        visualType: "grid" as const,
-        load: () => import("../algo/production-systems/space-saving"),
     },
     {
         id: "stochastic-fair-queuing",
@@ -1415,6 +1495,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n * r)", space: "O(n + r)" },
         visualType: "array" as const,
         load: () => import("../algo/production-systems/weighted-round-robin"),
+    },
+    {
+        id: "wound-wait",
+        name: "Wound-Wait Deadlock Prevention",
+        category: "production-systems" as const,
+        complexity: { time: "O(r * t)", space: "O(r + t)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/wound-wait"),
     },
     {
         id: "write-ahead-log-recovery",
