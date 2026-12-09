@@ -154,9 +154,16 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
 
     yield emit(
         `Grundy numbers 0..${heap}: [${g.join(", ")}].`,
-        4,
+        3,
         makeCells(heap, g, 0, reachable, mex),
         { table: g.slice(0, heap + 1), mex, winning },
+    );
+
+    yield emit(
+        `Done: a nonzero Grundy number means the heap is ${winning ? "a win" : "a loss"} for the player to move.`,
+        4,
+        makeCells(heap, g, 0, reachable, mex),
+        { mex, winning },
     );
 }
 
