@@ -1,7 +1,7 @@
 /**
  * catalog/mst.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 40 algorithms in the
+ * Metadata and code loaders for the 44 algorithms in the
  * mst category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -105,6 +105,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/gabow-mst"),
     },
     {
+        id: "ghs-distributed-mst",
+        name: "GHS Distributed MST",
+        category: "mst" as const,
+        complexity: { time: "O(E log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/ghs-distributed-mst"),
+    },
+    {
         id: "hanan-grid-rectilinear-steiner",
         name: "Hanan Grid Rectilinear Steiner Tree",
         category: "mst" as const,
@@ -167,6 +175,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/kruskal"),
+    },
+    {
+        id: "kruskal-reconstruction-tree",
+        name: "Kruskal Reconstruction Tree",
+        category: "mst" as const,
+        complexity: { time: "O(E log E) build, O(log n) query", space: "O(V)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/mst/kruskal-reconstruction-tree"),
     },
     {
         id: "matrix-tree-theorem-counting",
@@ -289,6 +305,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/prim-matrix"),
     },
     {
+        id: "prize-collecting-steiner-tree",
+        name: "Prize-Collecting Steiner Tree",
+        category: "mst" as const,
+        complexity: { time: "O(3^k V + 2^k E log V)", space: "O(2^k V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/prize-collecting-steiner-tree"),
+    },
+    {
         id: "rainbow-spanning-tree",
         name: "Rainbow Spanning Tree",
         category: "mst" as const,
@@ -327,5 +351,13 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^E V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/spanning-tree-enumeration"),
+    },
+    {
+        id: "strongly-connected-spanning-subgraph",
+        name: "Strongly Connected Spanning Subgraph",
+        category: "mst" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/strongly-connected-spanning-subgraph"),
     },
 ];

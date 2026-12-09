@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 176 algorithms in the
+ * Metadata and code loaders for the 178 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -1089,6 +1089,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/numerical-optimization/projected-gradient"),
     },
     {
+        id: "prony-method",
+        name: "Prony's Method",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(p^3 + N p^2)", space: "O(p^2 + N)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/prony-method"),
+    },
+    {
         id: "proximal-gradient",
         name: "Proximal Gradient Descent (L1)",
         category: "numerical-optimization" as const,
@@ -1255,6 +1263,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/secant-method"),
+    },
+    {
+        id: "sequential-quadratic-programming",
+        name: "Sequential Quadratic Programming",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(iterations * n^3)", space: "O(n^2)" },
+        visualType: "array" as const,
+        load: () => import("../algo/numerical-optimization/sequential-quadratic-programming"),
     },
     {
         id: "sherman-morrison-formula",

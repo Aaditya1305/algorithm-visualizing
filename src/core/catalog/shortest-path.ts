@@ -1,7 +1,7 @@
 /**
  * catalog/shortest-path.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 74 algorithms in the
+ * Metadata and code loaders for the 78 algorithms in the
  * shortest-path category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -95,6 +95,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/contraction-hierarchies"),
+    },
+    {
+        id: "count-shortest-paths",
+        name: "Counting Shortest Paths",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V² + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/count-shortest-paths"),
     },
     {
         id: "customizable-route-planning",
@@ -385,6 +393,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/minimax-path-mst"),
     },
     {
+        id: "minimum-color-path",
+        name: "Minimum Color Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O(2^C (V + E))", space: "O(2^C V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/minimum-color-path"),
+    },
+    {
         id: "multi-source-bfs",
         name: "Multi-Source BFS",
         category: "shortest-path" as const,
@@ -521,6 +537,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/shortest-path-dag"),
     },
     {
+        id: "shortest-path-verification",
+        name: "Shortest-Path Verification",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/shortest-path-verification"),
+    },
+    {
         id: "spfa",
         name: "SPFA",
         category: "shortest-path" as const,
@@ -551,6 +575,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/time-dependent-fifo-shortest-path"),
+    },
+    {
+        id: "time-window-shortest-path",
+        name: "Time-Window Shortest Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O((V + E) log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/time-window-shortest-path"),
     },
     {
         id: "transit-node-routing",

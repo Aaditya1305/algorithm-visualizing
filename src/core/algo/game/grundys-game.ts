@@ -154,7 +154,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
 
     yield emit(
         `Grundy numbers 0..${heap}: [${g.join(", ")}].`,
-        3,
+        4,
         makeCells(heap, g, 0, reachable, mex),
         { table: g.slice(0, heap + 1), mex, winning },
     );
@@ -196,6 +196,7 @@ const module: AlgorithmModule = {
         "start with one heap and the Grundy table of smaller heaps",
         "for each unequal split i + j of the heap: reachable xor = g[i] xor g[j]",
         "take mex: the smallest nonnegative value no split reaches",
+        "tabulate bottom-up: g[n] uses only g[i] for i < n",
         "done: a nonzero Grundy number is a win for the player to move",
     ],
 };

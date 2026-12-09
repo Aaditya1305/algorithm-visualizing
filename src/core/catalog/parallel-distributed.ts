@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 182 algorithms in the
+ * Metadata and code loaders for the 184 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -873,6 +873,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/parallel-distributed/parallel-radix-sort"),
     },
     {
+        id: "parameter-server",
+        name: "Parameter Server",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(rounds * workers * dimensions)", space: "O(workers * dimensions)" },
+        visualType: "array" as const,
+        load: () => import("../algo/parallel-distributed/parameter-server"),
+    },
+    {
         id: "pastry-dht",
         name: "Pastry DHT Routing",
         category: "parallel-distributed" as const,
@@ -1015,6 +1023,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(16^difficulty) hashes", space: "O(window)" },
         visualType: "array" as const,
         load: () => import("../algo/parallel-distributed/proof-of-work"),
+    },
+    {
+        id: "push-sum-gossip",
+        name: "Push-Sum Gossip Averaging",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(rounds * nodes)", space: "O(nodes)" },
+        visualType: "array" as const,
+        load: () => import("../algo/parallel-distributed/push-sum-gossip"),
     },
     {
         id: "quorum-read-write",

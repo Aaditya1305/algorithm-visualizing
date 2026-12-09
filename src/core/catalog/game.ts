@@ -1,7 +1,7 @@
 /**
  * catalog/game.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 112 algorithms in the
+ * Metadata and code loaders for the 114 algorithms in the
  * game category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -721,6 +721,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/game/shapley-value"),
     },
     {
+        id: "silver-dollar-game",
+        name: "Silver Dollar Game",
+        category: "game" as const,
+        complexity: { time: "O(coins)", space: "O(strip)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/silver-dollar-game"),
+    },
+    {
         id: "single-transferable-vote",
         name: "Single Transferable Vote",
         category: "game" as const,
@@ -751,6 +759,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(moves)", space: "O(spots)" },
         visualType: "grid" as const,
         load: () => import("../algo/game/sprouts"),
+    },
+    {
+        id: "stackelberg-security-game",
+        name: "Stackelberg Security Game",
+        category: "game" as const,
+        complexity: { time: "O(C(t, k) * t)", space: "O(t)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/stackelberg-security-game"),
     },
     {
         id: "staircase-nim",

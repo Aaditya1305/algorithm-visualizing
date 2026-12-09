@@ -1,10 +1,10 @@
 /**
- * stalmarck-sat.test.ts – Correctness, frame-shape, termination and
+ * stalmarck-dilemma.test.ts – Correctness, frame-shape, termination and
  * determinism checks for Stålmarck's method.
  */
 
 import { describe, expect, it } from "vitest";
-import stalmarck, { stalmarckSolve } from "./stalmarck-sat";
+import stalmarck, { stalmarckSolve } from "./stalmarck-dilemma";
 
 function framesFor(input: unknown) {
     return [...stalmarck.run(input)];

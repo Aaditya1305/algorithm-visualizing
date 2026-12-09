@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 190 algorithms in the
+ * Metadata and code loaders for the 194 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -279,6 +279,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(commands)", space: "O(commands + state)" },
         visualType: "array" as const,
         load: () => import("../algo/production-systems/command-logging"),
+    },
+    {
+        id: "connection-pool",
+        name: "Connection Pool",
+        category: "production-systems" as const,
+        complexity: { time: "O(events * pool size)", space: "O(pool size + waiters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/connection-pool"),
     },
     {
         id: "content-defined-chunking",
@@ -625,6 +633,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/production-systems/heavy-keepers"),
     },
     {
+        id: "hierarchical-timing-wheel",
+        name: "Hierarchical Timing Wheel",
+        category: "production-systems" as const,
+        complexity: { time: "O(1) amortized per timer", space: "O(W * levels + timers)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/hierarchical-timing-wheel"),
+    },
+    {
         id: "hierarchical-token-bucket",
         name: "Hierarchical Token Bucket",
         category: "production-systems" as const,
@@ -831,6 +847,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V+E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/production-systems/mark-and-sweep-garbage-collection"),
+    },
+    {
+        id: "merkle-mountain-range",
+        name: "Merkle Mountain Range",
+        category: "production-systems" as const,
+        complexity: { time: "O(n log n)", space: "O(log n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/merkle-mountain-range"),
     },
     {
         id: "mru-cache",
@@ -1095,6 +1119,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d)", space: "O(p)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/round-robin-scheduling"),
+    },
+    {
+        id: "s3-fifo-cache",
+        name: "S3-FIFO Cache",
+        category: "production-systems" as const,
+        complexity: { time: "O(n * capacity)", space: "O(capacity)" },
+        visualType: "array" as const,
+        load: () => import("../algo/production-systems/s3-fifo-cache"),
     },
     {
         id: "segment-cleaning",

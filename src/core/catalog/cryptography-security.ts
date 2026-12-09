@@ -1,7 +1,7 @@
 /**
  * catalog/cryptography-security.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 242 algorithms in the
+ * Metadata and code loaders for the 246 algorithms in the
  * cryptography-security category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -225,6 +225,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/cryptography-security/bike-kem"),
     },
     {
+        id: "binary-golay-code",
+        name: "Binary Golay Code",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n^2) encode, O(1) decode", space: "O(2^11)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/binary-golay-code"),
+    },
+    {
         id: "blake2b-hash",
         name: "BLAKE2b Hash (Toy Compression)",
         category: "cryptography-security" as const,
@@ -383,6 +391,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(rounds)", space: "O(rounds)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/cham-cipher"),
+    },
+    {
+        id: "chameleon-hash",
+        name: "Chameleon Hash",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(log p)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/chameleon-hash"),
     },
     {
         id: "cipher-block-chaining",
@@ -823,6 +839,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1) per block", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/idea-cipher"),
+    },
+    {
+        id: "identity-based-encryption",
+        name: "Identity-Based Encryption",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(1) toy", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/identity-based-encryption"),
     },
     {
         id: "j-pake",
@@ -1391,6 +1415,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/ripemd-160"),
+    },
+    {
+        id: "rsa-accumulator",
+        name: "RSA Accumulator",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(log exponent) per update", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/rsa-accumulator"),
     },
     {
         id: "rsa-encryption-decryption",

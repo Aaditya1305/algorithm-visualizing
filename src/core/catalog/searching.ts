@@ -1,7 +1,7 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 96 algorithms in the
+ * Metadata and code loaders for the 104 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -31,6 +31,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(e·d²)", space: "O(e·d²)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/ac6-arc-consistency"),
+    },
+    {
+        id: "adaptive-group-testing",
+        name: "Adaptive Group Testing",
+        category: "searching" as const,
+        complexity: { time: "O(d log n) tests", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/adaptive-group-testing"),
     },
     {
         id: "and-or-search",
@@ -137,6 +145,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/binary-search-upper-bound"),
     },
     {
+        id: "binary-search-with-lies",
+        name: "Binary Search with One Lie",
+        category: "searching" as const,
+        complexity: { time: "O(n log n) teaching form", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/binary-search-with-lies"),
+    },
+    {
         id: "bitonic-array-search",
         name: "Bitonic Array Search",
         category: "searching" as const,
@@ -151,6 +167,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(b^d) worst", space: "O(d)" },
         visualType: "graph" as const,
         load: () => import("../algo/search/branch-and-bound-search"),
+    },
+    {
+        id: "bucket-elimination",
+        name: "Bucket Elimination",
+        category: "searching" as const,
+        complexity: { time: "O(n d^(w+1))", space: "O(n d^w)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/bucket-elimination"),
     },
     {
         id: "cdcl-sat-solver",
@@ -215,6 +239,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1) expected", space: "O(m)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/double-hashing"),
+    },
+    {
+        id: "dpll-model-counting",
+        name: "DPLL Model Counting",
+        category: "searching" as const,
+        complexity: { time: "O(2^n · m)", space: "O(n + m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/dpll-model-counting"),
     },
     {
         id: "dpll-sat-search",
@@ -423,6 +455,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/search/majority-vote-search"),
+    },
+    {
+        id: "maxsat",
+        name: "MaxSAT (Branch and Bound)",
+        category: "searching" as const,
+        complexity: { time: "O(2^n m)", space: "O(n + m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/maxsat"),
     },
     {
         id: "median-of-medians-select",
@@ -686,7 +726,7 @@ export const ENTRIES: CatalogEntry[] = [
         category: "searching" as const,
         complexity: { time: "O(2^n) worst", space: "O(n+m)" },
         visualType: "grid" as const,
-        load: () => import("../algo/search/stalmarck-sat"),
+        load: () => import("../algo/search/stalmarck-dilemma"),
     },
     {
         id: "sticky-sampling",
@@ -703,6 +743,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n × m)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/search/sublist-search"),
+    },
+    {
+        id: "successive-halving",
+        name: "Successive Halving",
+        category: "searching" as const,
+        complexity: { time: "O(k log k)", space: "O(k)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/successive-halving"),
     },
     {
         id: "ternary-search",
@@ -767,6 +815,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(flips × clauses)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/walksat-search"),
+    },
+    {
+        id: "weighted-median",
+        name: "Weighted Median",
+        category: "searching" as const,
+        complexity: { time: "O(n) expected", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/weighted-median"),
+    },
+    {
+        id: "xor-sat",
+        name: "XOR-SAT (Gaussian Elimination)",
+        category: "searching" as const,
+        complexity: { time: "O(m n^2)", space: "O(m n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/xor-sat"),
     },
     {
         id: "zhu-takaoka",

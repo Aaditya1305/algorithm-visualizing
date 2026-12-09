@@ -1,7 +1,7 @@
 /**
  * catalog/geometry.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 145 algorithms in the
+ * Metadata and code loaders for the 153 algorithms in the
  * geometry category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -31,6 +31,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(sqrt n) typical", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/annular-nearest-neighbor"),
+    },
+    {
+        id: "apollonian-gasket",
+        name: "Apollonian Gasket",
+        category: "geometry" as const,
+        complexity: { time: "O(C^2) per snapshot", space: "O(C)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/apollonian-gasket"),
     },
     {
         id: "art-gallery-guard-fisk",
@@ -103,6 +111,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(s * o)", space: "O(p)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/bug-algorithm-navigation"),
+    },
+    {
+        id: "canny-edge-detection",
+        name: "Canny Edge Detection",
+        category: "geometry" as const,
+        complexity: { time: "O(rows · cols)", space: "O(rows · cols)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/canny-edge-detection"),
+    },
+    {
+        id: "catmull-clark-subdivision",
+        name: "Catmull-Clark Subdivision",
+        category: "geometry" as const,
+        complexity: { time: "O(V + E + F)", space: "O(V + E + F)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/catmull-clark-subdivision"),
     },
     {
         id: "catmull-rom-spline",
@@ -297,6 +321,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/dewall-delaunay"),
     },
     {
+        id: "diamond-square-terrain",
+        name: "Diamond-Square Terrain",
+        category: "geometry" as const,
+        complexity: { time: "O(n²)", space: "O(n²)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/diamond-square-terrain"),
+    },
+    {
         id: "divide-conquer-convex-hull",
         name: "Divide-and-Conquer Convex Hull",
         category: "geometry" as const,
@@ -401,6 +433,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/gjk-convex-polygon-distance"),
     },
     {
+        id: "great-circle-distance-haversine",
+        name: "Great-Circle Distance (Haversine)",
+        category: "geometry" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/great-circle-distance-haversine"),
+    },
+    {
         id: "greiner-hormann",
         name: "Greiner-Hormann Polygon Clipping",
         category: "geometry" as const,
@@ -481,6 +521,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/hilbert-curve-point-ordering"),
     },
     {
+        id: "homography-dlt",
+        name: "Homography (DLT)",
+        category: "geometry" as const,
+        complexity: { time: "O(n + 8^3)", space: "O(8^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/homography-dlt"),
+    },
+    {
         id: "hough-transform",
         name: "Hough Transform (Line Detection)",
         category: "geometry" as const,
@@ -503,6 +551,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n * h)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/incremental-convex-hull"),
+    },
+    {
+        id: "inverse-distance-weighting-interpolation",
+        name: "Inverse Distance Weighting",
+        category: "geometry" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/inverse-distance-weighting-interpolation"),
     },
     {
         id: "iterative-closest-point",
@@ -791,6 +847,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "graph" as const,
         load: () => import("../algo/geo/optics-clustering"),
+    },
+    {
+        id: "order-2-voronoi",
+        name: "Order-2 Voronoi Diagram",
+        category: "geometry" as const,
+        complexity: { time: "O(n³ · v)", space: "O(n² · v)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/order-2-voronoi"),
     },
     {
         id: "pick-theorem-lattice-points",

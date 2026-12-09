@@ -123,7 +123,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         entities: makeBars(samples, samples.length, true),
         edges: [],
         description: `Done: Horvitz-Thompson total ${total.toFixed(3)}, naive sum ${naiveSum.toFixed(3)}, ratio estimate ${(inverseSum > 0 ? total / inverseSum : 0).toFixed(3)}.`,
-        codeLineNumber: 3,
+        codeLineNumber: 4,
         layout: "array",
         meta: { n: samples.length, total, naiveSum, ratioEstimate: inverseSum > 0 ? total / inverseSum : 0 },
     };
@@ -168,6 +168,7 @@ const module: AlgorithmModule = {
         "read the values y and the inclusion probabilities pi",
         "for each unit compute the weighted contribution y[i] / pi[i]",
         "add the contribution to the running total estimate",
+        "the estimator is unbiased whenever every inclusion probability is positive",
         "done: report the Horvitz-Thompson total",
     ],
 };

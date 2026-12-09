@@ -1,13 +1,21 @@
 /**
  * catalog/math.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 231 algorithms in the
+ * Metadata and code loaders for the 239 algorithms in the
  * math category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
 import type { CatalogEntry } from "./index";
 
 export const ENTRIES: CatalogEntry[] = [
+    {
+        id: "ackermann-function",
+        name: "Ackermann Function",
+        category: "math" as const,
+        complexity: { time: "non-elementary", space: "O(calls)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/ackermann-function"),
+    },
     {
         id: "addition-chain-brauer-star",
         name: "Addition Chain (Brauer Star)",
@@ -151,6 +159,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n) per digit", space: "O(1)" },
         visualType: "text" as const,
         load: () => import("../algo/math/bbp-pi-hex-digits"),
+    },
+    {
+        id: "bell-numbers",
+        name: "Bell Numbers",
+        category: "math" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/bell-numbers"),
     },
     {
         id: "berlekamp-massey",
@@ -457,6 +473,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/cubic-reciprocity"),
     },
     {
+        id: "delannoy-numbers",
+        name: "Delannoy Numbers",
+        category: "math" as const,
+        complexity: { time: "O(m n)", space: "O(m n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/delannoy-numbers"),
+    },
+    {
         id: "determinant-gaussian",
         name: "Determinant by Gaussian Elimination",
         category: "math" as const,
@@ -641,6 +665,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/factorial-prime-exponent-legendre"),
     },
     {
+        id: "faddeev-leverrier",
+        name: "Faddeev-LeVerrier Algorithm",
+        category: "math" as const,
+        complexity: { time: "O(n^4)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/faddeev-leverrier"),
+    },
+    {
         id: "farey-sequence",
         name: "Farey Sequence",
         category: "math" as const,
@@ -735,6 +767,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log max norm)", space: "O(1)" },
         visualType: "point" as const,
         load: () => import("../algo/math/gauss-lattice-reduction"),
+    },
+    {
+        id: "gauss-legendre-quadrature",
+        name: "Gauss-Legendre Quadrature",
+        category: "math" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/gauss-legendre-quadrature"),
     },
     {
         id: "gaussian-elimination",
@@ -1265,6 +1305,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/multiplicative-order-finding"),
     },
     {
+        id: "multipoint-evaluation",
+        name: "Multipoint Evaluation",
+        category: "math" as const,
+        complexity: { time: "O(M(n) log n)", space: "O(n deg f)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/multipoint-evaluation"),
+    },
+    {
         id: "ncr-precompute-factorials",
         name: "nCr via Factorial Table",
         category: "math" as const,
@@ -1543,6 +1591,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(count + period)", space: "O(count)" },
         visualType: "array" as const,
         load: () => import("../algo/math/random-number-lcg"),
+    },
+    {
+        id: "recaman-sequence",
+        name: "Recamán Sequence",
+        category: "math" as const,
+        complexity: { time: "O(N)", space: "O(N)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/recaman-sequence"),
     },
     {
         id: "regula-falsi-illinois",
@@ -1855,5 +1911,13 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(p)", space: "O(1)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/wilson-theorem-prime-test"),
+    },
+    {
+        id: "zeckendorf-representation",
+        name: "Zeckendorf Representation",
+        category: "math" as const,
+        complexity: { time: "O(log n)", space: "O(log n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/zeckendorf-representation"),
     },
 ];

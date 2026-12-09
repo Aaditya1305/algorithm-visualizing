@@ -1,7 +1,7 @@
 /**
  * catalog/data-structures.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 271 algorithms in the
+ * Metadata and code loaders for the 275 algorithms in the
  * data-structures category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -95,6 +95,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n) ops", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/avl-tree"),
+    },
+    {
+        id: "b-epsilon-tree",
+        name: "B-epsilon Tree",
+        category: "data-structures" as const,
+        complexity: { time: "O((log_B n) / epsilon) amortized", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/b-epsilon-tree"),
     },
     {
         id: "b-heap-external",
@@ -1217,6 +1225,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/m-tree"),
     },
     {
+        id: "masstree",
+        name: "Masstree",
+        category: "data-structures" as const,
+        complexity: { time: "O((key length / slice) log B)", space: "O(total key length)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ds/masstree"),
+    },
+    {
         id: "merge-sort-tree",
         name: "Merge Sort Tree",
         category: "data-structures" as const,
@@ -1441,6 +1457,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/persistent-stack"),
     },
     {
+        id: "persistent-union-find",
+        name: "Persistent Union-Find",
+        category: "data-structures" as const,
+        complexity: { time: "O(log² n) find at a past version", space: "O(n log n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/persistent-union-find"),
+    },
+    {
         id: "persistent-vector",
         name: "Persistent Vector",
         category: "data-structures" as const,
@@ -1479,6 +1503,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n + k) query", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/priority-search-tree"),
+    },
+    {
+        id: "q-digest",
+        name: "Q-Digest",
+        category: "data-structures" as const,
+        complexity: { time: "O(log sigma) insert", space: "O(k log sigma)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/q-digest"),
     },
     {
         id: "quad-edge",

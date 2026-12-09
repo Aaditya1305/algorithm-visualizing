@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 148 algorithms in the
+ * Metadata and code loaders for the 150 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -119,6 +119,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(C(n+m-1,n) * n * n!)", space: "O(C(n+m-1,n) * m)" },
         visualType: "grid" as const,
         load: () => import("../algo/quantum/boson-sampling"),
+    },
+    {
+        id: "bucket-brigade-qram",
+        name: "Bucket-Brigade QRAM",
+        category: "quantum" as const,
+        complexity: { time: "O(depth)", space: "O(2^depth)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/bucket-brigade-qram"),
     },
     {
         id: "classical-shadows",
@@ -1151,6 +1159,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(excitations * 2^n) simulated", space: "O(2^n) simulated" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/unitary-coupled-cluster"),
+    },
+    {
+        id: "universal-quantum-cloning",
+        name: "Universal Quantum Cloning",
+        category: "quantum" as const,
+        complexity: { time: "O(1) three qubits", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/quantum/universal-quantum-cloning"),
     },
     {
         id: "variational-quantum-classifier",

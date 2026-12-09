@@ -1,7 +1,7 @@
 /**
  * catalog/flow.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 68 algorithms in the
+ * Metadata and code loaders for the 72 algorithms in the
  * flow category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -55,6 +55,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V³)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/blossom"),
+    },
+    {
+        id: "bottleneck-assignment",
+        name: "Bottleneck Assignment",
+        category: "flow" as const,
+        complexity: { time: "O(log(VE) * V E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/bottleneck-assignment"),
     },
     {
         id: "boykov-kolmogorov",
@@ -199,6 +207,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V E^2)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/gomory-hu-tree"),
+    },
+    {
+        id: "graph-cut-image-segmentation",
+        name: "Graph-Cut Image Segmentation",
+        category: "flow" as const,
+        complexity: { time: "O(V²·E) with Dinic", space: "O(V + E)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/flow/graph-cut-image-segmentation"),
     },
     {
         id: "hao-orlin-min-cut",
@@ -441,6 +457,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/flow/parametric-max-flow"),
     },
     {
+        id: "permanent-ryser",
+        name: "Permanent by Ryser's Formula",
+        category: "flow" as const,
+        complexity: { time: "O(n · 2^n)", space: "O(n²)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/flow/permanent-ryser"),
+    },
+    {
         id: "popular-matching",
         name: "Popular Matching",
         category: "flow" as const,
@@ -487,6 +511,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(T V E^2)", space: "O(T(V + E))" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/quickest-flow-time-expanded"),
+    },
+    {
+        id: "rank-maximal-matching",
+        name: "Rank-Maximal Matching",
+        category: "flow" as const,
+        complexity: { time: "O(n^3)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/rank-maximal-matching"),
     },
     {
         id: "replace-by",

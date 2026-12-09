@@ -1,7 +1,7 @@
 /**
  * catalog/tree.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 70 algorithms in the
+ * Metadata and code loaders for the 74 algorithms in the
  * tree category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -185,6 +185,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/mos-on-trees"),
     },
     {
+        id: "neighbor-joining",
+        name: "Neighbor Joining",
+        category: "tree" as const,
+        complexity: { time: "O(V³)", space: "O(V²)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/neighbor-joining"),
+    },
+    {
         id: "optimal-bst",
         name: "Optimal BST",
         category: "tree" as const,
@@ -223,6 +231,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V)", space: "O(V)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/rerooting-dp"),
+    },
+    {
+        id: "sankoff-parsimony",
+        name: "Sankoff Parsimony",
+        category: "tree" as const,
+        complexity: { time: "O(n·k²)", space: "O(n·k)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/sankoff-parsimony"),
     },
     {
         id: "self-adjusting-top-tree",
@@ -329,6 +345,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-count-by-cayley"),
     },
     {
+        id: "tree-depth-decomposition",
+        name: "Tree-Depth Decomposition",
+        category: "tree" as const,
+        complexity: { time: "O(3^n)", space: "O(2^n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-depth-decomposition"),
+    },
+    {
         id: "tree-diameter",
         name: "Tree Diameter",
         category: "tree" as const,
@@ -415,6 +439,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-isomorphism-unrooted"),
+    },
+    {
+        id: "tree-k-center",
+        name: "Tree k-Center",
+        category: "tree" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-k-center"),
     },
     {
         id: "tree-k-dominating-set",

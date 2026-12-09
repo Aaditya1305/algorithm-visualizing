@@ -141,7 +141,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         arr,
         doneStates,
         `Done: ${arr.length} survivor(s) are sorted after ${round} snap(s); ${removed} value(s) were removed.`,
-        3,
+        4,
     );
 }
 
@@ -182,6 +182,7 @@ const module: AlgorithmModule = {
         "start: copy the array and set round ← 0",
         "while the array is not sorted: choose ⌈n/2⌉ positions uniformly at random",
         "snap: keep only the chosen elements, preserving their order",
+        "repeat until sorted, at most n rounds",
         "done: the survivors are sorted (the universe where they are)",
     ],
 };
