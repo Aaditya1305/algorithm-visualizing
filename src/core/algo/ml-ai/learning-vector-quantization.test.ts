@@ -14,7 +14,7 @@ interface Input {
 }
 
 /** Independent reimplementation of the LVQ1 prototype sequence. */
-function reference(input: Input): number[][] {
+function reference(input: Input): number[] {
     const samples = input.samples.map((row) => ({ x: row[0] ?? 0, y: row[1] ?? 0, label: (row[2] ?? 1) >= 0 ? 1 : -1 }));
     const prototypes = input.prototypes.map((row) => ({ x: row[0] ?? 0, y: row[1] ?? 0, label: (row[2] ?? 1) >= 0 ? 1 : -1 }));
     let lr = input.lr;
