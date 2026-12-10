@@ -75,6 +75,26 @@ test("returns to system colors and respects an explicit theme", async ({ page })
     await expect(color).toHaveAttribute("content", "#ffffff");
 });
 
+test("copies the active step link and announces the result", async ({ context, page }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+    const copyButton = page.getByRole("button", { name: "Copy step link" });
+    await expect(copyButton).toBeDisabled();
+
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    await expect(copyButton).toBeEnabled();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".step-counter")).toHaveText(/^2 \//);
+    await copyButton.click();
+    await expect(page.locator(".controls-bar").getByRole("status")).toHaveText("Step link copied.");
+
+    const copied = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+    expect(copied.origin).toBe(new URL(page.url()).origin);
+    expect(copied.pathname).toBe(new URL(page.url()).pathname);
+    expect(copied.searchParams.get("algo")).toBe("bubble-sort");
+    expect(copied.searchParams.get("step")).toBe("1");
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
