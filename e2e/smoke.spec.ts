@@ -1,5 +1,25 @@
 import { expect, test } from "@playwright/test";
 
+test("keeps hovered entity metadata within the canvas at its edges", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    const viewport = page.locator(".visual-container");
+    const bounds = (await viewport.boundingBox())!;
+    await page.mouse.move(bounds.x + bounds.width * 0.93, bounds.y + bounds.height - 24);
+    const tooltip = viewport.locator(".tooltip");
+    await expect(tooltip.locator("dt")).toHaveText(["value", "state", "index"]);
+    await expect(tooltip.locator("dd").last()).toHaveText("5");
+
+    await expect.poll(async () => {
+        const card = await tooltip.boundingBox();
+        return card !== null &&
+            card.x >= bounds.x && card.y >= bounds.y &&
+            card.x + card.width <= bounds.x + bounds.width &&
+            card.y + card.height <= bounds.y + bounds.height;
+    }).toBe(true);
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
