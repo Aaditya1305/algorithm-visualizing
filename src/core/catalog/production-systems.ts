@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 195 algorithms in the
+ * Metadata and code loaders for the 197 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -743,6 +743,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n + drains)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/leaky-bucket-rate-limiter"),
+    },
+    {
+        id: "leapfrog-triejoin",
+        name: "Leapfrog Triejoin",
+        category: "production-systems" as const,
+        complexity: { time: "O((matches + seeks) log L)", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/leapfrog-triejoin"),
     },
     {
         id: "least-connections-load-balancing",
@@ -1535,6 +1543,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d*w)", space: "O(w)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/xor-parity-raid"),
+    },
+    {
+        id: "yannakakis-join",
+        name: "Yannakakis Acyclic Join",
+        category: "production-systems" as const,
+        complexity: { time: "O(input + output)", space: "O(input + output)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/yannakakis-join"),
     },
     {
         id: "zigzag-encoding",

@@ -1,7 +1,7 @@
 /**
  * catalog/data-structures.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 277 algorithms in the
+ * Metadata and code loaders for the 284 algorithms in the
  * data-structures category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -63,6 +63,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n) scan per delete-min (log W layers)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/ds/af-heap"),
+    },
+    {
+        id: "and-inverter-graph",
+        name: "And-Inverter Graph",
+        category: "data-structures" as const,
+        complexity: { time: "O(2^k · gates) evaluate", space: "O(gates)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/ds/and-inverter-graph"),
     },
     {
         id: "arc-cache",
@@ -689,14 +697,6 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/double-array-trie"),
     },
     {
-        id: "doubly-connected-edge-list",
-        name: "Doubly Connected Edge List",
-        category: "data-structures" as const,
-        complexity: { time: "O(1) per link", space: "O(edges)" },
-        visualType: "grid" as const,
-        load: () => import("../algo/ds/doubly-connected-edge-list"),
-    },
-    {
         id: "doubly-linked-list",
         name: "Doubly Linked List",
         category: "data-structures" as const,
@@ -743,6 +743,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log MAX) ops", space: "O(ops·log MAX)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/dynamic-segment-tree"),
+    },
+    {
+        id: "e-graph",
+        name: "E-Graph (Equality Saturation)",
+        category: "data-structures" as const,
+        complexity: { time: "O(n²) closure", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/ds/e-graph"),
     },
     {
         id: "edge-list",
@@ -1505,6 +1513,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/priority-search-tree"),
     },
     {
+        id: "product-quantization",
+        name: "Product Quantization",
+        category: "data-structures" as const,
+        complexity: { time: "O(m·k·d) encode", space: "O(m·k·d + n·m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/product-quantization"),
+    },
+    {
         id: "q-digest",
         name: "Q-Digest",
         category: "data-structures" as const,
@@ -1793,6 +1809,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/skip-list"),
     },
     {
+        id: "skyline-matrix",
+        name: "Skyline (Profile) Matrix",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) access", space: "O(n + nnz)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/skyline-matrix"),
+    },
+    {
         id: "slab-allocator",
         name: "Slab Allocator",
         category: "data-structures" as const,
@@ -1977,6 +2001,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/tlsf-allocator"),
     },
     {
+        id: "toeplitz-matrix",
+        name: "Toeplitz Matrix",
+        category: "data-structures" as const,
+        complexity: { time: "O(1) access, O(n²) matvec", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/toeplitz-matrix"),
+    },
+    {
         id: "top-tree",
         name: "Top Tree",
         category: "data-structures" as const,
@@ -2015,6 +2047,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(|prefix| + C)", space: "O(total characters)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/trie-autocomplete"),
+    },
+    {
+        id: "tucker-decomposition",
+        name: "Tucker Tensor Decomposition",
+        category: "data-structures" as const,
+        complexity: { time: "O(I1·I2·I3·r1·r2·r3)", space: "O(r1·r2·r3 + Σ I·r)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/tucker-decomposition"),
     },
     {
         id: "twin-heap",
@@ -2089,6 +2129,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/van-emde-boas-tree"),
     },
     {
+        id: "vandermonde-matrix",
+        name: "Vandermonde Matrix",
+        category: "data-structures" as const,
+        complexity: { time: "O(n·m) evaluate", space: "O(n·m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/vandermonde-matrix"),
+    },
+    {
         id: "vector-clock",
         name: "Vector Clock",
         category: "data-structures" as const,
@@ -2159,6 +2207,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log n) ops", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/weight-balanced-tree"),
+    },
+    {
+        id: "winged-edge",
+        name: "Winged-Edge Mesh",
+        category: "data-structures" as const,
+        complexity: { time: "O(E) build, O(k) face walk", space: "O(V + E + F)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/ds/winged-edge"),
     },
     {
         id: "work-stealing-deque-chase-lev",

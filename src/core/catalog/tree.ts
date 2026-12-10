@@ -1,7 +1,7 @@
 /**
  * catalog/tree.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 76 algorithms in the
+ * Metadata and code loaders for the 84 algorithms in the
  * tree category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -233,6 +233,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/rerooting-dp"),
     },
     {
+        id: "robinson-foulds-distance",
+        name: "Robinson-Foulds Distance",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/robinson-foulds-distance"),
+    },
+    {
         id: "sankoff-parsimony",
         name: "Sankoff Parsimony",
         category: "tree" as const,
@@ -361,6 +369,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-diameter"),
     },
     {
+        id: "tree-distance-k-pairs",
+        name: "Tree Distance-K Pairs",
+        category: "tree" as const,
+        complexity: { time: "O(n*k)", space: "O(n*k)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-distance-k-pairs"),
+    },
+    {
         id: "tree-dominating-set-dp",
         name: "Tree Dominating Set DP",
         category: "tree" as const,
@@ -375,6 +391,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-edge-cover-dp"),
+    },
+    {
+        id: "tree-edge-dominating-set",
+        name: "Tree Edge Dominating Set",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-edge-dominating-set"),
     },
     {
         id: "tree-edge-separator",
@@ -423,6 +447,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-hashing"),
+    },
+    {
+        id: "tree-hook-length-labelings",
+        name: "Tree Hook-Length Labelings",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-hook-length-labelings"),
     },
     {
         id: "tree-hosoya-index",
@@ -489,6 +521,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-max-subtree-sum"),
     },
     {
+        id: "tree-maximum-dissociation-set",
+        name: "Tree Maximum Dissociation Set",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-maximum-dissociation-set"),
+    },
+    {
         id: "tree-maximum-matching-dp",
         name: "Tree Maximum Matching DP",
         category: "tree" as const,
@@ -503,6 +543,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-median"),
+    },
+    {
+        id: "tree-minimum-bisection",
+        name: "Tree Minimum Bisection",
+        category: "tree" as const,
+        complexity: { time: "O(n^2)", space: "O(n^2)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-minimum-bisection"),
     },
     {
         id: "tree-partition-dp",
@@ -569,6 +617,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-steiner-subtree"),
     },
     {
+        id: "tree-subtree-count",
+        name: "Tree Subtree Count",
+        category: "tree" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-subtree-count"),
+    },
+    {
         id: "tree-traversals",
         name: "Tree Traversals",
         category: "tree" as const,
@@ -599,6 +655,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-wiener-index"),
+    },
+    {
+        id: "tree-xor-path-count",
+        name: "Tree XOR Path Count",
+        category: "tree" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-xor-path-count"),
     },
     {
         id: "virtual-tree",

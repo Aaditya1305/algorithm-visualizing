@@ -1,7 +1,7 @@
 /**
  * catalog/math.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 243 algorithms in the
+ * Metadata and code loaders for the 251 algorithms in the
  * math category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -553,6 +553,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/dixon-algorithm"),
     },
     {
+        id: "ducci-sequence",
+        name: "Ducci Sequence",
+        category: "math" as const,
+        complexity: { time: "O(steps)", space: "O(steps)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/ducci-sequence"),
+    },
+    {
         id: "ecpp-primality-proof",
         name: "ECPP Primality Proof",
         category: "math" as const,
@@ -615,6 +623,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log min(a, b))", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/math/euclid-gcd"),
+    },
+    {
+        id: "euclid-mullin-sequence",
+        name: "Euclid-Mullin Sequence",
+        category: "math" as const,
+        complexity: { time: "O(sqrt(a_n))", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/euclid-mullin-sequence"),
+    },
+    {
+        id: "euclidean-rhythm",
+        name: "Euclidean Rhythm",
+        category: "math" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/euclidean-rhythm"),
     },
     {
         id: "euler-totient",
@@ -881,6 +905,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/hamming-code-encode-decode"),
     },
     {
+        id: "happy-number",
+        name: "Happy Number Test",
+        category: "math" as const,
+        complexity: { time: "O(log n) per step", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/happy-number"),
+    },
+    {
         id: "hart-one-line-factorization",
         name: "Hart One-Line Factorization",
         category: "math" as const,
@@ -1137,6 +1169,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/lll-lattice-reduction"),
     },
     {
+        id: "look-and-say-sequence",
+        name: "Look-and-Say Sequence",
+        category: "math" as const,
+        complexity: { time: "O(L) per term", space: "O(L)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/look-and-say-sequence"),
+    },
+    {
         id: "lu-decomposition",
         name: "LU Decomposition",
         category: "math" as const,
@@ -1175,6 +1215,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log_p n)", space: "O(1)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/lucas-theorem"),
+    },
+    {
+        id: "lucky-number-sieve",
+        name: "Lucky Number Sieve",
+        category: "math" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/lucky-number-sieve"),
     },
     {
         id: "machin-formula",
@@ -1895,6 +1943,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log log n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/twin-prime-sieve"),
+    },
+    {
+        id: "ulam-numbers",
+        name: "Ulam Numbers",
+        category: "math" as const,
+        complexity: { time: "O(n^3)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/ulam-numbers"),
+    },
+    {
+        id: "van-eck-sequence",
+        name: "Van Eck's Sequence",
+        category: "math" as const,
+        complexity: { time: "O(N) expected", space: "O(N)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/van-eck-sequence"),
     },
     {
         id: "vincent-root-isolation",

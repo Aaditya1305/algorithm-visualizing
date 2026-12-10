@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 185 algorithms in the
+ * Metadata and code loaders for the 187 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -207,6 +207,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V + E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/parallel-distributed/chandy-misra-misra"),
+    },
+    {
+        id: "chang-roberts-leader-election",
+        name: "Chang-Roberts Election",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(n^2) messages", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/chang-roberts-leader-election"),
     },
     {
         id: "change-data-capture",
@@ -703,6 +711,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(m log m)", space: "O(m*depth)" },
         visualType: "text" as const,
         load: () => import("../algo/parallel-distributed/lseq-crdt"),
+    },
+    {
+        id: "luby-maximal-independent-set",
+        name: "Luby Maximal Independent Set",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O((n + m) log n) expected", space: "O(n + m)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/parallel-distributed/luby-maximal-independent-set"),
     },
     {
         id: "maekawa-mutex",

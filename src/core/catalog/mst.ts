@@ -1,7 +1,7 @@
 /**
  * catalog/mst.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 46 algorithms in the
+ * Metadata and code loaders for the 49 algorithms in the
  * mst category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -47,6 +47,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/degree-constrained-mst-heuristic"),
+    },
+    {
+        id: "directed-steiner-tree",
+        name: "Directed Steiner Tree",
+        category: "mst" as const,
+        complexity: { time: "O(3^k · V + 2^k · (V + E) log V)", space: "O(2^k · V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/directed-steiner-tree"),
     },
     {
         id: "dreyfus-wagner-steiner-tree",
@@ -111,6 +119,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E log V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/ghs-distributed-mst"),
+    },
+    {
+        id: "group-steiner-tree",
+        name: "Group Steiner Tree",
+        category: "mst" as const,
+        complexity: { time: "O(3^g · V + 2^g · (V + E) log V)", space: "O(2^g · V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/group-steiner-tree"),
     },
     {
         id: "hanan-grid-rectilinear-steiner",
@@ -239,6 +255,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^L · (V + E))", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/minimum-labeling-spanning-tree"),
+    },
+    {
+        id: "minimum-range-spanning-tree",
+        name: "Minimum Range Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(E² α(V))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/minimum-range-spanning-tree"),
     },
     {
         id: "minimum-ratio-spanning-tree",

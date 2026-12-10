@@ -1,7 +1,7 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 107 algorithms in the
+ * Metadata and code loaders for the 115 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -161,6 +161,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/bitonic-array-search"),
     },
     {
+        id: "bounds-consistency",
+        name: "Bounds Consistency",
+        category: "searching" as const,
+        complexity: { time: "O(e·n·d)", space: "O(n + e)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/bounds-consistency"),
+    },
+    {
         id: "branch-and-bound-search",
         name: "Branch and Bound Search",
         category: "searching" as const,
@@ -191,6 +199,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(d^n) worst", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/conflict-directed-backjumping"),
+    },
+    {
+        id: "congruence-closure",
+        name: "Congruence Closure",
+        category: "searching" as const,
+        complexity: { time: "O(t² log t)", space: "O(t)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/congruence-closure"),
     },
     {
         id: "consistency-enforcement-search",
@@ -305,6 +321,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/forward-checking-search"),
     },
     {
+        id: "fourier-motzkin-elimination",
+        name: "Fourier-Motzkin Elimination",
+        category: "searching" as const,
+        complexity: { time: "O(m²) per variable", space: "O(m·n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/fourier-motzkin-elimination"),
+    },
+    {
         id: "fractional-cascading",
         name: "Fractional Cascading",
         category: "searching" as const,
@@ -385,6 +409,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/horn-sat"),
     },
     {
+        id: "htn-planning",
+        name: "HTN Planning",
+        category: "searching" as const,
+        complexity: { time: "exponential worst case", space: "O(depth · tasks)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/htn-planning"),
+    },
+    {
         id: "ida-star-search",
         name: "IDA* Search",
         category: "searching" as const,
@@ -439,6 +471,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log(max−min))", space: "O(1)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/kth-in-sorted-matrix-search"),
+    },
+    {
+        id: "lagrangian-relaxation",
+        name: "Lagrangian Relaxation",
+        category: "searching" as const,
+        complexity: { time: "O(iterations·n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/search/lagrangian-relaxation"),
     },
     {
         id: "lazy-select",
@@ -585,6 +625,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/online-median"),
     },
     {
+        id: "partial-order-planning",
+        name: "Partial-Order Planning",
+        category: "searching" as const,
+        complexity: { time: "exponential worst case", space: "O(steps²)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/partial-order-planning"),
+    },
+    {
         id: "pattern-database-search",
         name: "Pattern Database Search",
         category: "searching" as const,
@@ -673,12 +721,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/rbfs-search"),
     },
     {
+        id: "regular-constraint-search",
+        name: "Regular Constraint Propagation",
+        category: "searching" as const,
+        complexity: { time: "O(n·|Q|·|Σ|) per sweep", space: "O(n·|Q|)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/regular-constraint-search"),
+    },
+    {
         id: "rotated-array-search",
         name: "Rotated Array Search",
         category: "searching" as const,
         complexity: { time: "O(log n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/search/rotated-array-search"),
+    },
+    {
+        id: "rtdp-search",
+        name: "Real-Time Dynamic Programming",
+        category: "searching" as const,
+        complexity: { time: "O(trials·steps·|A|·|outcomes|)", space: "O(|S|)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/search/rtdp-search"),
     },
     {
         id: "saddleback-search",

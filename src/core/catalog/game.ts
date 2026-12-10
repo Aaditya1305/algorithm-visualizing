@@ -1,7 +1,7 @@
 /**
  * catalog/game.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 115 algorithms in the
+ * Metadata and code loaders for the 116 algorithms in the
  * game category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -807,6 +807,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n sqrt(n))", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/game/subtract-a-square"),
+    },
+    {
+        id: "surreal-numbers",
+        name: "Surreal Numbers",
+        category: "game" as const,
+        complexity: { time: "O(k) for denominator 2^k", space: "O(options)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/surreal-numbers"),
     },
     {
         id: "sylver-coinage",

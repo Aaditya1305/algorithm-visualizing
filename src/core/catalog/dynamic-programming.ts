@@ -1,7 +1,7 @@
 /**
  * catalog/dynamic-programming.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 138 algorithms in the
+ * Metadata and code loaders for the 146 algorithms in the
  * dynamic-programming category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -71,6 +71,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/dp/binary-tree-maximum-path-sum"),
+    },
+    {
+        id: "binomial-option-pricing",
+        name: "Binomial Option Pricing (Cox-Ross-Rubinstein)",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(N^2)", space: "O(N^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/binomial-option-pricing"),
     },
     {
         id: "bitmask-tsp",
@@ -313,6 +321,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/egg-dropping-dp"),
     },
     {
+        id: "eisner-dependency-parsing",
+        name: "Eisner Projective Dependency Parsing",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n^3)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/eisner-dependency-parsing"),
+    },
+    {
         id: "entringer-alternating-permutations",
         name: "Entringer Numbers",
         category: "dynamic-programming" as const,
@@ -545,6 +561,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/knuth-plass"),
     },
     {
+        id: "knuth-yao-ddg",
+        name: "Knuth-Yao Sampling (DDG Tree)",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(bits^2)", space: "O(bits^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/knuth-yao-ddg"),
+    },
+    {
         id: "lcs",
         name: "Longest Common Subsequence",
         category: "dynamic-programming" as const,
@@ -647,6 +671,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k * |alphabet| * product(lengths))", space: "O(product(lengths))" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/lowrance-wagner-algorithm"),
+    },
+    {
+        id: "lqr-riccati-dp",
+        name: "Linear-Quadratic Regulator (Riccati DP)",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(T)", space: "O(T)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/lqr-riccati-dp"),
     },
     {
         id: "max-product-subarray",
@@ -833,6 +865,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/palindromic-subsequence-count"),
     },
     {
+        id: "parity-game-solver",
+        name: "Parity Game Solver (Zielonka)",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n^d)", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/dp/parity-game-solver"),
+    },
+    {
+        id: "partial-order-alignment",
+        name: "Partial Order Alignment",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(V * m * indegree)", space: "O(V * m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/partial-order-alignment"),
+    },
+    {
         id: "partition-equal-subset-sum",
         name: "Equal Subset Partition",
         category: "dynamic-programming" as const,
@@ -855,6 +903,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(iterations * S^2 * A)", space: "O(S * A)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/policy-iteration"),
+    },
+    {
+        id: "pomdp-value-iteration",
+        name: "POMDP Value Iteration (Tiger)",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(H G |A| |O| |S|^2)", space: "O(H G)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/pomdp-value-iteration"),
     },
     {
         id: "post-office-dp",
@@ -911,6 +967,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n²)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/rod-cutting"),
+    },
+    {
+        id: "rts-smoother",
+        name: "Rauch-Tung-Striebel Smoother",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(T)", space: "O(T)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/rts-smoother"),
     },
     {
         id: "scramble-string",

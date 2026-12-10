@@ -1,7 +1,7 @@
 /**
  * catalog/shortest-path.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 80 algorithms in the
+ * Metadata and code loaders for the 83 algorithms in the
  * shortest-path category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -401,12 +401,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/minimax-path-mst"),
     },
     {
+        id: "minimum-balance-path",
+        name: "Minimum Balance Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O(E · (V + E) log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/minimum-balance-path"),
+    },
+    {
         id: "minimum-color-path",
         name: "Minimum Color Path",
         category: "shortest-path" as const,
         complexity: { time: "O(2^C (V + E))", space: "O(2^C V)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/minimum-color-path"),
+    },
+    {
+        id: "minimum-cycle-through-vertex",
+        name: "Minimum Cycle Through a Vertex",
+        category: "shortest-path" as const,
+        complexity: { time: "O(deg(v)·(V + E) log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/minimum-cycle-through-vertex"),
     },
     {
         id: "multi-source-bfs",
@@ -439,6 +455,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(L·(V + E))", space: "O(L·V)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/pareto-bicriteria-shortest-path"),
+    },
+    {
+        id: "parity-shortest-path",
+        name: "Parity Shortest Path",
+        category: "shortest-path" as const,
+        complexity: { time: "O((V + E) log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/parity-shortest-path"),
     },
     {
         id: "partial-expansion-a-star",

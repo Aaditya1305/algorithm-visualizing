@@ -1,7 +1,7 @@
 /**
  * catalog/geometry.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 157 algorithms in the
+ * Metadata and code loaders for the 165 algorithms in the
  * geometry category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -193,6 +193,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/circle-fit-algebraic"),
     },
     {
+        id: "circle-inversion-transform",
+        name: "Circle Inversion",
+        category: "geometry" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/circle-inversion-transform"),
+    },
+    {
         id: "circle-union-area-sweep",
         name: "Circle Union Area Sweep",
         category: "geometry" as const,
@@ -329,6 +337,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/diamond-square-terrain"),
     },
     {
+        id: "diffusion-limited-aggregation",
+        name: "Diffusion-Limited Aggregation",
+        category: "geometry" as const,
+        complexity: { time: "O(particles * walk length)", space: "O(particles)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/diffusion-limited-aggregation"),
+    },
+    {
         id: "divide-conquer-convex-hull",
         name: "Divide-and-Conquer Convex Hull",
         category: "geometry" as const,
@@ -343,6 +359,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(1)", space: "O(1)" },
         visualType: "graph" as const,
         load: () => import("../algo/geo/dot-cross-product"),
+    },
+    {
+        id: "doubly-connected-edge-list",
+        name: "Doubly-Connected Edge List",
+        category: "geometry" as const,
+        complexity: { time: "O(E log E)", space: "O(V + E)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/doubly-connected-edge-list"),
     },
     {
         id: "douglas-peucker-polyline-simplification",
@@ -729,6 +753,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/lucas-kanade-optical-flow"),
     },
     {
+        id: "mandelbrot-escape-time",
+        name: "Mandelbrot Set (Escape Time)",
+        category: "geometry" as const,
+        complexity: { time: "O(width * height * limit)", space: "O(width * height)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/mandelbrot-escape-time"),
+    },
+    {
         id: "marching-cubes",
         name: "Marching Cubes",
         category: "geometry" as const,
@@ -863,6 +895,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^(1 + ceil(d/2)))", space: "O(n^ceil(d/2))" },
         visualType: "point" as const,
         load: () => import("../algo/geo/multidimensional-delaunay"),
+    },
+    {
+        id: "natural-neighbor-interpolation-sibson",
+        name: "Natural Neighbor Interpolation (Sibson)",
+        category: "geometry" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/natural-neighbor-interpolation-sibson"),
     },
     {
         id: "optics-clustering",
@@ -1049,6 +1089,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/relative-neighborhood-graph"),
     },
     {
+        id: "robust-orientation-predicate",
+        name: "Robust Orientation Predicate",
+        category: "geometry" as const,
+        complexity: { time: "O(1) per query", space: "O(1)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/robust-orientation-predicate"),
+    },
+    {
         id: "rotating-calipers",
         name: "Rotating Calipers",
         category: "geometry" as const,
@@ -1199,6 +1247,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "graph" as const,
         load: () => import("../algo/geo/trapezoidal-map-point-location"),
+    },
+    {
+        id: "turning-function-polygon-similarity",
+        name: "Turning-Function Polygon Similarity",
+        category: "geometry" as const,
+        complexity: { time: "O(n_A n_B (n_A + n_B))", space: "O(n_A + n_B)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/turning-function-polygon-similarity"),
+    },
+    {
+        id: "vietoris-rips-filtration",
+        name: "Vietoris-Rips Filtration",
+        category: "geometry" as const,
+        complexity: { time: "O(n^3 + n^2 log n)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/geo/vietoris-rips-filtration"),
     },
     {
         id: "visibility-graph-path-planning",

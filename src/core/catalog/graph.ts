@@ -1,7 +1,7 @@
 /**
  * catalog/graph.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 191 algorithms in the
+ * Metadata and code loaders for the 199 algorithms in the
  * graph category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -151,6 +151,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V_H·V_K + E_H·V_K + E_K·V_H)", space: "O(V_H·V_K + E_H·V_K + E_K·V_H)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/cartesian-product-graph"),
+    },
+    {
+        id: "characteristic-polynomial",
+        name: "Characteristic Polynomial",
+        category: "graph" as const,
+        complexity: { time: "O(n^4)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/characteristic-polynomial"),
     },
     {
         id: "chinese-postman-route-inspection",
@@ -393,12 +401,36 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/dilworth-maximum-antichain"),
     },
     {
+        id: "distance-hereditary-recognition",
+        name: "Distance–Hereditary Recognition",
+        category: "graph" as const,
+        complexity: { time: "O(V^3)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/distance-hereditary-recognition"),
+    },
+    {
+        id: "distance-regular-graph",
+        name: "Distance–Regular Graph Recognition",
+        category: "graph" as const,
+        complexity: { time: "O(V (V + E))", space: "O(V^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/distance-regular-graph"),
+    },
+    {
         id: "dominance-drawing",
         name: "Dominance Drawing",
         category: "graph" as const,
         complexity: { time: "O(V + E)", space: "O(V + E)" },
         visualType: "point" as const,
         load: () => import("../algo/graph/dominance-drawing"),
+    },
+    {
+        id: "domination-polynomial",
+        name: "Domination Polynomial",
+        category: "graph" as const,
+        complexity: { time: "O(2^n · n)", space: "O(n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/domination-polynomial"),
     },
     {
         id: "dominators-lengauer-tarjan",
@@ -977,6 +1009,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/markov-cluster-graph"),
     },
     {
+        id: "matching-polynomial",
+        name: "Matching Polynomial",
+        category: "graph" as const,
+        complexity: { time: "O(2^n · m)", space: "O(2^n)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/matching-polynomial"),
+    },
+    {
         id: "max-independent-set-branch",
         name: "Maximum Independent Set (Branch and Bound)",
         category: "graph" as const,
@@ -1273,6 +1313,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/scc-condensation-graph"),
     },
     {
+        id: "seidel-switching",
+        name: "Seidel Switching",
+        category: "graph" as const,
+        complexity: { time: "O(V^3)", space: "O(V^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/seidel-switching"),
+    },
+    {
         id: "shortest-cycle-girth-bfs",
         name: "Shortest Cycle / Girth (BFS)",
         category: "graph" as const,
@@ -1425,6 +1473,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/tree-decomposition"),
     },
     {
+        id: "tree-pebbling",
+        name: "Tree Pebbling",
+        category: "graph" as const,
+        complexity: { time: "O(V + E)", space: "O(V)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/tree-pebbling"),
+    },
+    {
         id: "triangle-counting",
         name: "Triangle Counting",
         category: "graph" as const,
@@ -1463,6 +1519,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V + E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/two-sat-implication-graph"),
+    },
+    {
+        id: "unit-interval-recognition",
+        name: "Unit Interval Recognition",
+        category: "graph" as const,
+        complexity: { time: "O(V (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/unit-interval-recognition"),
     },
     {
         id: "vf2-isomorphism",

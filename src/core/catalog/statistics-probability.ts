@@ -1,7 +1,7 @@
 /**
  * catalog/statistics-probability.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 280 algorithms in the
+ * Metadata and code loaders for the 284 algorithms in the
  * statistics-probability category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -409,6 +409,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/clayton-copula"),
     },
     {
+        id: "cochran-armitage-trend-test",
+        name: "Cochran-Armitage Trend Test",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(k)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/statistics-probability/cochran-armitage-trend-test"),
+    },
+    {
         id: "cochran-q-test",
         name: "Cochran's Q Test",
         category: "statistics-probability" as const,
@@ -767,6 +775,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n k log k)", space: "O(n k)" },
         visualType: "grid" as const,
         load: () => import("../algo/statistics-probability/friedman-test"),
+    },
+    {
+        id: "galton-watson-process",
+        name: "Galton-Watson Process",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(generations * population)", space: "O(generations)" },
+        visualType: "array" as const,
+        load: () => import("../algo/statistics-probability/galton-watson-process"),
     },
     {
         id: "gamblers-ruin",
@@ -1425,6 +1441,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/median-absolute-deviation"),
     },
     {
+        id: "meta-analysis-random-effects",
+        name: "Random-Effects Meta-Analysis",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(k)", space: "O(1)" },
+        visualType: "point" as const,
+        load: () => import("../algo/statistics-probability/meta-analysis-random-effects"),
+    },
+    {
         id: "method-of-moments",
         name: "Method of Moments",
         category: "statistics-probability" as const,
@@ -1919,6 +1943,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(m)", space: "O(m)" },
         visualType: "array" as const,
         load: () => import("../algo/statistics-probability/sidak-correction"),
+    },
+    {
+        id: "sign-test",
+        name: "Sign Test",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/statistics-probability/sign-test"),
     },
     {
         id: "sinkhorn-algorithm",

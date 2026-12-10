@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 151 algorithms in the
+ * Metadata and code loaders for the 152 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -447,6 +447,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(4)", space: "O(4)" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/lattice-surgery"),
+    },
+    {
+        id: "lindblad-master-equation",
+        name: "Lindblad Master Equation",
+        category: "quantum" as const,
+        complexity: { time: "O(steps)", space: "O(steps)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/quantum/lindblad-master-equation"),
     },
     {
         id: "lookup-table-decoder",
