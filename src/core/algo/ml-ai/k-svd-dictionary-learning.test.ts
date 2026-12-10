@@ -12,7 +12,7 @@ function dot(a: Vector, b: Vector): number {
     return a.reduce((acc, value, index) => acc + value * (b[index] ?? 0), 0);
 }
 
-function reconstructionError(signals: Vector[], dictionary: Vector[][], codes: number[][]): number {
+function reconstructionError(signals: Vector[], dictionary: Vector[], codes: number[][]): number {
     let total = 0;
     signals.forEach((signal, index) => {
         for (let dimension = 0; dimension < signal.length; dimension += 1) {

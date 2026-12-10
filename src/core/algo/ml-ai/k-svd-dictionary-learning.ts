@@ -81,7 +81,7 @@ function solve(matrix: number[][], rhs: number[]): number[] {
 }
 
 /** Orthogonal matching pursuit for one signal. */
-function omp(signal: Vector, dictionary: Vector[][], sparsity: number): SparseResult {
+function omp(signal: Vector, dictionary: Vector[], sparsity: number): SparseResult {
     const support: number[] = [];
     let residual: Vector = [...signal];
     for (let round = 0; round < sparsity; round += 1) {
@@ -118,7 +118,7 @@ function omp(signal: Vector, dictionary: Vector[][], sparsity: number): SparseRe
 }
 
 /** Squared reconstruction error for the current dictionary and codes. */
-function reconstructionError(signals: Vector[], dictionary: Vector[][], codes: number[][]): number {
+function reconstructionError(signals: Vector[], dictionary: Vector[], codes: number[][]): number {
     let total = 0;
     signals.forEach((signal, index) => {
         for (let dimension = 0; dimension < signal.length; dimension += 1) {
@@ -136,7 +136,7 @@ function reconstructionError(signals: Vector[], dictionary: Vector[][], codes: n
 /** Build signal and atom nodes with assignment edges. */
 function makeEntities(
     signals: Vector[],
-    dictionary: Vector[][],
+    dictionary: Vector[],
     support: number[],
     codes: number[][],
     activeSignal: number,
@@ -221,7 +221,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
     const iterations =
         typeof task.iterations === "number" ? Math.max(1, Math.min(10, Math.floor(task.iterations))) : 3;
 
-    const dictionary: Vector[][] = Array.from({ length: atomCount }, (_unused, index) => {
+    const dictionary: Vector[] = Array.from({ length: atomCount }, (_unused, index) => {
         const angle = (index * Math.PI) / atomCount;
         const atom = new Array<number>(dimensions).fill(0);
         atom[0] = Math.cos(angle);
