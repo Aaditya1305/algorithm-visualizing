@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Nothing yet.
 
+## [1.3.0] - 2026-12-10
+
+### Added
+
+- The catalog grows from 3,442 to 3,538 verified algorithms through twelve parallel expansion lanes covering all 20 categories. Every module has full metadata, textbook pseudocode with every line referenced by a frame, all seven education fields, deterministic frames, and a companion test with an independent oracle.
+
+### Fixed
+
+- A second doubly connected edge list was collapsed into the more complete geometry implementation.
+- Pseudocode coverage in `happy-number`, plus type errors across new modules in metadata records, tuple casts, generator delegation, and test helpers.
+- The quality-gate marker check now ignores published technical terms, and the Sibson citation is exempted from the British-spelling check.
+
 ## [1.2.0] - 2026-12-09
 
 ### Added
