@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/ci.yml/badge.svg)](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/ci.yml)
 [![Deploy](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/deploy.yml/badge.svg)](https://github.com/richie-rich90454/algorithm-visualizing/actions/workflows/deploy.yml)
-![Tests](https://img.shields.io/badge/tests-12%2C205%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-12%2C578%20passing-brightgreen)
 ![Algorithms](https://img.shields.io/badge/algorithms-3%2C619-blue)
 ![Categories](https://img.shields.io/badge/categories-20-purple)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -31,7 +31,7 @@ Most algorithm visualizations are either a small curated set of toys or a blank 
 
 Everything is self-hosted. There are no third-party CDN dependencies, fonts are bundled locally, and each algorithm is loaded as its own small code chunk only when you open it. The result is a fast, offline-capable teaching tool that stays quick no matter how large the catalog grows.
 
-The library currently contains **3619 algorithm modules** across **20 categories**, backed by **12,205 automated tests**. Every module includes a structured writeup with intuition, invariants, a correctness sketch, complexity rationale, real-world uses, references, and a worked example.
+The library currently contains **3619 algorithm modules** across **20 categories**, backed by **12,578 automated tests**. Every module includes a structured writeup with intuition, invariants, a correctness sketch, complexity rationale, real-world uses, references, and a worked example.
 
 ## Features
 
