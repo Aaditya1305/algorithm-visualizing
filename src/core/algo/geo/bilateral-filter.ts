@@ -28,7 +28,7 @@
  *   - A constant image is reproduced exactly.
  *   - Every output lies between the minimum and maximum of its window.
  */
-import type { AlgorithmModule, EntityState, VisualEntity, VisualFrame } from "@/types";
+import type { AlgorithmModule, EntityState, MetaValue, VisualEntity, VisualFrame } from "@/types";
 
 function defaultImage(): number[][] {
     return Array.from({ length: 7 }, (_, r) =>
@@ -66,7 +66,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
         current: [number, number] | null,
         description: string,
         codeLineNumber: number,
-        meta: Record<string, number | string> = {},
+        meta: Record<string, MetaValue> = {},
     ): VisualFrame => {
         const entities: VisualEntity[] = [];
         for (let r = 0; r < rows; r += 1) {
