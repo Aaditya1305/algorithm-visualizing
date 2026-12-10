@@ -1,5 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+test("category icons fit in the 280-pixel sidebar and leave category names accessible", async ({ page }) => {
+    await page.goto("./");
+    const sidebar = page.locator(".sidebar");
+    await expect(sidebar.getByRole("button", { name: /^Sorting\b/ })).toBeVisible();
+    const headers = sidebar.locator(".category-header");
+    await expect(headers).toHaveCount(20);
+    const icons = await headers.evaluateAll((buttons) =>
+        buttons.map((button) => {
+            const icon = button.querySelector("svg");
+            return {
+                path: icon?.querySelector("path")?.getAttribute("d"),
+                hidden: icon?.getAttribute("aria-hidden"),
+                width: icon?.getBoundingClientRect().width,
+                height: icon?.getBoundingClientRect().height,
+                overflows: button.scrollWidth > button.clientWidth,
+            };
+        }),
+    );
+    expect(new Set(icons.map((icon) => icon.path)).size).toBe(20);
+    for (const icon of icons) {
+        expect(icon).toMatchObject({ hidden: "true", width: 16, height: 16, overflows: false });
+    }
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
