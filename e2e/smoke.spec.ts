@@ -1,5 +1,33 @@
 import { expect, test } from "@playwright/test";
 
+test("returns to system colors and respects an explicit theme", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    const html = page.locator("html");
+    const color = page.locator('meta[name="theme-color"]');
+    const choose = (name: string) => page.getByRole("button", { name: `Switch to ${name} theme` }).click();
+
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(color).toHaveAttribute("content", "#ffffff");
+    await choose("Dark");
+    await expect(color).toHaveAttribute("content", "#0f172a");
+    await choose("Contrast");
+    await expect(color).toHaveAttribute("content", "#000000");
+    await choose("System");
+    await expect(html).toHaveAttribute("data-theme", "light");
+
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(color).toHaveAttribute("content", "#0f172a");
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await choose("Light");
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(color).toHaveAttribute("content", "#ffffff");
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
