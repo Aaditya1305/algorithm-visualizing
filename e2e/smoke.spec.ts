@@ -40,7 +40,7 @@ test("shows the keyboard shortcuts and restores focus when dismissed", async ({ 
     await expect(dialog).toBeHidden();
     await expect(canvas).toBeFocused();
 
-    const search = page.locator(".sidebar input[type=search]");
+    const search = page.locator(".sidebar input.search-input");
     await search.focus();
     await page.keyboard.press("?");
     await expect(search).toHaveValue("?");
