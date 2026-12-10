@@ -13,7 +13,7 @@ import { prefetchAlgorithm } from "@/core";
 import { useCatalog } from "@/composables/useCatalog";
 import { groupMatchingAlgorithms } from "@/composables/categorySearch";
 import { useVisualizerStore } from "@/stores/visualizer";
-import { CATEGORY_LABELS } from "@/composables/categories";
+import { CATEGORY_LABELS, categoryIcon } from "@/composables/categories";
 import type { AlgorithmCategory } from "@/types";
 
 /** The current search query; leaves not matching it are hidden. */
@@ -143,7 +143,22 @@ onBeforeUnmount(cancelPrefetch);
                 :aria-busy="loading.has(shard.id)"
                 @click="toggleCategory(shard.id)"
             >
-                <span class="chevron">{{ visibleCategories.has(shard.id) ? "▾" : "▸" }}</span>
+                <span class="chevron" aria-hidden="true">{{ visibleCategories.has(shard.id) ? "▾" : "▸" }}</span>
+                <svg
+                    class="category-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path :d="categoryIcon(shard.id)" />
+                </svg>
                 <span class="category-name">{{ CATEGORY_LABELS[shard.id] ?? shard.id }}</span>
                 <span class="category-count">{{ count(shard.id) }}</span>
             </button>
@@ -172,6 +187,10 @@ onBeforeUnmount(cancelPrefetch);
 </template>
 
 <style scoped>
+.category-icon {
+    flex: 0 0 16px;
+}
+
 .category-list {
     list-style: none;
     margin: 0;
