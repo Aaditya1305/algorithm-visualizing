@@ -1,7 +1,7 @@
 /**
  * catalog/quantum.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 152 algorithms in the
+ * Metadata and code loaders for the 153 algorithms in the
  * quantum category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -1103,6 +1103,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^n)", space: "O(2^n)" },
         visualType: "array" as const,
         load: () => import("../algo/quantum/swap-gate"),
+    },
+    {
+        id: "symmetry-verification",
+        name: "Symmetry Verification",
+        category: "quantum" as const,
+        complexity: { time: "O(4^n)", space: "O(4^n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/quantum/symmetry-verification"),
     },
     {
         id: "szegedy-quantum-walk",

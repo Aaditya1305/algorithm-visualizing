@@ -1,7 +1,7 @@
 /**
  * catalog/parallel-distributed.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 187 algorithms in the
+ * Metadata and code loaders for the 188 algorithms in the
  * parallel-distributed category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -1271,6 +1271,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(rounds*n*k)", space: "O(n)" },
         visualType: "graph" as const,
         load: () => import("../algo/parallel-distributed/snowman-consensus"),
+    },
+    {
+        id: "software-transactional-memory",
+        name: "Software Transactional Memory",
+        category: "parallel-distributed" as const,
+        complexity: { time: "O(events * set size)", space: "O(cells)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/parallel-distributed/software-transactional-memory"),
     },
     {
         id: "spanner-true-time",

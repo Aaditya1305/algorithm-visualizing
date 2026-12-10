@@ -1,7 +1,7 @@
 /**
  * catalog/shortest-path.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 83 algorithms in the
+ * Metadata and code loaders for the 85 algorithms in the
  * shortest-path category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -241,6 +241,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/path/focal-search"),
     },
     {
+        id: "forbidden-pairs-shortest-path",
+        name: "Shortest Path with Forbidden Pairs",
+        category: "shortest-path" as const,
+        complexity: { time: "O(V·2^c·E log(V·2^c))", space: "O(V·2^c)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/forbidden-pairs-shortest-path"),
+    },
+    {
         id: "fringe-search",
         name: "Fringe Search",
         category: "shortest-path" as const,
@@ -423,6 +431,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(deg(v)·(V + E) log V)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/path/minimum-cycle-through-vertex"),
+    },
+    {
+        id: "minimum-weight-cycle",
+        name: "Minimum Weight Cycle",
+        category: "shortest-path" as const,
+        complexity: { time: "O(E·(V + E) log V)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/path/minimum-weight-cycle"),
     },
     {
         id: "multi-source-bfs",

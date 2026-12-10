@@ -1,7 +1,7 @@
 /**
  * catalog/game.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 116 algorithms in the
+ * Metadata and code loaders for the 117 algorithms in the
  * game category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -455,6 +455,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/game/lone-divider-method"),
+    },
+    {
+        id: "majority-judgment",
+        name: "Majority Judgment",
+        category: "game" as const,
+        complexity: { time: "O(v * m log v)", space: "O(v * m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/game/majority-judgment"),
     },
     {
         id: "mancala-kalah",

@@ -1,7 +1,7 @@
 /**
  * catalog/dynamic-programming.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 146 algorithms in the
+ * Metadata and code loaders for the 150 algorithms in the
  * dynamic-programming category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -337,6 +337,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/entringer-alternating-permutations"),
     },
     {
+        id: "equipment-replacement-dp",
+        name: "Equipment Replacement",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(T^2)", space: "O(T^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/equipment-replacement-dp"),
+    },
+    {
         id: "eulerian-numbers",
         name: "Eulerian Numbers",
         category: "dynamic-programming" as const,
@@ -423,6 +431,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O((r + n) log n)", space: "O(r + n)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/hunt-szymanski-lcs"),
+    },
+    {
+        id: "imai-iri-polyline-simplification",
+        name: "Imai-Iri Polyline Simplification",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(n^3)", space: "O(n^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/imai-iri-polyline-simplification"),
     },
     {
         id: "inside-algorithm",
@@ -817,6 +833,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/dp/optimal-binary-search-tree"),
     },
     {
+        id: "optimal-decision-tree-dp",
+        name: "Optimal Decision Tree",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(2^n * F * n)", space: "O(2^n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/optimal-decision-tree-dp"),
+    },
+    {
         id: "optimal-game-strategy-pick-ends",
         name: "Optimal Game Strategy (Pick Ends)",
         category: "dynamic-programming" as const,
@@ -1127,6 +1151,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/dp/ugly-numbers"),
+    },
+    {
+        id: "unit-commitment-dp",
+        name: "Unit Commitment",
+        category: "dynamic-programming" as const,
+        complexity: { time: "O(T * 4^n)", space: "O(T * 2^n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/dp/unit-commitment-dp"),
     },
     {
         id: "value-iteration-dp",

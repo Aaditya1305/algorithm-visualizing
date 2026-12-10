@@ -1,7 +1,7 @@
 /**
  * catalog/flow.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 77 algorithms in the
+ * Metadata and code loaders for the 79 algorithms in the
  * flow category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -361,6 +361,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/flow/karzanov-preflow"),
     },
     {
+        id: "kidney-exchange",
+        name: "Kidney Exchange",
+        category: "flow" as const,
+        complexity: { time: "O(2^V) worst case", space: "O(V + E + C)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/kidney-exchange"),
+    },
+    {
         id: "konig-min-vertex-cover",
         name: "Konig Min Vertex Cover",
         category: "flow" as const,
@@ -511,6 +519,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(μ² · A)", space: "O(μ · A)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/popular-matching"),
+    },
+    {
+        id: "probabilistic-serial",
+        name: "Probabilistic Serial",
+        category: "flow" as const,
+        complexity: { time: "O(A·I·P)", space: "O(A·I)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/flow/probabilistic-serial"),
     },
     {
         id: "project-selection-problem",

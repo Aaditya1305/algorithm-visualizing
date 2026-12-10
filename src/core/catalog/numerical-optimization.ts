@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 181 algorithms in the
+ * Metadata and code loaders for the 182 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -511,6 +511,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(N^2 log N) with a heap", space: "O(N^2)" },
         visualType: "grid" as const,
         load: () => import("../algo/numerical-optimization/fast-marching-method"),
+    },
+    {
+        id: "filon-quadrature",
+        name: "Filon Quadrature",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(panels)", space: "O(panels)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/numerical-optimization/filon-quadrature"),
     },
     {
         id: "finite-difference-derivative",

@@ -1,7 +1,7 @@
 /**
  * catalog/graph.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 199 algorithms in the
+ * Metadata and code loaders for the 207 algorithms in the
  * graph category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -111,6 +111,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V + E)", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/bipartite-check-two-coloring"),
+    },
+    {
+        id: "bootstrap-percolation",
+        name: "Bootstrap Percolation",
+        category: "graph" as const,
+        complexity: { time: "O(rounds * (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/bootstrap-percolation"),
     },
     {
         id: "boyer-myrvold-planarity",
@@ -569,6 +577,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/flood-fill-dfs"),
     },
     {
+        id: "forest-fire-model",
+        name: "Forest Fire Sampling",
+        category: "graph" as const,
+        complexity: { time: "O(V + E)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/forest-fire-model"),
+    },
+    {
         id: "fruchterman-reingold-layout",
         name: "Fruchterman-Reingold Layout",
         category: "graph" as const,
@@ -745,6 +761,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/hamiltonian-cycle-backtracking"),
     },
     {
+        id: "harmonic-centrality",
+        name: "Harmonic Centrality",
+        category: "graph" as const,
+        complexity: { time: "O(V * (V + E))", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/harmonic-centrality"),
+    },
+    {
         id: "havel-hakimi",
         name: "Havel-Hakimi Graph Realization",
         category: "graph" as const,
@@ -769,12 +793,28 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/hits-hubs-authorities"),
     },
     {
+        id: "hitting-time-matrix",
+        name: "Hitting Times and Kemeny Constant",
+        category: "graph" as const,
+        complexity: { time: "O(V^4)", space: "O(V^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/hitting-time-matrix"),
+    },
+    {
         id: "hopcroft-tarjan-planarity",
         name: "Hopcroft-Tarjan Planarity",
         category: "graph" as const,
         complexity: { time: "O(V + E) full HT", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/hopcroft-tarjan-planarity"),
+    },
+    {
+        id: "hyperbolic-random-graph",
+        name: "Hyperbolic Random Graph",
+        category: "graph" as const,
+        complexity: { time: "O(n^2)", space: "O(n + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/hyperbolic-random-graph"),
     },
     {
         id: "hypergraph-coloring",
@@ -905,6 +945,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/graph/kosaraju-scc"),
     },
     {
+        id: "kronecker-graph-generator",
+        name: "Kronecker Graph Generator",
+        category: "graph" as const,
+        complexity: { time: "O(4^k)", space: "O(2^k + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/kronecker-graph-generator"),
+    },
+    {
         id: "kuhn-matching",
         name: "Kuhn Bipartite Matching",
         category: "graph" as const,
@@ -991,6 +1039,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps * (V + degree))", space: "O(V)" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/loop-erased-random-walk"),
+    },
+    {
+        id: "loopy-belief-propagation",
+        name: "Loopy Belief Propagation",
+        category: "graph" as const,
+        complexity: { time: "O(sweeps * E * d)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/loopy-belief-propagation"),
     },
     {
         id: "louvain-community-detection",
@@ -1511,6 +1567,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(2^m) worst case", space: "O(2^m) worst case" },
         visualType: "graph" as const,
         load: () => import("../algo/graph/tutte-polynomial"),
+    },
+    {
+        id: "two-opt-tsp",
+        name: "2-Opt TSP Local Search",
+        category: "graph" as const,
+        complexity: { time: "O(iterations * n^2)", space: "O(n^2)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/graph/two-opt-tsp"),
     },
     {
         id: "two-sat-implication-graph",

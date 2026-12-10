@@ -1,7 +1,7 @@
 /**
  * catalog/ml-ai.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 406 algorithms in the
+ * Metadata and code loaders for the 410 algorithms in the
  * ml-ai category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -15,6 +15,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(workers * (states + actions))", space: "O(states + actions)" },
         visualType: "array" as const,
         load: () => import("../algo/ml-ai/a3c"),
+    },
+    {
+        id: "active-learning-uncertainty",
+        name: "Active Learning (Uncertainty Sampling)",
+        category: "ml-ai" as const,
+        complexity: { time: "O(rounds * n * L log L)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/active-learning-uncertainty"),
     },
     {
         id: "actor-critic",
@@ -911,6 +919,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(L * n^2)", space: "O(L * n)" },
         visualType: "graph" as const,
         load: () => import("../algo/ml-ai/forward-propagation"),
+    },
+    {
+        id: "fp-growth",
+        name: "FP-Growth (Frequent Patterns)",
+        category: "ml-ai" as const,
+        complexity: { time: "O(n * t) build + output-sensitive mining", space: "O(n * t)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/ml-ai/fp-growth"),
     },
     {
         id: "fromage",
@@ -2220,6 +2236,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/qr-dqn"),
     },
     {
+        id: "quadratic-discriminant-analysis",
+        name: "Quadratic Discriminant Analysis",
+        category: "ml-ai" as const,
+        complexity: { time: "O(n * d^2 + c * d^3)", space: "O(c * d^2)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/quadratic-discriminant-analysis"),
+    },
+    {
         id: "quadruplet-loss",
         name: "Quadruplet Loss",
         category: "ml-ai" as const,
@@ -2330,6 +2354,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E + N * R)", space: "O(N + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/ml-ai/relational-gcn"),
+    },
+    {
+        id: "relevance-vector-machine",
+        name: "Relevance Vector Machine",
+        category: "ml-ai" as const,
+        complexity: { time: "O(iterations * M^3)", space: "O(M^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ml-ai/relevance-vector-machine"),
     },
     {
         id: "relu6",

@@ -1,7 +1,7 @@
 /**
  * catalog/tree.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 84 algorithms in the
+ * Metadata and code loaders for the 92 algorithms in the
  * tree category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -89,6 +89,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/farach-colton-bender-lca"),
     },
     {
+        id: "felsenstein-pruning",
+        name: "Felsenstein Pruning",
+        category: "tree" as const,
+        complexity: { time: "O(n * k^2)", space: "O(n * k)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/felsenstein-pruning"),
+    },
+    {
         id: "garsia-wachs-algorithm",
         name: "Garsia-Wachs Algorithm",
         category: "tree" as const,
@@ -103,6 +111,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V)", space: "O(V)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/heavy-light-decomposition"),
+    },
+    {
+        id: "hu-scheduling",
+        name: "Hu's Tree Scheduling",
+        category: "tree" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/hu-scheduling"),
     },
     {
         id: "hu-tucker-algorithm",
@@ -247,6 +263,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n·k²)", space: "O(n·k)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/sankoff-parsimony"),
+    },
+    {
+        id: "schieber-vishkin-lca",
+        name: "Schieber-Vishkin LCA",
+        category: "tree" as const,
+        complexity: { time: "O(n) preprocessing, O(1) query", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/schieber-vishkin-lca"),
     },
     {
         id: "self-adjusting-top-tree",
@@ -513,6 +537,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-knapsack-dp"),
     },
     {
+        id: "tree-l21-labeling",
+        name: "L(2,1)-Labeling of a Tree",
+        category: "tree" as const,
+        complexity: { time: "O(n * span^3)", space: "O(n * span^2)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-l21-labeling"),
+    },
+    {
         id: "tree-max-subtree-sum",
         name: "Tree Max Subtree Sum",
         category: "tree" as const,
@@ -551,6 +583,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(n^2)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-minimum-bisection"),
+    },
+    {
+        id: "tree-otter-enumeration",
+        name: "Otter Unlabeled Tree Enumeration",
+        category: "tree" as const,
+        complexity: { time: "O(n^3)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/tree/tree-otter-enumeration"),
     },
     {
         id: "tree-partition-dp",
@@ -593,12 +633,36 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/tree/tree-perfect-matching-greedy"),
     },
     {
+        id: "tree-quartet-distance",
+        name: "Quartet Distance",
+        category: "tree" as const,
+        complexity: { time: "O(n^5)", space: "O(n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-quartet-distance"),
+    },
+    {
+        id: "tree-reconciliation",
+        name: "Tree Reconciliation",
+        category: "tree" as const,
+        complexity: { time: "O(|G| * |S|^2)", space: "O(|G| * |S|)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-reconciliation"),
+    },
+    {
         id: "tree-reconstruction",
         name: "Tree Reconstruction",
         category: "tree" as const,
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "tree" as const,
         load: () => import("../algo/tree/tree-reconstruction"),
+    },
+    {
+        id: "tree-rotation-distance",
+        name: "Tree Rotation Distance",
+        category: "tree" as const,
+        complexity: { time: "O(C(n-1) * n)", space: "O(C(n-1) * n)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/tree/tree-rotation-distance"),
     },
     {
         id: "tree-serialize-deserialize",
