@@ -1,7 +1,7 @@
 /**
  * catalog/cryptography-security.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 250 algorithms in the
+ * Metadata and code loaders for the 251 algorithms in the
  * cryptography-security category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -399,6 +399,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(log p)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/chameleon-hash"),
+    },
+    {
+        id: "chaum-pedersen-proof-of-equality",
+        name: "Chaum-Pedersen Proof of Equal Logarithms",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(log q)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/chaum-pedersen-proof-of-equality"),
     },
     {
         id: "cipher-block-chaining",
@@ -1849,14 +1857,6 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/cryptography-security/variant-beaufort"),
     },
     {
-        id: "vdf-wesolowski",
-        name: "Wesolowski Verifiable Delay Function",
-        category: "cryptography-security" as const,
-        complexity: { time: "O(T) evaluate, O(log T) verify", space: "O(1)" },
-        visualType: "array" as const,
-        load: () => import("../algo/cryptography-security/vdf-wesolowski"),
-    },
-    {
         id: "vector-commitment",
         name: "Pedersen Vector Commitment (Toy Model)",
         category: "cryptography-security" as const,
@@ -1871,6 +1871,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n) for display" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/verhoeff-checksum"),
+    },
+    {
+        id: "verifiable-delay-function",
+        name: "Wesolowski Verifiable Delay Function",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(T)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/verifiable-delay-function"),
     },
     {
         id: "verifiable-secret-sharing",

@@ -1,13 +1,21 @@
 /**
  * catalog/searching.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 115 algorithms in the
+ * Metadata and code loaders for the 123 algorithms in the
  * searching category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
 import type { CatalogEntry } from "./index";
 
 export const ENTRIES: CatalogEntry[] = [
+    {
+        id: "abstract-interpretation",
+        name: "Worklist Abstract Interpretation",
+        category: "searching" as const,
+        complexity: { time: "O(edges × height × transfer cost)", space: "O(blocks × variables)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/abstract-interpretation"),
+    },
     {
         id: "ac3-arc-consistency",
         name: "AC-3 Arc Consistency",
@@ -193,6 +201,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/cdcl-sat-solver"),
     },
     {
+        id: "cegar",
+        name: "Counterexample-Guided Abstraction Refinement",
+        category: "searching" as const,
+        complexity: { time: "O(refinements × states × predicates)", space: "O(states × predicates)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/cegar"),
+    },
+    {
+        id: "concolic-testing",
+        name: "Concolic Testing",
+        category: "searching" as const,
+        complexity: { time: "O(paths × domain × path length)", space: "O(paths × path length)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/concolic-testing"),
+    },
+    {
         id: "conflict-directed-backjumping",
         name: "Conflict-Directed Backjumping",
         category: "searching" as const,
@@ -217,6 +241,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/consistency-enforcement-search"),
     },
     {
+        id: "conspiracy-number-search",
+        name: "Conspiracy Number Search",
+        category: "searching" as const,
+        complexity: { time: "O(leaves^2) teaching form", space: "O(leaves)" },
+        visualType: "tree" as const,
+        load: () => import("../algo/search/conspiracy-number-search"),
+    },
+    {
         id: "count-search",
         name: "Count Occurrences in Sorted Array",
         category: "searching" as const,
@@ -239,6 +271,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "Exponential", space: "O(clause set)" },
         visualType: "grid" as const,
         load: () => import("../algo/search/davis-putnam-sat"),
+    },
+    {
+        id: "delta-debugging",
+        name: "Delta Debugging",
+        category: "searching" as const,
+        complexity: { time: "O(n^2) tests worst case", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/delta-debugging"),
     },
     {
         id: "dichotomous-search",
@@ -529,6 +569,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/majority-vote-search"),
     },
     {
+        id: "map-elites",
+        name: "MAP-Elites",
+        category: "searching" as const,
+        complexity: { time: "O(iterations × genome length)", space: "O(archive cells)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/map-elites"),
+    },
+    {
         id: "maxsat",
         name: "MaxSAT (Branch and Bound)",
         category: "searching" as const,
@@ -697,6 +745,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/search/quickselect"),
     },
     {
+        id: "quine-mccluskey",
+        name: "Quine-McCluskey Minimization",
+        category: "searching" as const,
+        complexity: { time: "O(3^n) primes + exponential cover", space: "O(3^n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/quine-mccluskey"),
+    },
+    {
         id: "radix-select",
         name: "MSD Radix Select",
         category: "searching" as const,
@@ -839,6 +895,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k log k)", space: "O(k)" },
         visualType: "array" as const,
         load: () => import("../algo/search/successive-halving"),
+    },
+    {
+        id: "superoptimizer",
+        name: "Enumerative Superoptimizer",
+        category: "searching" as const,
+        complexity: { time: "O(op^L × 2^bits × L)", space: "O(L)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/search/superoptimizer"),
     },
     {
         id: "ternary-search",

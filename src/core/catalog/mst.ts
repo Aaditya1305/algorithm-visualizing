@@ -1,7 +1,7 @@
 /**
  * catalog/mst.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 49 algorithms in the
+ * Metadata and code loaders for the 51 algorithms in the
  * mst category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -145,6 +145,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/mst/held-karp-one-tree"),
     },
     {
+        id: "hypergraph-spanning-tree",
+        name: "Hypergraph Spanning Tree",
+        category: "mst" as const,
+        complexity: { time: "O(H·2^H·V)", space: "O(V + H)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/hypergraph-spanning-tree"),
+    },
+    {
         id: "k-best-spanning-trees",
         name: "K Best Spanning Trees",
         category: "mst" as const,
@@ -207,6 +215,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V^3)", space: "O(V^2)" },
         visualType: "graph" as const,
         load: () => import("../algo/mst/matrix-tree-theorem-counting"),
+    },
+    {
+        id: "matroid-intersection",
+        name: "Matroid Intersection",
+        category: "mst" as const,
+        complexity: { time: "O(r·E²)", space: "O(V + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/mst/matroid-intersection"),
     },
     {
         id: "maximum-leaf-spanning-tree",

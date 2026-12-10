@@ -1,13 +1,21 @@
 /**
  * catalog/geometry.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 165 algorithms in the
+ * Metadata and code loaders for the 173 algorithms in the
  * geometry category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
 import type { CatalogEntry } from "./index";
 
 export const ENTRIES: CatalogEntry[] = [
+    {
+        id: "active-contour-snakes",
+        name: "Active Contour (Snakes)",
+        category: "geometry" as const,
+        complexity: { time: "O(iterations * points)", space: "O(rows * cols + points)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/active-contour-snakes"),
+    },
     {
         id: "affinity-propagation-clustering",
         name: "Affinity Propagation Clustering",
@@ -79,6 +87,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n²)", space: "O(n²)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/bezier-de-casteljau"),
+    },
+    {
+        id: "bilateral-filter",
+        name: "Bilateral Filter",
+        category: "geometry" as const,
+        complexity: { time: "O(rows * cols * radius^2)", space: "O(rows * cols + radius^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/bilateral-filter"),
     },
     {
         id: "birch-clustering",
@@ -433,6 +449,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/fibonacci-lattice-sampling"),
     },
     {
+        id: "floyd-steinberg-dithering",
+        name: "Floyd-Steinberg Dithering",
+        category: "geometry" as const,
+        complexity: { time: "O(rows * cols)", space: "O(rows * cols)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/floyd-steinberg-dithering"),
+    },
+    {
         id: "frechet-distance-discrete",
         name: "Fréchet Distance (Discrete)",
         category: "geometry" as const,
@@ -561,6 +585,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/homography-dlt"),
     },
     {
+        id: "horn-schunck-optical-flow",
+        name: "Horn-Schunck Optical Flow",
+        category: "geometry" as const,
+        complexity: { time: "O(iterations * rows * cols)", space: "O(rows * cols)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/horn-schunck-optical-flow"),
+    },
+    {
         id: "hough-transform",
         name: "Hough Transform (Line Detection)",
         category: "geometry" as const,
@@ -599,6 +631,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(t n^2)", space: "O(n)" },
         visualType: "point" as const,
         load: () => import("../algo/geo/iterative-closest-point"),
+    },
+    {
+        id: "jump-flood-algorithm",
+        name: "Jump Flooding Algorithm",
+        category: "geometry" as const,
+        complexity: { time: "O(rows * cols * log D)", space: "O(rows * cols)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/jump-flood-algorithm"),
     },
     {
         id: "k-means-lloyd",
@@ -1209,6 +1249,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/sobol-sequence"),
     },
     {
+        id: "straight-skeleton",
+        name: "Straight Skeleton",
+        category: "geometry" as const,
+        complexity: { time: "O(n^2)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/straight-skeleton"),
+    },
+    {
         id: "sutherland-hodgman-polygon-clipping",
         name: "Sutherland–Hodgman Polygon Clipping",
         category: "geometry" as const,
@@ -1297,6 +1345,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/geo/voronoi-diagram-fortune"),
     },
     {
+        id: "watershed-segmentation",
+        name: "Watershed Segmentation",
+        category: "geometry" as const,
+        complexity: { time: "O(rows * cols * log(rows * cols))", space: "O(rows * cols)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/geo/watershed-segmentation"),
+    },
+    {
         id: "weiler-atherton",
         name: "Weiler-Atherton Polygon Clipping",
         category: "geometry" as const,
@@ -1319,6 +1375,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(dx+dy)", space: "O(dx+dy)" },
         visualType: "graph" as const,
         load: () => import("../algo/geo/wu-antialiased-line"),
+    },
+    {
+        id: "yao-graph",
+        name: "Yao Graph",
+        category: "geometry" as const,
+        complexity: { time: "O(n^2)", space: "O(n + m)" },
+        visualType: "point" as const,
+        load: () => import("../algo/geo/yao-graph"),
     },
     {
         id: "zhang-suen-thinning",

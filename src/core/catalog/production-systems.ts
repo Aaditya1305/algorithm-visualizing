@@ -1,7 +1,7 @@
 /**
  * catalog/production-systems.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 197 algorithms in the
+ * Metadata and code loaders for the 199 algorithms in the
  * production-systems category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -63,6 +63,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(t)", space: "O(t)" },
         visualType: "array" as const,
         load: () => import("../algo/production-systems/backpressure-flow-control"),
+    },
+    {
+        id: "bgp-best-path-selection",
+        name: "BGP Best Path Selection",
+        category: "production-systems" as const,
+        complexity: { time: "O(criteria * routes)", space: "O(routes)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/bgp-best-path-selection"),
     },
     {
         id: "bitmap-index",
@@ -255,6 +263,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "grid" as const,
         load: () => import("../algo/production-systems/cityhash"),
+    },
+    {
+        id: "clock-pro-page-replacement",
+        name: "CLOCK-Pro Page Replacement",
+        category: "production-systems" as const,
+        complexity: { time: "O(accesses * capacity)", space: "O(capacity)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/production-systems/clock-pro-page-replacement"),
     },
     {
         id: "codedel-aqm",

@@ -1,7 +1,7 @@
 /**
  * catalog/sorting.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 150 algorithms in the
+ * Metadata and code loaders for the 156 algorithms in the
  * sorting category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -473,6 +473,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/jort-sort"),
     },
     {
+        id: "k-sorted-array-sort",
+        name: "K-Sorted Array Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log k)", space: "O(k)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/k-sorted-array-sort"),
+    },
+    {
         id: "kirkpatrick-reisch-sort",
         name: "Kirkpatrick-Reisch Sort",
         category: "sorting" as const,
@@ -721,6 +729,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/pop-stack-sort"),
     },
     {
+        id: "poplar-sort",
+        name: "Poplar Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/poplar-sort"),
+    },
+    {
         id: "postman-sort",
         name: "Postman Sort",
         category: "sorting" as const,
@@ -865,6 +881,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/selection-sort"),
     },
     {
+        id: "semisort",
+        name: "Semisort",
+        category: "sorting" as const,
+        complexity: { time: "O(n) expected", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/semisort"),
+    },
+    {
         id: "sentinel-sort",
         name: "Sentinel Sort",
         category: "sorting" as const,
@@ -935,6 +959,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^(4/3))", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/shell-sort-tokuda-gaps"),
+    },
+    {
+        id: "shivers-sort",
+        name: "Shivers Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/shivers-sort"),
     },
     {
         id: "skew-heap-sort",
@@ -1153,6 +1185,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/two-stacks-in-series-sortable"),
     },
     {
+        id: "two-way-insertion-sort",
+        name: "Two-Way Insertion Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/two-way-insertion-sort"),
+    },
+    {
         id: "van-emde-boas-sort",
         name: "Van Emde Boas Sort",
         category: "sorting" as const,
@@ -1199,6 +1239,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/wiggle-sort"),
+    },
+    {
+        id: "x-plus-y-sort",
+        name: "X + Y Sorting",
+        category: "sorting" as const,
+        complexity: { time: "O(mn log m)", space: "O(mn)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/x-plus-y-sort"),
     },
     {
         id: "young-tableau-sort",

@@ -1,7 +1,7 @@
 /**
  * catalog/math.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 251 algorithms in the
+ * Metadata and code loaders for the 259 algorithms in the
  * math category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -449,6 +449,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/cornacchia-algorithm"),
     },
     {
+        id: "costas-array",
+        name: "Costas Array (Welch)",
+        category: "math" as const,
+        complexity: { time: "O(p^2)", space: "O(p^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/costas-array"),
+    },
+    {
         id: "crt-coprime",
         name: "CRT (Coprime)",
         category: "math" as const,
@@ -575,6 +583,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(terms) bigint ops", space: "O(terms)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/egyptian-fraction-greedy"),
+    },
+    {
+        id: "ekg-sequence",
+        name: "EKG Sequence",
+        category: "math" as const,
+        complexity: { time: "O(n·max value)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/ekg-sequence"),
     },
     {
         id: "elgamal-encryption-toy",
@@ -801,6 +817,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/gauss-legendre-quadrature"),
     },
     {
+        id: "gaussian-binomial",
+        name: "Gaussian Binomial Coefficient",
+        category: "math" as const,
+        complexity: { time: "O(n^4)", space: "O(n^4)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/gaussian-binomial"),
+    },
+    {
         id: "gaussian-elimination",
         name: "Gaussian Elimination",
         category: "math" as const,
@@ -961,6 +985,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/special/hill-climbing"),
     },
     {
+        id: "hofstadter-q",
+        name: "Hofstadter Q Sequence",
+        category: "math" as const,
+        complexity: { time: "O(N)", space: "O(N)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/hofstadter-q"),
+    },
+    {
         id: "horner-method",
         name: "Horner's Method",
         category: "math" as const,
@@ -1073,6 +1105,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/kitamasa-linear-recurrence"),
     },
     {
+        id: "kolakoski-sequence",
+        name: "Kolakoski Sequence",
+        category: "math" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/kolakoski-sequence"),
+    },
+    {
         id: "kronecker-substitution",
         name: "Kronecker Substitution",
         category: "math" as const,
@@ -1103,6 +1143,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k)", space: "O(k)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/lambert-w-function"),
+    },
+    {
+        id: "langford-pairing",
+        name: "Langford Pairing",
+        category: "math" as const,
+        complexity: { time: "O(exponential)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/langford-pairing"),
     },
     {
         id: "legendre-symbol-euler-criterion",
@@ -1681,6 +1729,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/math/residue-number-system"),
     },
     {
+        id: "rowland-sequence",
+        name: "Rowland Sequence",
+        category: "math" as const,
+        complexity: { time: "O(N log(max a))", space: "O(N)" },
+        visualType: "array" as const,
+        load: () => import("../algo/math/rowland-sequence"),
+    },
+    {
         id: "russian-peasant-multiplication",
         name: "Russian Peasant Multiplication",
         category: "math" as const,
@@ -1871,6 +1927,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O((m+n)^3)", space: "O((m+n)^2)" },
         visualType: "grid" as const,
         load: () => import("../algo/math/sylvester-matrix-resultant"),
+    },
+    {
+        id: "sylvester-sequence",
+        name: "Sylvester Sequence",
+        category: "math" as const,
+        complexity: { time: "O(4^n) bit operations", space: "O(2^n) bits" },
+        visualType: "grid" as const,
+        load: () => import("../algo/math/sylvester-sequence"),
     },
     {
         id: "tabu-search",

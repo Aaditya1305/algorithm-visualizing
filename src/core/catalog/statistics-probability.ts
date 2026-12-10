@@ -1,7 +1,7 @@
 /**
  * catalog/statistics-probability.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 284 algorithms in the
+ * Metadata and code loaders for the 288 algorithms in the
  * statistics-probability category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -103,6 +103,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(N)", space: "O(k)" },
         visualType: "array" as const,
         load: () => import("../algo/statistics-probability/bartlett-test"),
+    },
+    {
+        id: "bayes-factor",
+        name: "Bayes Factor (Beta-Binomial)",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(n * g)", space: "O(g)" },
+        visualType: "point" as const,
+        load: () => import("../algo/statistics-probability/bayes-factor"),
     },
     {
         id: "bayes-theorem",
@@ -969,6 +977,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/hodrick-prescott-filter"),
     },
     {
+        id: "hoeffding-independence-test",
+        name: "Hoeffding's D Independence Test",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "point" as const,
+        load: () => import("../algo/statistics-probability/hoeffding-independence-test"),
+    },
+    {
         id: "hoeffding-inequality",
         name: "Hoeffding's Inequality",
         category: "statistics-probability" as const,
@@ -1185,6 +1201,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/statistics-probability/kolmogorov-smirnov-test"),
     },
     {
+        id: "krippendorff-alpha",
+        name: "Krippendorff's Alpha",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(units * raters^2 + values^2)", space: "O(values^2)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/statistics-probability/krippendorff-alpha"),
+    },
+    {
         id: "kruskal-wallis-test",
         name: "Kruskal-Wallis Test",
         category: "statistics-probability" as const,
@@ -1223,6 +1247,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(steps)", space: "O(steps)" },
         visualType: "point" as const,
         load: () => import("../algo/statistics-probability/langevin-monte-carlo"),
+    },
+    {
+        id: "laplace-approximation",
+        name: "Laplace Approximation",
+        category: "statistics-probability" as const,
+        complexity: { time: "O(iterations * gridPoints)", space: "O(gridPoints)" },
+        visualType: "point" as const,
+        load: () => import("../algo/statistics-probability/laplace-approximation"),
     },
     {
         id: "laplace-distribution",

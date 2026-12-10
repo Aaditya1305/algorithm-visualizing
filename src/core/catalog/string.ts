@@ -1,7 +1,7 @@
 /**
  * catalog/string.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 162 algorithms in the
+ * Metadata and code loaders for the 170 algorithms in the
  * string category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -167,6 +167,22 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k^2 + n)", space: "O(k)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/canonical-huffman-coding"),
+    },
+    {
+        id: "cartesian-tree-matching",
+        name: "Cartesian Tree Matching",
+        category: "string" as const,
+        complexity: { time: "O(n · m²)", space: "O(n + m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/cartesian-tree-matching"),
+    },
+    {
+        id: "center-star-multiple-alignment",
+        name: "Center-Star Multiple Alignment",
+        category: "string" as const,
+        complexity: { time: "O(k² · L²)", space: "O(k · L)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/center-star-multiple-alignment"),
     },
     {
         id: "checksum-fletcher",
@@ -343,6 +359,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(total bits)", space: "O(total bits)" },
         visualType: "text" as const,
         load: () => import("../algo/string/elias-omega-coding"),
+    },
+    {
+        id: "episode-matching",
+        name: "Episode Matching",
+        category: "string" as const,
+        complexity: { time: "O(n · m)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/episode-matching"),
     },
     {
         id: "exp-golomb-coding",
@@ -713,6 +737,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/manacher"),
     },
     {
+        id: "maximum-matching-segmentation",
+        name: "Maximum Matching Segmentation",
+        category: "string" as const,
+        complexity: { time: "O(n · L)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/maximum-matching-segmentation"),
+    },
+    {
         id: "mccreight-algorithm",
         name: "McCreight Suffix Tree Construction",
         category: "string" as const,
@@ -935,6 +967,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(alphabet + n)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/rans-coding"),
+    },
+    {
+        id: "ratcliff-obershelp-similarity",
+        name: "Ratcliff-Obershelp Similarity",
+        category: "string" as const,
+        complexity: { time: "O(n²) typical, O(n³) worst", space: "O(n + m)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/ratcliff-obershelp-similarity"),
     },
     {
         id: "relative-lcp-array",
@@ -1169,6 +1209,22 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/sunday-quick-shift"),
     },
     {
+        id: "superpermutation",
+        name: "Superpermutation",
+        category: "string" as const,
+        complexity: { time: "O((n!)² · n)", space: "O(n! · n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/superpermutation"),
+    },
+    {
+        id: "symspell-correction",
+        name: "SymSpell Correction",
+        category: "string" as const,
+        complexity: { time: "O(L^d + C · L²)", space: "O(N · L^d)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/symspell-correction"),
+    },
+    {
         id: "text-justification",
         name: "Text Justification",
         category: "string" as const,
@@ -1223,6 +1279,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(total bits)", space: "O(total bits)" },
         visualType: "text" as const,
         load: () => import("../algo/string/unary-coding"),
+    },
+    {
+        id: "unicode-collation",
+        name: "Unicode Collation",
+        category: "string" as const,
+        complexity: { time: "O(n · k · log k)", space: "O(n · k)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/unicode-collation"),
     },
     {
         id: "unicode-normalization",

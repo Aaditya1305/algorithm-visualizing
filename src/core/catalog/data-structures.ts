@@ -1,7 +1,7 @@
 /**
  * catalog/data-structures.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 284 algorithms in the
+ * Metadata and code loaders for the 286 algorithms in the
  * data-structures category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -1505,6 +1505,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ds/priority-queue"),
     },
     {
+        id: "priority-sampling",
+        name: "Priority Sampling",
+        category: "data-structures" as const,
+        complexity: { time: "O(n log k)", space: "O(k)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/ds/priority-sampling"),
+    },
+    {
         id: "priority-search-tree",
         name: "Priority Search Tree",
         category: "data-structures" as const,
@@ -1983,6 +1991,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(L + log n)", space: "O(total chars)" },
         visualType: "tree" as const,
         load: () => import("../algo/ds/ternary-search-trie"),
+    },
+    {
+        id: "theta-sketch",
+        name: "Theta Sketch",
+        category: "data-structures" as const,
+        complexity: { time: "O(n log k)", space: "O(k)" },
+        visualType: "array" as const,
+        load: () => import("../algo/ds/theta-sketch"),
     },
     {
         id: "tiered-vector",
