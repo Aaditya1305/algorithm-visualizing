@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("keeps hovered entity metadata within the canvas at its edges", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/?algo=bubble-sort");
-    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    await page.goto("./?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
     const viewport = page.locator(".visual-container");
     const bounds = (await viewport.boundingBox())!;
     await page.mouse.move(bounds.x + bounds.width * 0.93, bounds.y + bounds.height - 24);
