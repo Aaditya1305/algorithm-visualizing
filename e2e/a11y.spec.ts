@@ -39,3 +39,16 @@ test("the high-contrast theme has no serious accessibility violations", async ({
     await expect(page.locator("html")).toHaveAttribute("data-theme", "contrast");
     expect(await seriousViolations(page)).toEqual([]);
 });
+
+test("compare mode with two loaded algorithms has no serious accessibility violations", async ({
+    page,
+}) => {
+    await page.goto("/?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    await page.getByRole("button", { name: "Compare", exact: true }).click();
+    await page.getByLabel("Second algorithm").selectOption({ label: "Insertion Sort" });
+    await expect(page.getByRole("heading", { name: "B: Insertion Sort" })).toBeVisible();
+    await expect(page.locator(".visual-canvas")).toHaveCount(2);
+
+    expect(await seriousViolations(page)).toEqual([]);
+});
