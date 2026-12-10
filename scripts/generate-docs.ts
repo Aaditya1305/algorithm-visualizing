@@ -15,6 +15,7 @@ import path from "node:path";
 import { LOADERS, MANIFEST, type AlgorithmMeta } from "../src/core/manifest.ts";
 import { CATEGORY_LABELS } from "../src/composables/categories.ts";
 import type { AlgorithmEducation } from "../src/types/algo.ts";
+import { renderRssFeed } from "./content/rss.ts";
 
 const SITE_NAME = "Algorithm Visualizer";
 const SITE_ORIGIN = "https://richie-rich90454.github.io";
@@ -899,16 +900,6 @@ ${categoryLines}
 `;
 }
 
-/** Escape the five XML entities so generated feed content is always valid. */
-function escapeXml(value: string): string {
-    return value
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
-}
-
 /**
  * Minimal well-formedness check for the generated RSS: every tag closes in
  * order and no raw ampersand survives. A full XML parser is overkill for a
@@ -964,28 +955,7 @@ function renderFeed(): string {
             date: "2026-12-08",
         })),
     ];
-    const entries = items
-        .map(
-            (item) => `        <item>
-            <title>${escapeXml(item.title)}</title>
-            <link>${escapeXml(item.link)}</link>
-            <guid isPermaLink="true">${escapeXml(item.link)}</guid>
-            <description>${escapeXml(item.description)}</description>
-            <pubDate>${new Date(`${item.date}T00:00:00Z`).toUTCString()}</pubDate>
-        </item>`,
-        )
-        .join("\n");
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
-    <channel>
-        <title>${SITE_NAME}</title>
-        <link>${DOCS_BASE_URL}</link>
-        <description>Learning paths and articles about algorithm visualization.</description>
-        <language>en-us</language>
-${entries}
-    </channel>
-</rss>
-`;
+    return renderRssFeed(SITE_NAME, DOCS_BASE_URL, items);
 }
 
 function generateConfig(categories: [string, AlgorithmMeta[]][], nav: unknown[], sidebar: unknown[]): string {
