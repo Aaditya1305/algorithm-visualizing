@@ -216,7 +216,7 @@ const module: AlgorithmModule = {
             "Constant-time cryptographic code without lookup tables",
         ],
         references: [
-            "Bernstein, Kölbl, Lucks, Massolino, Mendel, Nawaz, Schneider, Schwabe, Standaert, Todo, and Viguier, Gimli: A Cross-Platform Permutation, CHES 2017",
+            "Bernstein et al., Gimli: A Cross-Platform Permutation, CHES 2017",
             "NIST Lightweight Cryptography project submissions that reuse Gimli components",
         ],
         workedExample:
