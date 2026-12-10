@@ -5,17 +5,15 @@ test("shows the five latest algorithms and loads them from the sidebar", async (
     const history = page.getByRole("region", { name: "Recently viewed" });
     await expect(history).toBeHidden();
 
-    const ids = ["bubble-sort", "insertion-sort", "selection-sort", "merge-sort", "heap-sort", "quick-sort"];
-    for (const id of ids) {
-        await page.goto(`/?algo=${id}`);
-        await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
-        await expect.poll(async () => {
-            return page.evaluate(() => JSON.parse(localStorage.getItem("algoviz-discovery-recent") ?? "[]")[0]);
-        }).toBe(id);
+    const names = ["Bubble Sort", "Insertion Sort", "Selection Sort", "Merge Sort (Top-Down)", "Heap Sort", "Quick Sort (Hoare)"];
+    const items = history.getByRole("button");
+    for (const name of names) {
+        await page.locator(".category-list").getByRole("button", { name, exact: true }).click();
+        await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+        await expect(items.first()).toHaveText(name);
     }
 
-    const items = history.getByRole("button");
-    await expect(items).toHaveText(["Quick Sort", "Heap Sort", "Merge Sort", "Selection Sort", "Insertion Sort"]);
+    await expect(items).toHaveText(names.slice(1).reverse());
     await history.getByRole("button", { name: "Insertion Sort" }).click();
     await expect(page).toHaveURL(/algo=insertion-sort/);
     await expect(items.first()).toHaveText("Insertion Sort");

@@ -9,20 +9,21 @@
  */
 
 import { computed, ref } from "vue";
+import { useCatalog } from "@/composables/useCatalog";
 import { recentIds } from "@/composables/useDiscovery";
-import { getAlgorithm } from "@/core";
 import { useVisualizerStore } from "@/stores/visualizer";
 import CategoryTree from "./CategoryTree.vue";
 import SearchBar from "./SearchBar.vue";
 import RandomPicker from "./RandomPicker.vue";
 
 const store = useVisualizerStore();
+const { byId } = useCatalog();
 
 /** The current search query, kept here so the tree can filter by it. */
 const query = ref("");
 const recent = computed(() =>
     recentIds.value.flatMap((id) => {
-        const algorithm = getAlgorithm(id);
+        const algorithm = byId.value.get(id);
         return algorithm ? [algorithm] : [];
     }).slice(0, 5),
 );
