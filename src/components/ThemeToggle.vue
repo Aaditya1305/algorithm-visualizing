@@ -1,15 +1,17 @@
 <script setup lang="ts">
-/** ThemeToggle.vue – Cycles light, dark, and high-contrast themes. */
+/** ThemeToggle.vue – Cycles light, dark, contrast, and system preferences. */
 
 import { computed } from "vue";
-import { useTheme, type ThemeName } from "@/composables/useTheme";
+import { useTheme, type ThemePreference } from "@/composables/useTheme";
 
-const { theme, toggleTheme } = useTheme();
+const { theme, nextTheme, toggleTheme } = useTheme();
 
-const NEXT: Record<ThemeName, ThemeName> = { light: "dark", dark: "contrast", contrast: "light" };
-const LABEL: Record<ThemeName, string> = { light: "Light", dark: "Dark", contrast: "Contrast" };
-
-const nextTheme = computed(() => NEXT[theme.value]);
+const LABEL: Record<ThemePreference, string> = {
+    light: "Light",
+    dark: "Dark",
+    contrast: "Contrast",
+    system: "System",
+};
 const nextLabel = computed(() => LABEL[nextTheme.value]);
 </script>
 
