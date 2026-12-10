@@ -1,5 +1,32 @@
 import { expect, test } from "@playwright/test";
 
+test("shows the keyboard shortcuts and restores focus when dismissed", async ({ page }) => {
+    await page.goto("/?algo=bubble-sort");
+    const canvas = page.locator(".visual-canvas");
+    const dialog = page.getByRole("dialog", { name: "Keyboard shortcuts" });
+    await canvas.focus();
+    await page.keyboard.press("?");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Open the command palette")).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(canvas).toBeFocused();
+
+    await page.keyboard.press("?");
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(2, 2);
+    await expect(dialog).toBeHidden();
+    await expect(canvas).toBeFocused();
+
+    const search = page.locator(".sidebar input[type=search]");
+    await search.focus();
+    await page.keyboard.press("?");
+    await expect(search).toHaveValue("?");
+    await expect(dialog).toBeHidden();
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");

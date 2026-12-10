@@ -53,6 +53,22 @@ const drawerOpen = ref(false);
 
 /** Whether the command palette is open. */
 const paletteOpen = ref(false);
+const shortcutsDialog = ref<HTMLDialogElement | null>(null);
+
+const shortcuts = [
+    { key: "Space", action: "Toggle play/pause" },
+    { key: "←", action: "Step backward" },
+    { key: "→", action: "Step forward" },
+    { key: "R", action: "Reset to the first step" },
+    { key: "Ctrl/Cmd+K", action: "Open the command palette" },
+    { key: "?", action: "Show keyboard shortcuts" },
+];
+
+function closeShortcutsOnBackdrop(event: MouseEvent): void {
+    if (event.target === shortcutsDialog.value) {
+        shortcutsDialog.value?.close();
+    }
+}
 
 /** Embed mode drops the app chrome so the widget can live in an iframe. */
 const isEmbed =
@@ -120,6 +136,10 @@ watch(algorithm, (meta) => applyShareMetadata(meta ?? null), { immediate: true }
 // ----------------------------------------------------------------------
 
 function onKeydown(event: KeyboardEvent): void {
+    if (shortcutsDialog.value?.open) {
+        return;
+    }
+
     // The command palette works everywhere, including inside inputs.
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -145,6 +165,12 @@ function onKeydown(event: KeyboardEvent): void {
     }
 
     switch (event.key) {
+        case "?":
+            if (!paletteOpen.value) {
+                event.preventDefault();
+                shortcutsDialog.value?.showModal();
+            }
+            break;
         case " ":
             // Focused buttons and similar controls activate with Space natively.
             if (target?.closest("button, a[href], summary, [role='button']")) {
@@ -316,6 +342,25 @@ onBeforeUnmount(() => {
         </div>
 
         <CommandPalette :open="paletteOpen" @close="paletteOpen = false" />
+        <dialog
+            ref="shortcutsDialog"
+            class="shortcuts"
+            aria-labelledby="shortcuts-heading"
+            @click="closeShortcutsOnBackdrop"
+        >
+            <div class="shortcuts-content">
+                <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+                <dl>
+                    <template v-for="shortcut in shortcuts" :key="shortcut.key">
+                        <dt><kbd>{{ shortcut.key }}</kbd></dt>
+                        <dd>{{ shortcut.action }}</dd>
+                    </template>
+                </dl>
+                <form method="dialog">
+                    <button type="submit" autofocus>Close</button>
+                </form>
+            </div>
+        </dialog>
     </div>
 </template>
 
@@ -327,6 +372,31 @@ onBeforeUnmount(() => {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+.shortcuts {
+    max-width: calc(100vw - 2 * var(--spacing-4));
+    padding: 0;
+    margin: auto;
+    color: var(--color-text-primary);
+    background: var(--color-bg-controls);
+    border: var(--border-width) solid var(--color-border-panel);
+    border-radius: var(--radius);
+}
+
+.shortcuts::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+.shortcuts-content {
+    padding: var(--spacing-4);
+}
+
+.shortcuts dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--spacing-2) var(--spacing-4);
+    margin: var(--spacing-3) 0;
 }
 
 .app-header {

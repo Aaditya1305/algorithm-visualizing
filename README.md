@@ -141,6 +141,7 @@ The library deliberately excludes the 3,000-entry catalog and the app shell. Pub
 | `R` | Reset to the first step |
 | `N` | Open a random algorithm |
 | `Ctrl/Cmd+K` | Open the command palette |
+| `?` | Show the keyboard shortcuts dialog |
 
 Shortcuts are ignored while the search box or another text input has focus.
 
