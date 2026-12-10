@@ -26,7 +26,7 @@ it("filters the full catalog within the interactive search budget", async () => 
             return (performance.now() - start) / 20;
         }).sort((a, b) => a - b);
         const median = averages[3]!;
-        process.stdout.write(`${manifest.length} algorithms, "${query}": ${median.toFixed(3)} ms per search\n`);
+        console.log(`${manifest.length} algorithms, "${query}": ${median.toFixed(3)} ms per search`);
         // This leaves ample headroom for normal CI variance while catching slow filtering.
         expect(median).toBeLessThan(10);
     }
