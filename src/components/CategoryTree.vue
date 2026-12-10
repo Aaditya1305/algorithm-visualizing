@@ -11,6 +11,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { prefetchAlgorithm } from "@/core";
 import { useCatalog } from "@/composables/useCatalog";
+import { groupMatchingAlgorithms } from "@/composables/categorySearch";
 import { useVisualizerStore } from "@/stores/visualizer";
 import { CATEGORY_LABELS } from "@/composables/categories";
 import type { AlgorithmCategory } from "@/types";
@@ -33,19 +34,7 @@ const loading = ref<Set<AlgorithmCategory>>(new Set<AlgorithmCategory>());
 const isSearching = computed(() => props.query.trim().length > 0);
 
 /** Loaded algorithms matching the current query, bucketed by category. */
-const matches = computed(() => {
-    const q = props.query.trim().toLowerCase();
-    const buckets = new Map<AlgorithmCategory, typeof algorithms.value>();
-    for (const meta of algorithms.value) {
-        if (q && !meta.name.toLowerCase().includes(q) && !meta.id.toLowerCase().includes(q)) {
-            continue;
-        }
-        const list = buckets.get(meta.category) ?? [];
-        list.push(meta);
-        buckets.set(meta.category, list);
-    }
-    return buckets;
-});
+const matches = computed(() => groupMatchingAlgorithms(algorithms.value, props.query));
 
 /**
  * Categories whose leaves are visible. During a search every category with a
