@@ -11,6 +11,7 @@
 import { computed, ref } from "vue";
 import { useCatalog } from "@/composables/useCatalog";
 import { recentIds } from "@/composables/useDiscovery";
+import { readSidebarQuery, syncSidebarQuery } from "@/composables/useShare";
 import { useVisualizerStore } from "@/stores/visualizer";
 import CategoryTree from "./CategoryTree.vue";
 import SearchBar from "./SearchBar.vue";
@@ -20,13 +21,18 @@ const store = useVisualizerStore();
 const { byId } = useCatalog();
 
 /** The current search query, kept here so the tree can filter by it. */
-const query = ref("");
+const query = ref(readSidebarQuery());
 const recent = computed(() =>
     recentIds.value.flatMap((id) => {
         const algorithm = byId.value.get(id);
         return algorithm ? [algorithm] : [];
     }).slice(0, 5),
 );
+
+function updateQuery(value: string): void {
+    query.value = value;
+    syncSidebarQuery(value);
+}
 
 const REPO_URL = "https://github.com/richie-rich90454/algorithm-visualizing";
 </script>
@@ -37,7 +43,7 @@ const REPO_URL = "https://github.com/richie-rich90454/algorithm-visualizing";
 
         <!-- The search box emits an update event once the user pauses typing. -->
         <div class="sidebar-search">
-            <SearchBar @update="(value: string) => (query = value)" />
+            <SearchBar :initial-query="query" @update="updateQuery" />
         </div>
 
         <RandomPicker class="random-picker" @pick="(id: string) => store.loadAlgorithm(id)" />

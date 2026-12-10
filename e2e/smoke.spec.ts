@@ -119,6 +119,30 @@ test("shows the five latest algorithms and loads them from the sidebar", async (
     await expect(history).toBeHidden();
 });
 
+test("restores the sidebar search and keeps it while stepping an algorithm", async ({ page }) => {
+    await page.goto("./?q=bubble&view=demo#catalog");
+    const search = page.getByRole("textbox", { name: "Search algorithms…" });
+    await expect(search).toHaveValue("bubble");
+    await expect(page.getByRole("button", { name: "Insertion Sort", exact: true })).toHaveCount(0);
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".step-counter")).toHaveText(/^2 \//);
+
+    const stepped = new URL(page.url());
+    expect(stepped.searchParams.get("q")).toBe("bubble");
+    expect(stepped.searchParams.get("view")).toBe("demo");
+    expect(stepped.hash).toBe("#catalog");
+
+    await search.fill("Insertion");
+    await expect(page).toHaveURL(/q=Insertion/);
+    await page.reload();
+    await expect(search).toHaveValue("Insertion");
+    await expect(page.getByRole("button", { name: "Insertion Sort", exact: true })).toBeVisible();
+    await search.clear();
+    await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBeNull();
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
