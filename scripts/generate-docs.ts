@@ -900,6 +900,35 @@ ${categoryLines}
 `;
 }
 
+/** Escape the five XML entities so generated feed content is always valid. */
+function escapeXml(value: string): string {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+}
+
+function renderSitemap(routes: Set<string>, files: Map<string, string>): string {
+    // Keep the live app entry from the former sitemap alongside every docs page.
+    const urls = [VISUALIZER_URL];
+    for (const route of [...routes].sort()) {
+        const relative = route.slice(1);
+        if (!files.has(`${relative}index.md`)) {
+            throw new Error(`Sitemap route has no generated page: ${route}`);
+        }
+        urls.push(new URL(relative, DOCS_BASE_URL).href);
+    }
+
+    const entries = urls.map((url) => `    <url><loc>${escapeXml(url)}</loc></url>`).join("\n");
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+}
+
 /**
  * Minimal well-formedness check for the generated RSS: every tag closes in
  * order and no raw ampersand survives. A full XML parser is overkill for a
@@ -1310,6 +1339,7 @@ async function main(): Promise<void> {
     const publicDir = path.join(DOCS_DIR, "public");
     await mkdir(publicDir, { recursive: true });
     await writeFile(path.join(publicDir, "llms.txt"), renderLlmsTxt(categories), "utf8");
+    await writeFile(path.join(DOCS_DIR, ".vitepress", "sitemap.xml"), renderSitemap(routes, files), "utf8");
     const feed = renderFeed();
     const feedProblems = validateFeed(feed);
     if (feedProblems.length > 0) {
