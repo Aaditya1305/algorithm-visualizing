@@ -25,7 +25,7 @@
  *   - meta carries the dual weights, w, rho, and the dual objective.
  */
 
-import type { AlgorithmModule, EntityState, VisualEntity, VisualFrame } from "@/types";
+import type { AlgorithmModule, EntityState, MetaValue, VisualEntity, VisualFrame } from "@/types";
 
 type Point = [number, number];
 
@@ -208,7 +208,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
     };
 
     let step = 0;
-    const snapshot = (line: number, description: string, iteration: number, extra: Record<string, number | boolean | number[]>): VisualFrame => {
+    const snapshot = (line: number, description: string, iteration: number, extra: Record<string, MetaValue>): VisualFrame => {
         const scores = scoresOf(alpha);
         const outliers = scores.filter((score) => score < rho).length;
         const supports = alpha.filter((weight) => weight > 1e-9).length;

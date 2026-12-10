@@ -46,7 +46,7 @@ function checkFrames(frames: VisualFrame[]): void {
 
 describe("Sign Test", () => {
     it("matches brute-force enumeration of every sign pattern", () => {
-        const pairs = mod.defaultInput.pairs as Pair[];
+        const pairs = (mod.defaultInput as { pairs: Pair[] }).pairs;
         const frames = [...mod.run({ pairs })];
         checkFrames(frames);
         let positives = 0;

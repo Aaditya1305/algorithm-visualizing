@@ -53,7 +53,7 @@ function checkFrames(frames: VisualFrame[]): void {
 
 describe("Random-Effects Meta-Analysis", () => {
     it("matches an independent DerSimonian-Laird computation", () => {
-        const studies = mod.defaultInput.studies as Study[];
+        const studies = (mod.defaultInput as { studies: Study[] }).studies;
         const frames = [...mod.run({ studies })];
         checkFrames(frames);
         const expected = reference(studies);
