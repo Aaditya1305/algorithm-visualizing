@@ -157,7 +157,7 @@ function* run(input: unknown): Generator<VisualFrame, void, unknown> {
     for (const text of list.slice()) {
         const key = collationKey(text);
         yield frame(`Build the key for "${text}": primary [${key.primary}], secondary [${key.secondary}], tertiary [${key.tertiary}].`, 1, {
-            key,
+            key: { ...key },
         });
         step += 1;
     }
