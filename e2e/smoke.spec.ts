@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
 
+test("shows the five latest algorithms and loads them from the sidebar", async ({ page }) => {
+    await page.goto("/");
+    const history = page.getByRole("region", { name: "Recently viewed" });
+    await expect(history).toBeHidden();
+
+    const ids = ["bubble-sort", "insertion-sort", "selection-sort", "merge-sort", "heap-sort", "quick-sort"];
+    for (const id of ids) {
+        await page.goto(`/?algo=${id}`);
+        await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+        await expect.poll(async () => {
+            return page.evaluate(() => JSON.parse(localStorage.getItem("algoviz-discovery-recent") ?? "[]")[0]);
+        }).toBe(id);
+    }
+
+    const items = history.getByRole("button");
+    await expect(items).toHaveText(["Quick Sort", "Heap Sort", "Merge Sort", "Selection Sort", "Insertion Sort"]);
+    await history.getByRole("button", { name: "Insertion Sort" }).click();
+    await expect(page).toHaveURL(/algo=insertion-sort/);
+    await expect(items.first()).toHaveText("Insertion Sort");
+    await expect(items).toHaveCount(5);
+
+    await page.evaluate(() => localStorage.clear());
+    await page.goto("/");
+    await expect(history).toBeHidden();
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
