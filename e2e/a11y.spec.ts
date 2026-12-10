@@ -39,3 +39,11 @@ test("the high-contrast theme has no serious accessibility violations", async ({
     await expect(page.locator("html")).toHaveAttribute("data-theme", "contrast");
     expect(await seriousViolations(page)).toEqual([]);
 });
+
+test("the high-contrast visualizer has no serious accessibility violations", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("algoviz-theme", "contrast"));
+    await page.goto("/?algo=bubble-sort");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "contrast");
+    await expect(page.locator(".step-counter")).not.toHaveText("0 / 0");
+    expect(await seriousViolations(page)).toEqual([]);
+});
