@@ -236,7 +236,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "build a tour with the nearest-neighbor rule",
-        "repeat",
+        "repeat the improvement loop",
         "for every pair of nonadjacent tour edges (a, b) and (c, d)",
         "compute delta = d(a, c) + d(b, d) - d(a, b) - d(c, d)",
         "if the best delta is negative, reverse the segment between the cuts",
