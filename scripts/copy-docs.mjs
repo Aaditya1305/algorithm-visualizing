@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
@@ -12,6 +12,7 @@ if (!existsSync(source)) {
 mkdirSync(path.join(root, "dist"), { recursive: true });
 rmSync(target, { recursive: true, force: true });
 cpSync(source, target, { recursive: true });
+copyFileSync(path.join(root, "docs", ".vitepress", "sitemap.xml"), path.join(root, "dist", "sitemap.xml"));
 
 /**
  * VitePress inlines the full page-to-hash map and the site data (including the
