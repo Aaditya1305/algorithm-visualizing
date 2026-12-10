@@ -1,7 +1,7 @@
 /**
  * catalog/sorting.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 144 algorithms in the
+ * Metadata and code loaders for the 150 algorithms in the
  * sorting category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -63,6 +63,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n^2)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/bingo-sort"),
+    },
+    {
+        id: "binomial-heap-sort",
+        name: "Binomial Heap Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/binomial-heap-sort"),
     },
     {
         id: "bitonic-sort",
@@ -281,6 +289,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/dutch-national-flag-partition"),
     },
     {
+        id: "exchange-sort",
+        name: "Exchange Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n²)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/exchange-sort"),
+    },
+    {
         id: "external-distribution-sort",
         name: "External Distribution Sort",
         category: "sorting" as const,
@@ -393,6 +409,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/sort/grail-sort"),
     },
     {
+        id: "hash-sort",
+        name: "Hash Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n + b + Σs²) expected", space: "O(n + b)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/hash-sort"),
+    },
+    {
         id: "heap-sort",
         name: "Heap Sort",
         category: "sorting" as const,
@@ -463,6 +487,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n) expected", space: "O(log n)" },
         visualType: "array" as const,
         load: () => import("../algo/special/las-vegas"),
+    },
+    {
+        id: "leftist-heap-sort",
+        name: "Leftist Heap Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/leftist-heap-sort"),
     },
     {
         id: "library-sort",
@@ -703,6 +735,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/powersort"),
+    },
+    {
+        id: "pratt-shell-sort",
+        name: "Pratt Shell Sort",
+        category: "sorting" as const,
+        complexity: { time: "O(n log² n)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/pratt-shell-sort"),
     },
     {
         id: "proportion-extend-sort",
@@ -1103,6 +1143,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/sort/tree-sort"),
+    },
+    {
+        id: "two-stacks-in-series-sortable",
+        name: "Two Stacks in Series Sortable Permutations",
+        category: "sorting" as const,
+        complexity: { time: "O(n · S)", space: "O(S)" },
+        visualType: "array" as const,
+        load: () => import("../algo/sort/two-stacks-in-series-sortable"),
     },
     {
         id: "van-emde-boas-sort",

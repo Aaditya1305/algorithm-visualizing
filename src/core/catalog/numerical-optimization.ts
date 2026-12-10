@@ -1,7 +1,7 @@
 /**
  * catalog/numerical-optimization.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 179 algorithms in the
+ * Metadata and code loaders for the 181 algorithms in the
  * numerical-optimization category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -647,6 +647,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(m^2*n)", space: "O(m*n)" },
         visualType: "array" as const,
         load: () => import("../algo/numerical-optimization/gmres"),
+    },
+    {
+        id: "goertzel-algorithm",
+        name: "Goertzel Algorithm",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(N)", space: "O(1)" },
+        visualType: "array" as const,
+        load: () => import("../algo/numerical-optimization/goertzel-algorithm"),
     },
     {
         id: "gram-schmidt",
@@ -1399,6 +1407,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(k)", space: "O(1)" },
         visualType: "point" as const,
         load: () => import("../algo/numerical-optimization/trust-region-method"),
+    },
+    {
+        id: "unscented-kalman-filter",
+        name: "Unscented Kalman Filter",
+        category: "numerical-optimization" as const,
+        complexity: { time: "O(steps)", space: "O(steps)" },
+        visualType: "array" as const,
+        load: () => import("../algo/numerical-optimization/unscented-kalman-filter"),
     },
     {
         id: "verlet-integration",

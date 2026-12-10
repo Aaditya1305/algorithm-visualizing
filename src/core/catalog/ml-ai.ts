@@ -1,7 +1,7 @@
 /**
  * catalog/ml-ai.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 402 algorithms in the
+ * Metadata and code loaders for the 406 algorithms in the
  * ml-ai category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -247,6 +247,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/ml-ai/batch-renormalization"),
+    },
+    {
+        id: "bayesian-optimization",
+        name: "Bayesian Optimization",
+        category: "ml-ai" as const,
+        complexity: { time: "O(iterations * grid * n^2)", space: "O(n^2 + grid)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/bayesian-optimization"),
     },
     {
         id: "beam-search-decoding",
@@ -1369,6 +1377,17 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/ml-ai/k-nearest-neighbors"),
     },
     {
+        id: "k-svd-dictionary-learning",
+        name: "K-SVD Dictionary Learning",
+        category: "ml-ai" as const,
+        complexity: {
+            time: "O(iterations * atoms * signals * sparsity^2)",
+            space: "O(atoms * signals + atoms * dimensions)",
+        },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/k-svd-dictionary-learning"),
+    },
+    {
         id: "kernel-pca",
         name: "Kernel PCA",
         category: "ml-ai" as const,
@@ -2007,6 +2026,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n * m * d + m^3)", space: "O(n * m + m^2)" },
         visualType: "grid" as const,
         load: () => import("../algo/ml-ai/nystromformer"),
+    },
+    {
+        id: "one-class-svm",
+        name: "One-Class SVM",
+        category: "ml-ai" as const,
+        complexity: { time: "O(iterations * n^2)", space: "O(n^2)" },
+        visualType: "point" as const,
+        load: () => import("../algo/ml-ai/one-class-svm"),
     },
     {
         id: "optimistic-adam",
@@ -3151,6 +3178,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(n)" },
         visualType: "array" as const,
         load: () => import("../algo/ml-ai/wgan-gp"),
+    },
+    {
+        id: "winnow-classifier",
+        name: "Winnow Classifier",
+        category: "ml-ai" as const,
+        complexity: { time: "O(m * d)", space: "O(d)" },
+        visualType: "array" as const,
+        load: () => import("../algo/ml-ai/winnow-classifier"),
     },
     {
         id: "word2vec-cbow",

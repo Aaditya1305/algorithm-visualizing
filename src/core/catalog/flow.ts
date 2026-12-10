@@ -1,7 +1,7 @@
 /**
  * catalog/flow.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 74 algorithms in the
+ * Metadata and code loaders for the 77 algorithms in the
  * flow category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -137,6 +137,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/flow/edmonds-karp"),
     },
     {
+        id: "electrical-flow",
+        name: "Electrical Flow",
+        category: "flow" as const,
+        complexity: { time: "O(V³)", space: "O(V² + E)" },
+        visualType: "graph" as const,
+        load: () => import("../algo/flow/electrical-flow"),
+    },
+    {
         id: "even-shiloach-dynamic-flow",
         name: "Even-Shiloach Dynamic Flow",
         category: "flow" as const,
@@ -183,6 +191,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(E·f)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/ford-fulkerson"),
+    },
+    {
+        id: "gale-ryser-realization",
+        name: "Gale-Ryser Matrix Realization",
+        category: "flow" as const,
+        complexity: { time: "O(m n log n)", space: "O(m n)" },
+        visualType: "matrix" as const,
+        load: () => import("../algo/flow/gale-ryser-realization"),
     },
     {
         id: "gale-shapley-stable-marriage",
@@ -295,6 +311,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(V^2 * E)", space: "O(V + E)" },
         visualType: "graph" as const,
         load: () => import("../algo/flow/isap"),
+    },
+    {
+        id: "job-sequencing-deadlines-profits",
+        name: "Job Sequencing With Deadlines",
+        category: "flow" as const,
+        complexity: { time: "O(n log n + n α(D))", space: "O(n + D)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/flow/job-sequencing-deadlines-profits"),
     },
     {
         id: "jonker-volgenant-algorithm",

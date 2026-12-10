@@ -1,7 +1,7 @@
 /**
  * catalog/string.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 154 algorithms in the
+ * Metadata and code loaders for the 162 algorithms in the
  * string category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -79,6 +79,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(nk)", space: "O(nk)" },
         visualType: "grid" as const,
         load: () => import("../algo/string/banded-dp-approx-matching"),
+    },
+    {
+        id: "base58-encoding",
+        name: "Base58 Encoding",
+        category: "string" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/base58-encoding"),
     },
     {
         id: "base64-encoding",
@@ -449,6 +457,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/gotoh-affine-gap-alignment"),
     },
     {
+        id: "grapheme-cluster-segmentation",
+        name: "Grapheme Cluster Segmentation",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/grapheme-cluster-segmentation"),
+    },
+    {
         id: "hamming-distance",
         name: "Hamming Distance",
         category: "string" as const,
@@ -489,6 +505,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/special/huffman-coding"),
     },
     {
+        id: "hyphenation-liang",
+        name: "Liang Hyphenation",
+        category: "string" as const,
+        complexity: { time: "O(n·p)", space: "O(total pattern letters)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/hyphenation-liang"),
+    },
+    {
         id: "jaro-winkler-similarity",
         name: "Jaro-Winkler",
         category: "string" as const,
@@ -519,6 +543,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log_base(maxValue))", space: "O(n + base)" },
         visualType: "array" as const,
         load: () => import("../algo/string/ko-aluru-small-large"),
+    },
+    {
+        id: "lalr-lookahead",
+        name: "LALR(1) Lookaheads",
+        category: "string" as const,
+        complexity: { time: "O(|G|·S²)", space: "O(S·|G|)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/lalr-lookahead"),
     },
     {
         id: "landau-vishkin-alignment",
@@ -721,6 +753,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/minimum-window-substring"),
     },
     {
+        id: "morse-code",
+        name: "Morse Code",
+        category: "string" as const,
+        complexity: { time: "O(n)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/morse-code"),
+    },
+    {
         id: "move-to-front-transform",
         name: "Move-To-Front",
         category: "string" as const,
@@ -815,6 +855,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n log n) avg", space: "O(n)" },
         visualType: "text" as const,
         load: () => import("../algo/string/patience-diff"),
+    },
+    {
+        id: "pike-vm",
+        name: "Pike VM",
+        category: "string" as const,
+        complexity: { time: "O(n·m)", space: "O(m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/pike-vm"),
     },
     {
         id: "porter-stemmer",
@@ -1137,6 +1185,14 @@ export const ENTRIES: CatalogEntry[] = [
         load: () => import("../algo/string/thompson-nfa-construction"),
     },
     {
+        id: "three-way-merge",
+        name: "Three-Way Merge",
+        category: "string" as const,
+        complexity: { time: "O(n·m)", space: "O(n·m)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/string/three-way-merge"),
+    },
+    {
         id: "thue-morse-sequence",
         name: "Thue-Morse Sequence",
         category: "string" as const,
@@ -1167,6 +1223,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(total bits)", space: "O(total bits)" },
         visualType: "text" as const,
         load: () => import("../algo/string/unary-coding"),
+    },
+    {
+        id: "unicode-normalization",
+        name: "Unicode NFC Normalization",
+        category: "string" as const,
+        complexity: { time: "O(n²)", space: "O(n)" },
+        visualType: "text" as const,
+        load: () => import("../algo/string/unicode-normalization"),
     },
     {
         id: "utf8-encoding",

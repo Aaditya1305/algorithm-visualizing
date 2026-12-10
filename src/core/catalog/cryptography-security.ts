@@ -1,7 +1,7 @@
 /**
  * catalog/cryptography-security.ts - GENERATED. Do not edit by hand.
  *
- * Metadata and code loaders for the 248 algorithms in the
+ * Metadata and code loaders for the 250 algorithms in the
  * cryptography-security category. Regenerate with: bun scripts/gen-manifest.ts
  */
 
@@ -695,6 +695,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(t^2)", space: "O(t)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/frost-signature"),
+    },
+    {
+        id: "gimli-permutation",
+        name: "Gimli Permutation",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(1)", space: "O(1)" },
+        visualType: "grid" as const,
+        load: () => import("../algo/cryptography-security/gimli-permutation"),
     },
     {
         id: "gmac",
@@ -1975,6 +1983,14 @@ export const ENTRIES: CatalogEntry[] = [
         complexity: { time: "O(n)", space: "O(1)" },
         visualType: "array" as const,
         load: () => import("../algo/cryptography-security/xxhash"),
+    },
+    {
+        id: "xxtea-cipher",
+        name: "XXTEA Block Cipher",
+        category: "cryptography-security" as const,
+        complexity: { time: "O(n)", space: "O(n)" },
+        visualType: "array" as const,
+        load: () => import("../algo/cryptography-security/xxtea-cipher"),
     },
     {
         id: "yao-garbled-circuits",
