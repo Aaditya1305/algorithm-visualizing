@@ -47,3 +47,16 @@ test("the high-contrast visualizer has no serious accessibility violations", asy
     await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
     expect(await seriousViolations(page)).toEqual([]);
 });
+
+test("compare mode with two loaded algorithms has no serious accessibility violations", async ({
+    page,
+}) => {
+    await page.goto("./?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+    await page.getByRole("button", { name: "Compare", exact: true }).click();
+    await page.getByLabel("Second algorithm").selectOption({ label: "Insertion Sort" });
+    await expect(page.getByRole("heading", { name: "B: Insertion Sort" })).toBeVisible();
+    await expect(page.locator(".visual-canvas")).toHaveCount(2);
+
+    expect(await seriousViolations(page)).toEqual([]);
+});

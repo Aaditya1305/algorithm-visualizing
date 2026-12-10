@@ -10,15 +10,16 @@
 
 import { computed } from "vue";
 import { storeToRefs } from "pinia";
-import { getAllAlgorithms } from "@/core";
+import { useCatalog } from "@/composables/useCatalog";
 import { useVisualizerStore } from "@/stores/visualizer";
 import type { VisualFrame } from "@/types";
 
 const store = useVisualizerStore();
+const { algorithms } = useCatalog();
 const { algorithmId, algorithm, compareId, compareAlgorithm, isCompareMode, stepIndex, compareStepIndex, totalSteps, compareTotalSteps, currentFrame, compareFrame } = storeToRefs(store);
 
 /** Algorithms available as the second run, excluding the first one. */
-const choices = computed(() => getAllAlgorithms().filter((item) => item.id !== algorithmId.value));
+const choices = computed(() => algorithms.value.filter((item) => item.id !== algorithmId.value));
 
 /** @returns The most relevant running count for a frame. */
 function operations(frame: VisualFrame | null): number {

@@ -16,6 +16,7 @@ import { computed, reactive, ref, watch } from "vue";
 import { defineStore } from "pinia";
 import { getAlgorithm, isCatalogLoaded, loadAlgorithmModule } from "@/core";
 import { StepEngine } from "@/core/engine";
+import { useCatalog } from "@/composables/useCatalog";
 import type { AlgorithmModule, VisualEntity } from "@/types";
 
 /**
@@ -24,6 +25,7 @@ import type { AlgorithmModule, VisualEntity } from "@/types";
  * @returns The reactive state, computed views, and actions of the store.
  */
 export const useVisualizerStore = defineStore("visualizer", () => {
+    const { byId } = useCatalog();
     // ------------------------------------------------------------------
     // State
     // ------------------------------------------------------------------
@@ -95,7 +97,7 @@ export const useVisualizerStore = defineStore("visualizer", () => {
     const totalSteps = computed(() => engine.totalFrames);
 
     /** The loaded algorithm's metadata, or null before any selection. */
-    const algorithm = computed(() => (algorithmId.value ? getAlgorithm(algorithmId.value) : null));
+    const algorithm = computed(() => byId.value.get(algorithmId.value ?? "") ?? null);
 
     /** Frame shown in the second compare canvas, or null. */
     const compareFrame = computed(() => compareEngine.getCurrentFrame());
@@ -107,7 +109,7 @@ export const useVisualizerStore = defineStore("visualizer", () => {
     const compareTotalSteps = computed(() => compareEngine.totalFrames);
 
     /** Metadata of the second algorithm in compare mode. */
-    const compareAlgorithm = computed(() => (compareId.value ? getAlgorithm(compareId.value) : null));
+    const compareAlgorithm = computed(() => byId.value.get(compareId.value ?? "") ?? null);
 
     /** Default input of the loaded module, read from the lazy-loaded chunk.
      *  Kept off the eager manifest so 3442 input objects are not bundled into
