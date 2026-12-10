@@ -8,16 +8,25 @@
  * driven entirely by the store.
  */
 
-import { ref } from "vue";
+import { computed, ref } from "vue";
+import { useCatalog } from "@/composables/useCatalog";
+import { recentIds } from "@/composables/useDiscovery";
 import { useVisualizerStore } from "@/stores/visualizer";
 import CategoryTree from "./CategoryTree.vue";
 import SearchBar from "./SearchBar.vue";
 import RandomPicker from "./RandomPicker.vue";
 
 const store = useVisualizerStore();
+const { byId } = useCatalog();
 
 /** The current search query, kept here so the tree can filter by it. */
 const query = ref("");
+const recent = computed(() =>
+    recentIds.value.flatMap((id) => {
+        const algorithm = byId.value.get(id);
+        return algorithm ? [algorithm] : [];
+    }).slice(0, 5),
+);
 
 const REPO_URL = "https://github.com/richie-rich90454/algorithm-visualizing";
 </script>
@@ -35,6 +44,16 @@ const REPO_URL = "https://github.com/richie-rich90454/algorithm-visualizing";
 
         <!-- The tree re-renders whenever the query changes. -->
         <div class="sidebar-tree">
+            <section v-if="recent.length" class="recent" aria-labelledby="recent-heading">
+                <h2 id="recent-heading">Recently viewed</h2>
+                <ul>
+                    <li v-for="item in recent" :key="item.id">
+                        <button type="button" @click="store.loadAlgorithm(item.id)">
+                            {{ item.name }}
+                        </button>
+                    </li>
+                </ul>
+            </section>
             <CategoryTree :query="query" />
         </div>
 
@@ -88,6 +107,28 @@ const REPO_URL = "https://github.com/richie-rich90454/algorithm-visualizing";
     padding: var(--spacing-2) var(--spacing-4);
     border-top: var(--border-width) solid var(--color-border-panel);
     font-size: 12px;
+}
+
+.recent {
+    padding: var(--spacing-2);
+}
+
+.recent h2 {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-1);
+}
+
+.recent ul {
+    display: grid;
+    gap: var(--spacing-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.recent button {
+    width: 100%;
+    text-align: left;
 }
 
 .sidebar-footer a {

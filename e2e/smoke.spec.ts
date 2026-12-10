@@ -95,6 +95,30 @@ test("copies the active step link and announces the result", async ({ context, p
     expect(copied.searchParams.get("step")).toBe("1");
 });
 
+test("shows the five latest algorithms and loads them from the sidebar", async ({ page }) => {
+    await page.goto("/");
+    const history = page.getByRole("region", { name: "Recently viewed" });
+    await expect(history).toBeHidden();
+
+    const names = ["Bubble Sort", "Insertion Sort", "Selection Sort", "Merge Sort (Top-Down)", "Heap Sort", "Quick Sort (Hoare)"];
+    const items = history.getByRole("button");
+    for (const name of names) {
+        await page.locator(".category-list").getByRole("button", { name, exact: true }).click();
+        await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+        await expect(items.first()).toHaveText(name);
+    }
+
+    await expect(items).toHaveText(names.slice(1).reverse());
+    await history.getByRole("button", { name: "Insertion Sort" }).click();
+    await expect(page).toHaveURL(/algo=insertion-sort/);
+    await expect(items.first()).toHaveText("Insertion Sort");
+    await expect(items).toHaveCount(5);
+
+    await page.evaluate(() => localStorage.clear());
+    await page.goto("/");
+    await expect(history).toBeHidden();
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");
