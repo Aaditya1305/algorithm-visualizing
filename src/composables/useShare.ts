@@ -37,11 +37,41 @@ export function buildShareUrl(id: string | null, step: number): string {
     }
     const base = window.location.origin + (import.meta.env.BASE_URL || "/");
     const url = new URL(base);
+    const query = readSidebarQuery();
+    if (query.trim()) {
+        url.searchParams.set("q", query);
+    }
+    return withStepParameters(url, id, step).toString();
+}
+
+/** Update only the two parameters owned by playback. */
+export function withStepParameters(current: URL, id: string | null, step: number): URL {
+    const url = new URL(current);
     if (id) {
         url.searchParams.set("algo", id);
         url.searchParams.set("step", String(Math.max(0, Math.floor(step))));
+    } else {
+        url.searchParams.delete("algo");
+        url.searchParams.delete("step");
     }
-    return url.toString();
+    return url;
+}
+
+export function readSidebarQuery(): string {
+    return typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
+export function syncSidebarQuery(query: string): void {
+    if (typeof window === "undefined") {
+        return;
+    }
+    const url = new URL(window.location.href);
+    if (query.trim()) {
+        url.searchParams.set("q", query);
+    } else {
+        url.searchParams.delete("q");
+    }
+    window.history.replaceState(window.history.state, "", url);
 }
 
 /** @returns An iframe snippet that embeds the current visualization. */
@@ -64,7 +94,8 @@ export function syncUrl(id: string | null, step: number): void {
     if (typeof window === "undefined") {
         return;
     }
-    window.history.replaceState(null, "", buildShareUrl(id, step));
+    const url = withStepParameters(new URL(window.location.href), id, step);
+    window.history.replaceState(window.history.state, "", url);
 }
 
 /** Copy text to the clipboard, with a fallback for older browsers. */
