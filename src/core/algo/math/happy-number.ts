@@ -180,7 +180,7 @@ const module: AlgorithmModule = {
     run,
     pseudocode: [
         "start with slow ← n and fast ← n",
-        "repeat:",
+        "repeat the two-pointer walk:",
         "slow ← square-digit-sum(slow)",
         "fast ← square-digit-sum(square-digit-sum(fast))",
         "until slow = fast, the orbit has met its cycle",
