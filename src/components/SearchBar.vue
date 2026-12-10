@@ -10,13 +10,15 @@
 
 import { onBeforeUnmount, ref, watch } from "vue";
 
-/** Fired after the user pauses typing for 300ms. */
+const props = defineProps<{ initialQuery?: string }>();
+
+/** Fired after the user pauses typing. */
 const emit = defineEmits<{
     update: [query: string];
 }>();
 
 /** The raw input value, before debouncing. */
-const query = ref("");
+const query = ref(props.initialQuery ?? "");
 
 /** Handle of the pending debounce timer, null when no timer is scheduled. */
 let timer: ReturnType<typeof setTimeout> | null = null;

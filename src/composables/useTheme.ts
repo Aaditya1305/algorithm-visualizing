@@ -1,18 +1,25 @@
 /**
- * useTheme.ts – Light/dark theme state shared across the application.
+ * useTheme.ts – Theme preference shared across the application.
  *
  * The chosen theme is persisted in localStorage. On a first visit the system
  * preference (`prefers-color-scheme`) decides, and later system changes are
- * followed only while the user has not made an explicit choice. Applying a
+ * followed whenever the preference is System or unset. Applying a
  * theme sets `data-theme` on <html>, updates the CSS `color-scheme` property so
  * native controls match, and refreshes the theme-color meta tag.
  */
 
-import { readonly, ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 
 export type ThemeName = "light" | "dark" | "contrast";
+export type ThemePreference = ThemeName | "system";
 
 const STORAGE_KEY = "algoviz-theme";
+const NEXT: Record<ThemePreference, ThemePreference> = {
+    light: "dark",
+    dark: "contrast",
+    contrast: "system",
+    system: "light",
+};
 
 /** Browser chrome color per theme, mirrored by the pre-paint script in index.html. */
 const THEME_COLORS: Record<ThemeName, string> = {
@@ -22,16 +29,19 @@ const THEME_COLORS: Record<ThemeName, string> = {
 };
 
 /** Read a stored value without letting a blocked storage API break the app. */
-function storedValue(): string | null {
+function storedValue(): ThemePreference | null {
     try {
-        return typeof localStorage === "undefined" ? null : localStorage.getItem(STORAGE_KEY);
+        const saved = typeof localStorage === "undefined" ? null : localStorage.getItem(STORAGE_KEY);
+        return saved === "light" || saved === "dark" || saved === "contrast" || saved === "system"
+            ? saved
+            : null;
     } catch {
         return null;
     }
 }
 
 /** Persist a value; storage failure only means the choice is session-local. */
-function persist(value: string): void {
+function persist(value: ThemePreference): void {
     try {
         if (typeof localStorage !== "undefined") {
             localStorage.setItem(STORAGE_KEY, value);
@@ -41,22 +51,15 @@ function persist(value: string): void {
     }
 }
 
-/** @returns The system's preferred theme, defaulting to light. */
-function systemTheme(): ThemeName {
-    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    return "light";
-}
-
-/** @returns The persisted theme, or the system preference on a first visit. */
-function initialTheme(): ThemeName {
-    const saved = storedValue();
-    return saved === "light" || saved === "dark" || saved === "contrast" ? saved : systemTheme();
-}
-
-/** Module-level singleton so every component sees the same theme. */
-const theme = ref<ThemeName>(initialTheme());
+const systemQuery = typeof window === "undefined"
+    ? undefined
+    : window.matchMedia?.("(prefers-color-scheme: dark)");
+const systemTheme = ref<ThemeName>(systemQuery?.matches ? "dark" : "light");
+const preference = ref(storedValue());
+const theme = computed(() =>
+    preference.value === null || preference.value === "system" ? systemTheme.value : preference.value,
+);
+const nextTheme = computed(() => NEXT[preference.value ?? theme.value]);
 
 /** Push the current theme into the document. */
 function apply(value: ThemeName): void {
@@ -74,28 +77,19 @@ function apply(value: ThemeName): void {
 
 watch(theme, apply, { immediate: true });
 
-// Follow the OS only until the user expresses a preference of their own.
-if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-    const query = window.matchMedia("(prefers-color-scheme: dark)");
-    query.addEventListener("change", (event: MediaQueryListEvent) => {
-        if (storedValue() === null) {
-            theme.value = event.matches ? "dark" : "light";
-        }
-    });
-}
+systemQuery?.addEventListener("change", (event) => {
+    systemTheme.value = event.matches ? "dark" : "light";
+});
 
 export function useTheme() {
-    /** Set an explicit theme and remember it for the next visit. */
-    function setTheme(value: ThemeName): void {
-        theme.value = value;
+    function setTheme(value: ThemePreference): void {
+        preference.value = value;
         persist(value);
     }
 
-    /** Cycle light, dark, and high-contrast themes. */
     function toggleTheme(): void {
-        const order: ThemeName[] = ["light", "dark", "contrast"];
-        setTheme(order[(order.indexOf(theme.value) + 1) % order.length]!);
+        setTheme(nextTheme.value);
     }
 
-    return { theme: readonly(theme), setTheme, toggleTheme };
+    return { theme, nextTheme, setTheme, toggleTheme };
 }

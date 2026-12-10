@@ -1,5 +1,172 @@
 import { expect, test } from "@playwright/test";
 
+test("keeps hovered entity metadata within the canvas at its edges", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./?algo=bubble-sort");
+    await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+    const viewport = page.locator(".visual-container");
+    const bounds = (await viewport.boundingBox())!;
+    await page.mouse.move(bounds.x + bounds.width * 0.93, bounds.y + bounds.height - 24);
+    const tooltip = viewport.locator(".tooltip");
+    await expect(tooltip.locator("dt")).toHaveText(["value", "state", "index"]);
+    await expect(tooltip.locator("dd").last()).toHaveText("5");
+
+    await expect.poll(async () => {
+        const card = await tooltip.boundingBox();
+        return card !== null &&
+            card.x >= bounds.x && card.y >= bounds.y &&
+            card.x + card.width <= bounds.x + bounds.width &&
+            card.y + card.height <= bounds.y + bounds.height;
+    }).toBe(true);
+});
+
+test("shows the keyboard shortcuts and restores focus when dismissed", async ({ page }) => {
+    await page.goto("/?algo=bubble-sort");
+    const canvas = page.locator(".visual-canvas");
+    const dialog = page.getByRole("dialog", { name: "Keyboard shortcuts" });
+    await canvas.focus();
+    await page.keyboard.press("?");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Open the command palette")).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(canvas).toBeFocused();
+
+    await page.keyboard.press("?");
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(2, 2);
+    await expect(dialog).toBeHidden();
+    await expect(canvas).toBeFocused();
+
+    const search = page.locator(".sidebar input.search-input");
+    await search.focus();
+    await page.keyboard.press("?");
+    await expect(search).toHaveValue("?");
+    await expect(dialog).toBeHidden();
+});
+
+test("returns to system colors and respects an explicit theme", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    const html = page.locator("html");
+    const color = page.locator('meta[name="theme-color"]');
+    const choose = (name: string) => page.getByRole("button", { name: `Switch to ${name} theme` }).click();
+
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(color).toHaveAttribute("content", "#ffffff");
+    await choose("Dark");
+    await expect(color).toHaveAttribute("content", "#0f172a");
+    await choose("Contrast");
+    await expect(color).toHaveAttribute("content", "#000000");
+    await choose("System");
+    await expect(html).toHaveAttribute("data-theme", "light");
+
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(color).toHaveAttribute("content", "#0f172a");
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await choose("Light");
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(color).toHaveAttribute("content", "#ffffff");
+});
+
+test("copies the active step link and announces the result", async ({ context, page }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+    const copyButton = page.getByRole("button", { name: "Copy step link" });
+    await expect(copyButton).toBeDisabled();
+
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    await expect(copyButton).toBeEnabled();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".step-counter")).toHaveText(/^2 \//);
+    await copyButton.click();
+    await expect(page.locator(".controls-bar").getByRole("status")).toHaveText("Step link copied.");
+
+    const copied = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+    expect(copied.origin).toBe(new URL(page.url()).origin);
+    expect(copied.pathname).toBe(new URL(page.url()).pathname);
+    expect(copied.searchParams.get("algo")).toBe("bubble-sort");
+    expect(copied.searchParams.get("step")).toBe("1");
+});
+
+test("shows the five latest algorithms and loads them from the sidebar", async ({ page }) => {
+    await page.goto("/");
+    const history = page.getByRole("region", { name: "Recently viewed" });
+    await expect(history).toBeHidden();
+
+    const names = ["Bubble Sort", "Insertion Sort", "Selection Sort", "Merge Sort (Top-Down)", "Heap Sort", "Quick Sort (Hoare)"];
+    const items = history.getByRole("button");
+    for (const name of names) {
+        await page.locator(".category-list").getByRole("button", { name, exact: true }).click();
+        await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+        await expect(items.first()).toHaveText(name);
+    }
+
+    await expect(items).toHaveText(names.slice(1).reverse());
+    await history.getByRole("button", { name: "Insertion Sort" }).click();
+    await expect(page).toHaveURL(/algo=insertion-sort/);
+    await expect(items.first()).toHaveText("Insertion Sort");
+    await expect(items).toHaveCount(5);
+
+    await page.evaluate(() => localStorage.clear());
+    await page.goto("/");
+    await expect(history).toBeHidden();
+});
+
+test("restores the sidebar search and keeps it while stepping an algorithm", async ({ page }) => {
+    await page.goto("./?q=bubble&view=demo#catalog");
+    const search = page.getByRole("textbox", { name: "Search algorithms…" });
+    await expect(search).toHaveValue("bubble");
+    await expect(page.getByRole("button", { name: "Insertion Sort", exact: true })).toHaveCount(0);
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
+    await expect(page.locator(".step-counter")).toHaveText(/^1 \/ [1-9]\d*$/);
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".step-counter")).toHaveText(/^2 \//);
+
+    const stepped = new URL(page.url());
+    expect(stepped.searchParams.get("q")).toBe("bubble");
+    expect(stepped.searchParams.get("view")).toBe("demo");
+    expect(stepped.hash).toBe("#catalog");
+
+    await search.fill("Insertion");
+    await expect(page).toHaveURL(/q=Insertion/);
+    await page.reload();
+    await expect(search).toHaveValue("Insertion");
+    await expect(page.getByRole("button", { name: "Insertion Sort", exact: true })).toBeVisible();
+    await search.clear();
+    await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBeNull();
+});
+
+test("category icons fit in the 280-pixel sidebar and leave category names accessible", async ({ page }) => {
+    await page.goto("./");
+    const sidebar = page.locator(".sidebar");
+    await expect(sidebar.getByRole("button", { name: /^Sorting\b/ })).toBeVisible();
+    const headers = sidebar.locator(".category-header");
+    await expect(headers).toHaveCount(20);
+    const icons = await headers.evaluateAll((buttons) =>
+        buttons.map((button) => {
+            const icon = button.querySelector("svg");
+            return {
+                path: icon?.querySelector("path")?.getAttribute("d"),
+                hidden: icon?.getAttribute("aria-hidden"),
+                width: icon?.getBoundingClientRect().width,
+                height: icon?.getBoundingClientRect().height,
+                overflows: button.scrollWidth > button.clientWidth,
+            };
+        }),
+    );
+    expect(new Set(icons.map((icon) => icon.path)).size).toBe(20);
+    for (const icon of icons) {
+        expect(icon).toMatchObject({ hidden: "true", width: 16, height: 16, overflows: false });
+    }
+});
+
 test("loads the gallery and opens an algorithm", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".app-title")).toContainText("Algorithmic Visualization Engine");

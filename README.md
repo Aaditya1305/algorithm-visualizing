@@ -92,6 +92,39 @@ Mobile:
 
 ![Mobile view of the visualization engine](public/media/screenshot-mobile.png)
 
+<details>
+<summary>See the seven visualization layouts</summary>
+
+**Array** · Bubble Sort
+
+![Six numbered bars, with the first two highlighted after a swap in Bubble Sort](public/media/layouts/array.png)
+
+**Grid** · Edit Distance
+
+![Edit-distance table with a highlighted cell showing the current calculation](public/media/layouts/grid.png)
+
+**Matrix** · Gaussian Elimination
+
+![Three-row augmented matrix with the newly eliminated entry highlighted](public/media/layouts/matrix.png)
+
+**Tree** · AVL Tree
+
+![Six AVL tree nodes labelled with their keys and balance factors](public/media/layouts/tree.png)
+
+**Graph** · Prim's Algorithm
+
+![Weighted graph showing the visited vertices and candidate edges in Prim's algorithm](public/media/layouts/graph.png)
+
+**Text** · Rabin–Karp
+
+![A row of characters with the first verified pattern match highlighted](public/media/layouts/text.png)
+
+**Point** · Rectilinear Minimum Spanning Tree
+
+![Five numbered points with weighted connections in a minimum spanning tree example](public/media/layouts/point.png)
+
+</details>
+
 ## Quick start
 
 Requirements: [Bun](https://bun.sh) and a modern browser with Canvas 2D and ES module support.
@@ -141,6 +174,7 @@ The library deliberately excludes the 3,000-entry catalog and the app shell. Pub
 | `R` | Reset to the first step |
 | `N` | Open a random algorithm |
 | `Ctrl/Cmd+K` | Open the command palette |
+| `?` | Show the keyboard shortcuts dialog |
 
 Shortcuts are ignored while the search box or another text input has focus.
 

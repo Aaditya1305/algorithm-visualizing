@@ -15,6 +15,7 @@ import path from "node:path";
 import { LOADERS, MANIFEST, type AlgorithmMeta } from "../src/core/manifest.ts";
 import { CATEGORY_LABELS } from "../src/composables/categories.ts";
 import type { AlgorithmEducation } from "../src/types/algo.ts";
+import { renderRssFeed } from "./content/rss.ts";
 
 const SITE_NAME = "Algorithm Visualizer";
 const SITE_ORIGIN = "https://richie-rich90454.github.io";
@@ -909,6 +910,25 @@ function escapeXml(value: string): string {
         .replace(/'/g, "&apos;");
 }
 
+function renderSitemap(routes: Set<string>, files: Map<string, string>): string {
+    // Keep the live app entry from the former sitemap alongside every docs page.
+    const urls = [VISUALIZER_URL];
+    for (const route of [...routes].sort()) {
+        const relative = route.slice(1);
+        if (!files.has(`${relative}index.md`)) {
+            throw new Error(`Sitemap route has no generated page: ${route}`);
+        }
+        urls.push(new URL(relative, DOCS_BASE_URL).href);
+    }
+
+    const entries = urls.map((url) => `    <url><loc>${escapeXml(url)}</loc></url>`).join("\n");
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+}
+
 /**
  * Minimal well-formedness check for the generated RSS: every tag closes in
  * order and no raw ampersand survives. A full XML parser is overkill for a
@@ -964,28 +984,7 @@ function renderFeed(): string {
             date: "2026-12-08",
         })),
     ];
-    const entries = items
-        .map(
-            (item) => `        <item>
-            <title>${escapeXml(item.title)}</title>
-            <link>${escapeXml(item.link)}</link>
-            <guid isPermaLink="true">${escapeXml(item.link)}</guid>
-            <description>${escapeXml(item.description)}</description>
-            <pubDate>${new Date(`${item.date}T00:00:00Z`).toUTCString()}</pubDate>
-        </item>`,
-        )
-        .join("\n");
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
-    <channel>
-        <title>${SITE_NAME}</title>
-        <link>${DOCS_BASE_URL}</link>
-        <description>Learning paths and articles about algorithm visualization.</description>
-        <language>en-us</language>
-${entries}
-    </channel>
-</rss>
-`;
+    return renderRssFeed(SITE_NAME, DOCS_BASE_URL, items);
 }
 
 function generateConfig(categories: [string, AlgorithmMeta[]][], nav: unknown[], sidebar: unknown[]): string {
@@ -1340,6 +1339,7 @@ async function main(): Promise<void> {
     const publicDir = path.join(DOCS_DIR, "public");
     await mkdir(publicDir, { recursive: true });
     await writeFile(path.join(publicDir, "llms.txt"), renderLlmsTxt(categories), "utf8");
+    await writeFile(path.join(DOCS_DIR, ".vitepress", "sitemap.xml"), renderSitemap(routes, files), "utf8");
     const feed = renderFeed();
     const feedProblems = validateFeed(feed);
     if (feedProblems.length > 0) {

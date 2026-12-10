@@ -11,8 +11,9 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { prefetchAlgorithm } from "@/core";
 import { useCatalog } from "@/composables/useCatalog";
+import { groupMatchingAlgorithms } from "@/composables/categorySearch";
 import { useVisualizerStore } from "@/stores/visualizer";
-import { CATEGORY_LABELS } from "@/composables/categories";
+import { CATEGORY_LABELS, categoryIcon } from "@/composables/categories";
 import type { AlgorithmCategory } from "@/types";
 
 /** The current search query; leaves not matching it are hidden. */
@@ -33,19 +34,7 @@ const loading = ref<Set<AlgorithmCategory>>(new Set<AlgorithmCategory>());
 const isSearching = computed(() => props.query.trim().length > 0);
 
 /** Loaded algorithms matching the current query, bucketed by category. */
-const matches = computed(() => {
-    const q = props.query.trim().toLowerCase();
-    const buckets = new Map<AlgorithmCategory, typeof algorithms.value>();
-    for (const meta of algorithms.value) {
-        if (q && !meta.name.toLowerCase().includes(q) && !meta.id.toLowerCase().includes(q)) {
-            continue;
-        }
-        const list = buckets.get(meta.category) ?? [];
-        list.push(meta);
-        buckets.set(meta.category, list);
-    }
-    return buckets;
-});
+const matches = computed(() => groupMatchingAlgorithms(algorithms.value, props.query));
 
 /**
  * Categories whose leaves are visible. During a search every category with a
@@ -154,7 +143,22 @@ onBeforeUnmount(cancelPrefetch);
                 :aria-busy="loading.has(shard.id)"
                 @click="toggleCategory(shard.id)"
             >
-                <span class="chevron">{{ visibleCategories.has(shard.id) ? "▾" : "▸" }}</span>
+                <span class="chevron" aria-hidden="true">{{ visibleCategories.has(shard.id) ? "▾" : "▸" }}</span>
+                <svg
+                    class="category-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path :d="categoryIcon(shard.id)" />
+                </svg>
                 <span class="category-name">{{ CATEGORY_LABELS[shard.id] ?? shard.id }}</span>
                 <span class="category-count">{{ count(shard.id) }}</span>
             </button>
@@ -183,6 +187,10 @@ onBeforeUnmount(cancelPrefetch);
 </template>
 
 <style scoped>
+.category-icon {
+    flex: 0 0 16px;
+}
+
 .category-list {
     list-style: none;
     margin: 0;

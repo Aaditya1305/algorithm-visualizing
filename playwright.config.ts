@@ -16,7 +16,22 @@ export default defineConfig({
         baseURL: "http://127.0.0.1:4173/algorithm-visualizing/",
         trace: "on-first-retry",
     },
-    projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+    projects: [
+        {
+            name: "chromium",
+            use: { ...devices["Desktop Chrome"] },
+            testIgnore: "**/mobile-sidebar.spec.ts",
+        },
+        {
+            name: "mobile-chromium",
+            testMatch: "**/mobile-sidebar.spec.ts",
+            use: {
+                ...devices["Desktop Chrome"],
+                viewport: { width: 390, height: 844 },
+                hasTouch: true,
+            },
+        },
+    ],
     webServer: {
         // Test the production build, not the dev server: it is what users get,
         // and it has none of the dev-only overlays that pollute an axe scan.

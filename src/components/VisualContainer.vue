@@ -79,7 +79,7 @@ let rafId = 0;
 /** The entity currently hovered (drives the tooltip), or null. */
 const hoveredEntity = ref<VisualEntity | null>(null);
 
-/** Logical cursor position, fed to the tooltip for positioning. */
+/** Cursor position within the visible canvas, before zoom and pan. */
 const mousePos = ref({ x: 0, y: 0 });
 
 /** Timer handle for the 200ms hover delay before showing the tooltip. */
@@ -416,8 +416,10 @@ function handleMouseMove(event: MouseEvent): void {
     }
 
     const { x, y } = logicalPoint(event);
-
-    mousePos.value = { x, y };
+    const bounds = canvasEl.value?.parentElement?.getBoundingClientRect();
+    if (bounds) {
+        mousePos.value = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    }
 
     // Find what the cursor is over, then schedule the tooltip to appear once
     // the user has hovered it for 200ms.

@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { buildXShareUrl } from "./useShare";
+import { buildXShareUrl, withStepParameters } from "./useShare";
+
+it("changing or clearing a step preserves unrelated URL state", () => {
+    const original = new URL("https://example.test/app/?q=bubble+sort&view=one&view=two#catalog");
+    const stepped = withStepParameters(original, "bubble-sort", 7);
+    expect(stepped.searchParams.get("algo")).toBe("bubble-sort");
+    expect(stepped.searchParams.get("step")).toBe("7");
+    expect(stepped.searchParams.get("q")).toBe("bubble sort");
+    expect(stepped.searchParams.getAll("view")).toEqual(["one", "two"]);
+    expect(stepped.hash).toBe("#catalog");
+    expect(withStepParameters(stepped, null, 0).href).toBe(original.href);
+});
 
 describe("X share links", () => {
     it("encodes the algorithm URL and share text as separate parameters", () => {
