@@ -6,7 +6,7 @@ test("copies the active step link and announces the result", async ({ context, p
     const copyButton = page.getByRole("button", { name: "Copy step link" });
     await expect(copyButton).toBeDisabled();
 
-    await page.goto("/?algo=bubble-sort");
+    await page.getByRole("button", { name: "Bubble Sort", exact: true }).click();
     await expect(copyButton).toBeEnabled();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator(".step-counter")).toHaveText(/^2 \//);

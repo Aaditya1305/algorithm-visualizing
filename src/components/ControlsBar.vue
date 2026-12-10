@@ -30,7 +30,7 @@ async function copyStepLink(): Promise<void> {
         <button
             type="button"
             class="step-link"
-            :disabled="!store.algorithm || store.isLoading"
+            :disabled="!store.currentFrame || store.isLoading"
             @click="copyStepLink"
         >
             Copy step link
